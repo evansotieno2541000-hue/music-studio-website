@@ -54,26 +54,27 @@
   <!-- Shared Header (hydrated by site.js) -->
   <div id="site-header"></div>
 
+  <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
 
-    <!-- Top Header & Status -->
-    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+    <!-- Phase Heading & Telemetry (Matches Beat Creator / Vocal / Mixing / Mastering / Projects) -->
+    <section class="page-heading flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
       <div>
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
           <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
-          STUDIO INTELLIGENCE &amp; CONTROL
+          05 / AI STUDIO
         </div>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">mj AI</h1>
         <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
-          Create 16-step beats with live audio preview, research music production techniques, get arrangement &amp; mixing advice, and control MJ STUDIOS pages when you grant permission.
+          Create 16-step beats with instant audio preview, research music production techniques, get arrangement &amp; mixing advice, and control MJ STUDIOS modules when you grant permission.
         </p>
       </div>
 
       <!-- Telemetry Pills -->
       <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
         <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
-          <div class="text-[11px] font-mono uppercase text-zinc-500">Assistant</div>
-          <div class="text-sm sm:text-base font-mono font-semibold text-violet-300 mt-0.5">mj AI v1</div>
+          <div class="text-[11px] font-mono uppercase text-zinc-500">Phase</div>
+          <div class="text-sm sm:text-base font-mono font-semibold text-violet-300 mt-0.5">05 / mj AI</div>
         </div>
         <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
           <div class="text-[11px] font-mono uppercase text-cyan-400/80">Permissions</div>
@@ -86,7 +87,17 @@
       </div>
     </section>
 
-    <!-- Main Workspace -->
+    <!-- Studio Phase Navigation Strip -->
+    <nav aria-label="Studio Phases" class="flex flex-wrap items-center gap-2 text-xs font-mono">
+      <a href="beat-creator.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">01 / Beat Creator</a>
+      <a href="vocal-recording.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">02 / Vocal Booth</a>
+      <a href="mixing-studio.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">03 / Mixing</a>
+      <a href="mastering-studio.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">04 / Mastering</a>
+      <span class="px-3 py-1.5 rounded-lg bg-violet-600/20 text-violet-300 border border-violet-500/40 font-semibold">05 / mj AI</span>
+      <a href="projects.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">06 / My Projects</a>
+    </nav>
+
+    <!-- Main Workspace Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- Left Column: Permission Gate + Beat Studio Controls -->
@@ -231,7 +242,7 @@
         <div id="mj-messages" class="flex-1 p-5 space-y-4 overflow-y-auto max-h-[420px]">
           <div class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
             <div class="text-[10px] font-mono uppercase tracking-widest text-violet-400 mb-1">mj AI</div>
-            Welcome to <strong>mj AI</strong>. Ask me to:
+            Welcome to <strong>Phase 05 — mj AI</strong>. Ask me to:
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs text-zinc-300">
               <li><strong>Create beats:</strong> e.g. <em>"Make a Drill beat at 142 BPM"</em> or <em>"Generate an Afrobeats groove"</em></li>
               <li><strong>Research &amp; advise:</strong> e.g. <em>"Research LUFS mastering targets"</em> or <em>"Advise on 808 and kick separation"</em></li>
@@ -292,7 +303,7 @@
         img.src = bgCandidates[i];
       })(0);
 
-      // 2. Permission Management (Persisted in localStorage)
+      // 2. Permission Management
       const PERM_KEY = "mj_ai_permissions_v1";
       const AI_BEAT_BRIDGE_KEY = "mj_ai_generated_beat_v1";
       const PROJECTS_KEY = "mj_studios_projects_v1";
@@ -413,7 +424,7 @@
           row.appendChild(name);
 
           const stepsWrap = document.createElement("div");
-          stepsWrap.className = "grid grid-cols-16 gap-1 flex-1";
+          stepsWrap.className = "grid gap-1 flex-1";
           stepsWrap.style.gridTemplateColumns = "repeat(16, minmax(0, 1fr))";
 
           currentBeat[tr.key].forEach((val, idx) => {
@@ -471,353 +482,4 @@
           osc.frequency.setValueAtTime(210, time);
           osc.frequency.exponentialRampToValueAtTime(95, time + 0.09);
           gain.gain.setValueAtTime(0.45, time);
-          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
-          osc.start(time);
-          osc.stop(time + 0.13);
-        } else if (type === "hat") {
-          osc.type = "square";
-          osc.frequency.setValueAtTime(6800, time);
-          gain.gain.setValueAtTime(0.12, time);
-          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
-          osc.start(time);
-          osc.stop(time + 0.05);
-        } else {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(520, time);
-          osc.frequency.exponentialRampToValueAtTime(260, time + 0.07);
-          gain.gain.setValueAtTime(0.25, time);
-          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.08);
-          osc.start(time);
-          osc.stop(time + 0.09);
-        }
-      }
-
-      function stopPreview() {
-        isPlaying = false;
-        if (stepTimer) clearInterval(stepTimer);
-        stepTimer = null;
-        playLabel.textContent = "Play";
-        synthReadout.textContent = "Standby";
-        renderBeatPreview();
-      }
-
-      function togglePreview() {
-        if (isPlaying) {
-          stopPreview();
-          return;
-        }
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        isPlaying = true;
-        currentStep = 0;
-        playLabel.textContent = "Stop";
-        synthReadout.textContent = "Playing";
-
-        const tick = () => {
-          const now = audioCtx.currentTime;
-          if (currentBeat.kick[currentStep]) triggerDrumHit("kick", now);
-          if (currentBeat.snare[currentStep]) triggerDrumHit("snare", now);
-          if (currentBeat.hat[currentStep]) triggerDrumHit("hat", now);
-          if (currentBeat.perc[currentStep]) triggerDrumHit("perc", now);
-          renderBeatPreview();
-          currentStep = (currentStep + 1) % 16;
-        };
-
-        tick();
-        const stepMs = (60 / (Number(currentBeat.bpm) || 104) / 4) * 1000;
-        stepTimer = setInterval(tick, stepMs);
-      }
-
-      genBeatBtn.addEventListener("click", () => {
-        generateBeatFor(genreSelect.value, bpmInput.value, true);
-        if (isPlaying) {
-          stopPreview();
-          togglePreview();
-        }
-      });
-
-      playBeatBtn.addEventListener("click", togglePreview);
-
-      function pushBeatToStudio(openPage) {
-        if (!getPermissions().beats) {
-          addMessage("ai", "Permission needed: Enable '1. Beat Creator Control' on the left so mj AI can send this pattern to Beat Creator.", {
-            actionLabel: "Grant Beat Control & Send",
-            onAction: () => {
-              permBeats.checked = true;
-              savePermissions();
-              pushBeatToStudio(openPage);
-            }
-          });
-          return false;
-        }
-
-        localStorage.setItem(AI_BEAT_BRIDGE_KEY, JSON.stringify({
-          genre: currentGenre,
-          bpm: Number(currentBeat.bpm) || 104,
-          pattern: currentBeat,
-          updatedAt: new Date().toISOString()
-        }));
-
-        if (openPage) {
-          if (!getPermissions().navigate) {
-            addMessage("ai", `Beat pattern (${currentGenre} at ${currentBeat.bpm} BPM) saved for Beat Creator. Grant '3. Studio Page Navigation' if you want mj AI to open beat-creator.html automatically.`, {
-              actionLabel: "Open Beat Creator Now",
-              onAction: () => { window.location.href = "beat-creator.html"; }
-            });
-            return true;
-          }
-          window.location.href = "beat-creator.html";
-        }
-        return true;
-      }
-
-      sendBeatBtn.addEventListener("click", () => pushBeatToStudio(true));
-
-      // 4. mj AI Chat, Research, Advice & Controlled Actions
-      const messagesEl = document.getElementById("mj-messages");
-      const mjForm = document.getElementById("mj-form");
-      const mjInput = document.getElementById("mj-input");
-      const clearChatBtn = document.getElementById("clear-mj-chat");
-      const toggleApiBtn = document.getElementById("toggle-api-drawer");
-      const apiDrawer = document.getElementById("api-drawer");
-
-      toggleApiBtn.addEventListener("click", () => apiDrawer.classList.toggle("hidden"));
-      clearChatBtn.addEventListener("click", () => {
-        messagesEl.innerHTML = "";
-        addMessage("ai", "Conversation cleared. Ready for your next beat, research question, or studio command.");
-      });
-
-      function addMessage(sender, text, actionOpt) {
-        const isUser = sender === "user";
-        const box = document.createElement("div");
-        box.className = isUser
-          ? "rounded-2xl bg-violet-600/15 border border-violet-500/30 p-4 text-sm text-white ml-8"
-          : "rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed whitespace-pre-line";
-
-        const label = document.createElement("div");
-        label.className = isUser
-          ? "text-[10px] font-mono uppercase tracking-widest text-violet-300 mb-1"
-          : "text-[10px] font-mono uppercase tracking-widest text-cyan-400 mb-1";
-        label.textContent = isUser ? "YOU" : "mj AI";
-
-        const body = document.createElement("div");
-        body.textContent = text;
-
-        box.appendChild(label);
-        box.appendChild(body);
-
-        if (actionOpt && actionOpt.actionLabel && typeof actionOpt.onAction === "function") {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "mt-3 inline-flex items-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono px-3.5 py-2 transition cursor-pointer";
-          btn.textContent = actionOpt.actionLabel;
-          btn.addEventListener("click", actionOpt.onAction);
-          box.appendChild(btn);
-        }
-
-        messagesEl.appendChild(box);
-        messagesEl.scrollTop = messagesEl.scrollHeight;
-      }
-
-      function saveProjectWithPermission(title, genre, bpm, key) {
-        if (!getPermissions().projects) {
-          addMessage("ai", `Permission needed: Enable '2. My Projects Storage Access' so mj AI can save "${title}" to My Projects.`, {
-            actionLabel: "Grant Access & Save Project",
-            onAction: () => {
-              permProjects.checked = true;
-              savePermissions();
-              saveProjectWithPermission(title, genre, bpm, key);
-            }
-          });
-          return;
-        }
-
-        let existing = [];
-        try {
-          existing = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
-          if (!Array.isArray(existing)) existing = [];
-        } catch (_) {
-          existing = [];
-        }
-
-        existing.unshift({
-          id: Date.now(),
-          name: title,
-          genre: genre || currentGenre,
-          status: "Idea",
-          bpm: String(bpm || currentBeat.bpm),
-          key: key || "C Minor",
-          note: "Created with mj AI studio assistant.",
-          createdAt: new Date().toLocaleDateString()
-        });
-        localStorage.setItem(PROJECTS_KEY, JSON.stringify(existing));
-
-        addMessage("ai", `Saved "${title}" (${genre || currentGenre}, ${bpm || currentBeat.bpm} BPM, ${key || "C Minor"}) to My Projects.`, {
-          actionLabel: "View in My Projects",
-          onAction: () => { window.location.href = "projects.html"; }
-        });
-      }
-
-      function buildResearchAndAdvice(query) {
-        const q = query.toLowerCase();
-
-        if (q.includes("vocal") || q.includes("eq") || q.includes("reverb") || q.includes("compress")) {
-          return [
-            "mj AI Production Research — Vocal Chain & Clarity:",
-            "1. High-Pass Filter: Cut rumble below 80–95 Hz so the vocal never muddies the 808 or kick.",
-            "2. Compression: Use 3:1 to 4:1 ratio (fast-medium attack ~10ms, release ~80ms) aiming for 3–5 dB of gain reduction.",
-            "3. Presence & Air: Gently dip boxy frequencies around 250–350 Hz (-2 dB) and add a subtle high shelf above 10 kHz.",
-            "4. Space: Send vocals to a short plate reverb (1.1s decay) with pre-delay (25–40ms) so lyrics stay upfront."
-          ].join("\n");
-        }
-
-        if (q.includes("master") || q.includes("lufs") || q.includes("loudness")) {
-          return [
-            "mj AI Mastering Research & Targets:",
-            "• Streaming Platforms (Spotify / Apple Music): Aim for -14 to -11 LUFS integrated with -1.0 dBTP true peak ceiling.",
-            "• Club / Afro-Dance Masters: -9 to -8 LUFS integrated works well when low-end transients are controlled with soft clipping before the limiter.",
-            "• Headroom Tip: Leave -6 dB to -3 dB of peak headroom on your stereo mix bus before mastering."
-          ].join("\n");
-        }
-
-        if (q.includes("808") || q.includes("bass") || q.includes("kick") || q.includes("low end")) {
-          return [
-            "mj AI Low-End & Kick/808 Advice:",
-            "1. Tune your 808 root note to the exact key of your chords.",
-            "2. Keep sub-bass (below 120 Hz) mono for tight club and phone speaker translation.",
-            "3. Use subtle sidechain ducking (2–3 dB) triggered by the kick so the punch cuts cleanly."
-          ].join("\n");
-        }
-
-        return [
-          `mj AI Studio Advice for "${query}":`,
-          `• Current Groove Context: ${currentGenre} at ${currentBeat.bpm} BPM.`,
-          "• Arrangement Rule: Introduce or remove one element every 4 or 8 bars (e.g., drop the kick before the hook) to keep listener momentum.",
-          "• Gain Staging: Keep individual track faders peaking around -12 dBFS so your mix bus never clips."
-        ].join("\n");
-      }
-
-      async function handleCommand(raw) {
-        const text = raw.trim();
-        if (!text) return;
-        addMessage("user", text);
-
-        const lower = text.toLowerCase();
-
-        // 1. Navigation commands (permission-gated)
-        const navMap = [
-          { keys: ["beat creator", "sequencer", "drum machine"], url: "beat-creator.html", label: "Beat Creator" },
-          { keys: ["vocal", "recording", "booth"], url: "vocal-recording.html", label: "Vocal Recording" },
-          { keys: ["mixing", "mixer"], url: "mixing-studio.html", label: "Mixing Studio" },
-          { keys: ["mastering", "master"], url: "mastering-studio.html", label: "Mastering Studio" },
-          { keys: ["project"], url: "projects.html", label: "My Projects" }
-        ];
-
-        if (lower.startsWith("open ") || lower.startsWith("go to ") || lower.startsWith("navigate")) {
-          const target = navMap.find((n) => n.keys.some((k) => lower.includes(k)));
-          if (target) {
-            if (!getPermissions().navigate) {
-              addMessage("ai", `Permission needed: Enable '3. Studio Page Navigation' so mj AI can open ${target.label}.`, {
-                actionLabel: `Grant Navigation & Open ${target.label}`,
-                onAction: () => {
-                  permNavigate.checked = true;
-                  savePermissions();
-                  window.location.href = target.url;
-                }
-              });
-              return;
-            }
-            addMessage("ai", `Opening ${target.label}...`);
-            setTimeout(() => { window.location.href = target.url; }, 450);
-            return;
-          }
-        }
-
-        // 2. Save Project commands (permission-gated)
-        if (lower.includes("save") && (lower.includes("project") || lower.includes("track") || lower.includes("song"))) {
-          const bpmMatch = text.match(/(\d{2,3})\s*bpm/i);
-          const keyMatch = text.match(/\b([A-G][#b]?\s*(?:Major|Minor|maj|min))\b/i);
-          const nameMatch = text.match(/(?:called|named|project|track)\s+["']?([A-Za-z0-9\s\-]+?)["']?(?:\s+at|\s+in|$)/i);
-          const title = (nameMatch && nameMatch[1].trim()) || `${currentGenre} Session`;
-          saveProjectWithPermission(title, currentGenre, bpmMatch ? bpmMatch[1] : currentBeat.bpm, keyMatch ? keyMatch[1] : "C Minor");
-          return;
-        }
-
-        // 3. Beat creation commands
-        if (lower.includes("beat") || lower.includes("drum") || lower.includes("groove") || lower.includes("pattern") || lower.includes("make ") || lower.includes("create ")) {
-          let detectedGenre = currentGenre;
-          Object.keys(GENRE_TEMPLATES).forEach((g) => {
-            if (lower.includes(g.toLowerCase())) detectedGenre = g;
-          });
-          const bpmMatch = text.match(/(\d{2,3})\s*bpm/i);
-          generateBeatFor(detectedGenre, bpmMatch ? bpmMatch[1] : null, true);
-
-          const wantsSend = lower.includes("send") || lower.includes("beat creator") || lower.includes("studio");
-          if (wantsSend) {
-            pushBeatToStudio(false);
-          }
-
-          addMessage(
-            "ai",
-            `Created a new ${detectedGenre} 16-step drum pattern at ${currentBeat.bpm} BPM.\n• Kick: ${currentBeat.kick.map((v, i) => (v ? i + 1 : null)).filter(Boolean).join(", ")}\n• Snare: ${currentBeat.snare.map((v, i) => (v ? i + 1 : null)).filter(Boolean).join(", ")}\n• Hi-Hat: ${currentBeat.hat.filter(Boolean).length} active hits\n\nClick Play on the left to audition it now, or send it directly into Beat Creator.`,
-            {
-              actionLabel: "Send Beat to Beat Creator",
-              onAction: () => pushBeatToStudio(true)
-            }
-          );
-          return;
-        }
-
-        // 4. Optional Cloud LLM if API key is provided, otherwise local research/advice
-        const apiKey = document.getElementById("mj-api-key").value.trim();
-        if (apiKey) {
-          try {
-            const endpoint = document.getElementById("mj-api-endpoint").value.trim();
-            const model = document.getElementById("mj-api-model").value.trim() || "gpt-4o-mini";
-            const res = await fetch(endpoint, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${apiKey}`
-              },
-              body: JSON.stringify({
-                model,
-                messages: [
-                  {
-                    role: "system",
-                    content: "You are mj AI, the music production, beatmaking, research, and studio control assistant for MJ STUDIOS. Keep answers clear, structured, and actionable."
-                  },
-                  { role: "user", content: text }
-                ]
-              })
-            });
-            if (res.ok) {
-              const data = await res.json();
-              const out = data.choices?.[0]?.message?.content?.trim();
-              if (out) {
-                addMessage("ai", out);
-                return;
-              }
-            }
-          } catch (_) {}
-        }
-
-        addMessage("ai", buildResearchAndAdvice(text));
-      }
-
-      mjForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        handleCommand(mjInput.value);
-        mjInput.value = "";
-      });
-
-      document.querySelectorAll("[data-mj-cmd]").forEach((btn) => {
-        btn.addEventListener("click", () => handleCommand(btn.dataset.mjCmd));
-      });
-
-      loadPermissions();
-      renderBeatPreview();
-    })();
-  </script>
-</body>
-</html>
+          gain.gain.exponentialRamp

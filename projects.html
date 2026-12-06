@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090710">
+<title>Your projects. | MJ STUDIOS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="projects">
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero">
+<span class="eyebrow">MJ STUDIOS / PROJECTS</span>
+<h1>Your projects.</h1>
+<p>A simple list of recordings and beat exports saved in this browser.</p>
+</section>
+
+<section class="tool-section">
+<div class="panel">
+<div class="section-heading">
+<div>
+<span class="eyebrow">LOCAL PROJECTS</span>
+<h2>Your saved exports</h2>
+</div>
+<button class="btn ghost" id="clear-projects">Clear list</button>
+</div>
+
+<p class="muted">Files you download are saved to your device. This page can list project names you add here; it does not upload or back up audio to a cloud account.</p>
+
+<form id="project-form" class="project-form">
+<input id="project-name" required placeholder="Project name">
+<input id="project-note" placeholder="Short note (optional)">
+<button class="btn primary">Add project</button>
+</form>
+
+<div id="project-list" class="project-list">
+<p class="muted">No projects added yet.</p>
+</div>
+</div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+<script src="site.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

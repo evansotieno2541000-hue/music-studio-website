@@ -1,4 +1,149 @@
-<!-- Partners & Sponsors Strip -->
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MJ STUDIOS | Create Your Sound</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090b',
+              panel: '#121216',
+              card: '#18181d',
+              border: '#27272f',
+              accent: '#8b5cf6',
+              accentHover: '#7c3aed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+
+  <!-- Shared Header (hydrated by site.js) -->
+  <div id="site-header"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+        MJ STUDIOS WORKSPACE
+      </span>
+      <h1>Create Your Sound From <span>First Beat</span> to Final Master.</h1>
+      <p>
+        Build 16-step grooves, record vocals against your instrumental, organize song ideas locally, and manage studio partnerships in one dark workspace.
+      </p>
+      <div class="hero-actions">
+        <a href="beat-creator.html" class="btn primary">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>Open Beat Creator</span>
+        </a>
+        <a href="vocal-recording.html" class="btn ghost">
+          <i data-lucide="mic" class="w-4 h-4 text-cyan-400"></i>
+          <span>Vocal Recording</span>
+        </a>
+        <a href="projects.html" class="btn ghost">
+          <i data-lucide="folder-kanban" class="w-4 h-4 text-violet-400"></i>
+          <span>My Projects</span>
+        </a>
+      </div>
+      <div class="hero-note">
+        <span class="live-dot"></span>
+        <span>LOCAL BROWSER AUDIO &amp; PROJECT STORAGE READY</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
+
+      <div class="floating-card max-w-xs">
+        <span class="tiny-label">CONTROL ROOM &amp; BOOTH</span>
+        <strong>MJ STUDIOS Suite</strong>
+        <span class="muted">16-step sequencer, live mic monitor &amp; project tracker</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Stages Grid -->
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">PRODUCTION PIPELINE</span>
+        <h2>Built for Every Stage of a Track</h2>
+      </div>
+      <p>Jump straight into rhythm programming, vocal booth preparation, project notes, or brand partnerships.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon"><i data-lucide="drum" class="w-5 h-5"></i></div>
+        <span class="card-kicker">01 / SEQUENCE</span>
+        <h3>Beat Creator</h3>
+        <p>Program 16-step kick, snare, hi-hat, and percussion patterns with live tempo control and presets.</p>
+        <a href="beat-creator.html" class="card-link">LAUNCH SEQUENCER &rarr;</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon"><i data-lucide="mic" class="w-5 h-5"></i></div>
+        <span class="card-kicker">02 / RECORD</span>
+        <h3>Vocal Recording</h3>
+        <p>Load instrumentals, monitor live microphone input levels, and record vocal takes in the booth.</p>
+        <a href="vocal-recording.html" class="card-link">OPEN RECORDING ROOM &rarr;</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon"><i data-lucide="folder-kanban" class="w-5 h-5"></i></div>
+        <span class="card-kicker">03 / ORGANIZE</span>
+        <h3>My Projects</h3>
+        <p>Track song ideas, BPM, musical keys, production stages, and session notes in local storage.</p>
+        <a href="projects.html" class="card-link">VIEW PROJECTS &rarr;</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon"><i data-lucide="handshake" class="w-5 h-5"></i></div>
+        <span class="card-kicker">04 / COLLABORATE</span>
+        <h3>Partners &amp; Sponsors</h3>
+        <p>Explore brand partnerships, equipment support, community projects, and creative collaborations.</p>
+        <a href="become-sponsor.html" class="card-link">BECOME A PARTNER &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Split Studio Showcase -->
+  <section class="split-section">
+    <div class="split-photo" role="img" aria-label="MJ STUDIOS mixing desk and illuminated booth window"></div>
+    <div class="split-copy">
+      <span class="eyebrow">STUDIO ENVIRONMENT</span>
+      <h2>Turn Raw Ideas Into <span>Finished Sessions</span></h2>
+      <p>
+        Keep your beats, vocal checks, and release notes organized in one place. When you are ready to collaborate or pitch a campaign, generate a structured partnership brief in seconds.
+      </p>
+      <div class="hero-actions">
+        <a href="become-sponsor.html" class="btn primary">Start Partnership Enquiry</a>
+        <a href="sponsors.html" class="btn ghost">Explore Partners</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners & Sponsors Strip -->
   <section class="section sponsor-strip">
     <div class="section-heading">
       <div>
@@ -18,15 +163,14 @@
           </div>
           <h3 class="font-display text-xl font-bold text-white">Spotify</h3>
 
-          <!-- Image directly below name -->
           <div class="relative h-36 w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
             <img
               src="spotify.jpg"
               data-sponsor-img="spotify"
-              alt="Spotify partnership visual at MJ STUDIOS"
+              alt="Spotify partnership picture"
               class="w-full h-full object-cover"
             >
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent"></div>
           </div>
 
           <p class="text-xs text-zinc-400">Playlist discovery, release spotlights, and independent artist distribution.</p>
@@ -43,15 +187,14 @@
           </div>
           <h3 class="font-display text-xl font-bold text-white">Coca-Cola</h3>
 
-          <!-- Image directly below name -->
           <div class="relative h-36 w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
             <img
               src="cocacola.jpg"
               data-sponsor-img="cocacola"
-              alt="Coca-Cola partnership visual at MJ STUDIOS"
+              alt="Coca-Cola partnership picture"
               class="w-full h-full object-cover"
             >
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent"></div>
           </div>
 
           <p class="text-xs text-zinc-400">Live session hospitality, youth culture events, and creative showcases.</p>
@@ -68,15 +211,14 @@
           </div>
           <h3 class="font-display text-xl font-bold text-white">SportPesa</h3>
 
-          <!-- Image directly below name -->
           <div class="relative h-36 w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
             <img
               src="sportpesa.jpg"
               data-sponsor-img="sportpesa"
-              alt="SportPesa partnership visual at MJ STUDIOS"
+              alt="SportPesa partnership picture"
               class="w-full h-full object-cover"
             >
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent"></div>
           </div>
 
           <p class="text-xs text-zinc-400">Matchday anthems, community activations, and talent support.</p>
@@ -87,3 +229,79 @@
 
     <a href="become-sponsor.html" class="text-link">PROPOSE A PARTNERSHIP &rarr;</a>
   </section>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      const bgCandidates = [
+        "studio-background.jpg",
+        "studio-background.png",
+        "studio-background.webp",
+        "studio-background.jpeg",
+        "assets/studio-background.jpg",
+        "assets/studio-background.png",
+        "images/studio-background.jpg",
+        "images/studio-background.png"
+      ];
+
+      function applyStudioBackground(url) {
+        document.body.style.backgroundImage = `
+          linear-gradient(180deg, rgba(9, 9, 11, 0.80) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.95) 100%),
+          radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+          radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 40%),
+          url("${url}")
+        `;
+        document.body.style.backgroundPosition = "center, 15% 0%, 85% 15%, center top";
+        document.body.style.backgroundSize = "cover, auto, auto, cover";
+        document.body.style.backgroundRepeat = "no-repeat";
+        document.body.style.backgroundAttachment = "scroll";
+
+        document.querySelectorAll(".hero-image, .split-photo").forEach((el) => {
+          el.style.backgroundImage = `
+            linear-gradient(180deg, rgba(9, 9, 11, 0.15), rgba(9, 9, 11, 0.72)),
+            url("${url}")
+          `;
+          el.style.backgroundPosition = "center";
+          el.style.backgroundSize = "cover";
+          el.style.backgroundRepeat = "no-repeat";
+        });
+      }
+
+      (function probeBg(index) {
+        if (index >= bgCandidates.length) return;
+        const img = new Image();
+        img.onload = () => applyStudioBackground(bgCandidates[index]);
+        img.onerror = () => probeBg(index + 1);
+        img.src = bgCandidates[index];
+      })(0);
+
+      document.querySelectorAll("img[data-sponsor-img]").forEach((img) => {
+        const slug = img.dataset.sponsorImg;
+        const candidates = [
+          `${slug}.jpg`,
+          `${slug}.png`,
+          `${slug}.webp`,
+          `assets/${slug}.jpg`,
+          `assets/${slug}.png`,
+          `images/${slug}.jpg`,
+          `images/${slug}.png`,
+          "studio-background.jpg"
+        ];
+        let i = 0;
+        img.addEventListener("error", () => {
+          if (i < candidates.length) {
+            img.src = candidates[i++];
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

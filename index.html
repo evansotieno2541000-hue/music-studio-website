@@ -34,7 +34,7 @@
     }
   </script>
   <style>
-    /* Medium-light backdrop with a lighter veil so the picture shows clearly */
+    /* Medium-light backdrop with a lighter veil so the background picture shows clearly */
     body.medium-light-bg {
       background-color: #cbd5e1;
       color: #0f172a;
@@ -250,66 +250,4 @@
             <path d="M0 630 Q 200 540, 400 630 T 800 630 T 1200 630 T 1600 630"/>
           </g>
           <g fill="#475569" fill-opacity="0.22">
-            <rect x="140" y="690" width="28" height="120" rx="8"/>
-            <rect x="190" y="650" width="28" height="160" rx="8"/>
-            <rect x="240" y="610" width="28" height="200" rx="8"/>
-            <rect x="290" y="665" width="28" height="145" rx="8"/>
-            <rect x="340" y="630" width="28" height="180" rx="8"/>
-            <rect x="1180" y="640" width="28" height="170" rx="8"/>
-            <rect x="1230" y="600" width="28" height="210" rx="8"/>
-            <rect x="1280" y="655" width="28" height="155" rx="8"/>
-            <rect x="1330" y="620" width="28" height="190" rx="8"/>
-          </g>
-        </svg>
-      `);
-
-      const BG_CANDIDATES = [
-        "studio-background.jpg",
-        "studio-background.png",
-        "studio-background.webp",
-        "studio-background.jpeg",
-        "assets/studio-background.jpg",
-        "assets/studio-background.png",
-        "images/studio-background.jpg",
-        "images/studio-background.png"
-      ];
-
-      // Lighter medium-light overlay (0.42–0.56) so the background picture stands out clearly
-      function applyBackdrop(picUrl) {
-        document.body.style.backgroundImage = `
-          linear-gradient(180deg, rgba(241, 245, 249, 0.42) 0%, rgba(226, 232, 240, 0.50) 55%, rgba(203, 213, 225, 0.58) 100%),
-          url("${picUrl}")
-        `;
-        document.body.style.backgroundPosition = "center center";
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundRepeat = "no-repeat";
-        document.body.style.backgroundAttachment = "fixed";
-      }
-
-      applyBackdrop(FALLBACK_STUDIO_PIC);
-
-      (function probeLocalBg(index) {
-        if (index >= BG_CANDIDATES.length) return;
-        const img = new Image();
-        img.onload = () => applyBackdrop(BG_CANDIDATES[index]);
-        img.onerror = () => probeLocalBg(index + 1);
-        img.src = BG_CANDIDATES[index];
-      })(0);
-
-      // Show saved project count on Home
-      try {
-        const countEl = document.getElementById("home-project-count");
-        const saved = JSON.parse(localStorage.getItem("mj_studios_projects_v1") || "[]");
-        if (countEl && Array.isArray(saved)) countEl.textContent = String(saved.length);
-      } catch (_) {}
-
-      // Quick mj AI on Home Screen
-      const form = document.getElementById("home-ai-form");
-      const input = document.getElementById("home-ai-input");
-      const feed = document.getElementById("home-ai-feed");
-      if (!form || !input || !feed) return;
-
-      function pushMsg(who, text) {
-        const row = document.createElement("div");
-        row.className = who === "user"
-          ? "rounded-xl bg-violet-100 border border-violet-300 px
+            <rect x="1

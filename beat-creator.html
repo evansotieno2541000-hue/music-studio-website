@@ -1,36 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beat Creator | MJ STUDIOS</title>
-  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090b',
+              panel: '#121216',
+              card: '#18181d',
+              border: '#27272f',
+              accent: '#8b5cf6',
+              accentHover: '#7c3aed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
 </head>
-<body data-page="beat">
-  <div id="site-header"></div>
-  <main>
-    <section class="page-heading">
-      <span class="eyebrow">01 / CREATE</span>
-      <h1>Beat Creator</h1>
-      <p>Build your own drum rhythm. Select the steps where you want each sound to play, set your tempo and press play.</p>
-    </section>
-    <section class="content">
-      <div class="panel">
-        <h2>Your drum machine</h2>
-        <label for="bpm">Tempo (BPM)</label>
-        <input id="bpm" type="number" min="40" max="200" value="120" style="max-width:150px">
-        <div id="beat-grid"></div>
-        <div class="control-row">
-          <button class="btn primary" id="play-beat" type="button">PLAY BEAT</button>
-          <button class="btn ghost" id="stop-beat" type="button">STOP</button>
-          <button class="btn ghost" id="clear-beat" type="button">CLEAR</button>
+<body data-page="beat" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
         </div>
-        <p class="status" id="beat-status">Your beat is ready. Select some steps to begin.</p>
+        <div>
+          <span class="font-display font-extrabold tracking-tight text-lg text-white">MJ STUDIOS</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-zinc-800 text-zinc-400 rounded border border-zinc-700/60">Workspace v2.0</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400">
+        <a href="beat-creator.html" class="text-white flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+          01 / Beat Creator
+        </a>
+        <a href="vocal-recording.html" class="hover:text-white transition">02 / Vocals</a>
+        <a href="mixing-studio.html" class="hover:text-white transition">03 / Mixing</a>
+        <a href="mastering-studio.html" class="hover:text-white transition">04 / Mastering</a>
+        <a href="projects.html" class="hover:text-white transition">My Projects</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="save-to-projects-btn" type="button" title="Save pattern to My Projects" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">
+          <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-violet-400"></i>
+          <span class="hidden sm:inline">Save to Projects</span>
+        </button>
+        <a href="vocal-recording.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-600/20 transition">
+          <span>Vocals</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
       </div>
-    </section>
-  </main>
-  <div id="site-footer"></div>
-  <script src="site.js"></script>
-  <script src="studio.js"></script>
-</body>
-</html>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- Page Heading & Sequencer Telemetry -->
+    <section class="page-heading flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          01 / CREATE
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Beat Creator</h1>
+        <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Build your own drum rhythm. Select the steps where you want each sound to play, set your tempo and press play.
+        </p>
+      </div>
+
+      <!-- Quick Telemetry Pills -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl

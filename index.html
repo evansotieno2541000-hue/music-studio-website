@@ -21,12 +21,12 @@
           },
           colors: {
             studio: {
-              bg: '#09090b',
-              panel: '#121216',
-              card: '#18181d',
-              border: '#27272f',
-              accent: '#8b5cf6',
-              accentHover: '#7c3aed',
+              bg: '#d4d4d8',
+              panel: '#ffffff',
+              card: '#f4f4f5',
+              border: '#cbd5e1',
+              accent: '#7c3aed',
+              accentHover: '#6d28d9',
             }
           }
         }
@@ -34,22 +34,29 @@
     }
   </script>
   <style>
-    body {
-      background-color: #09090b;
-      color: #f4f4f5;
+    /* Medium-light base & ambient lighting */
+    body.medium-light-bg {
+      background-color: #d8dee6;
+      color: #0f172a;
       background-image:
-        radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 42%);
+        linear-gradient(180deg, rgba(241, 245, 249, 0.72) 0%, rgba(226, 232, 240, 0.78) 55%, rgba(203, 213, 225, 0.84) 100%),
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(8, 145, 178, 0.14) 0%, transparent 42%);
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       min-height: 100vh;
     }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #09090b; }
-    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
   </style>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="home" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+<body data-page="home" class="medium-light-bg antialiased selection:bg-violet-500/20 selection:text-violet-900 flex flex-col">
 
   <!-- Shared Header (hydrated by site.js) -->
   <div id="site-header"></div>
@@ -58,32 +65,32 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden rounded-3xl bg-zinc-900/80 border border-zinc-800/90 p-6 sm:p-10 shadow-2xl backdrop-blur-md">
+    <section class="relative overflow-hidden rounded-3xl bg-white/80 border border-slate-300/90 p-6 sm:p-10 shadow-xl backdrop-blur-md">
       <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-300 text-xs font-mono uppercase tracking-widest">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-600/10 border border-violet-600/25 text-violet-800 text-xs font-mono uppercase tracking-widest font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
           MJ STUDIOS &bull; HOME CONSOLE
         </div>
 
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-          Create Beats, Record Vocals &amp; Ask <span class="text-violet-400">mj AI</span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+          Create Beats, Record Vocals &amp; Ask <span class="text-violet-700">mj AI</span>
         </h1>
 
-        <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Welcome to <strong class="text-white">MJ STUDIOS</strong>. Move smoothly from beat making and vocal tracking to mixing, mastering, project management, and instant <strong class="text-cyan-300">mj AI</strong> replies for any song beat, quiz, or analysis.
+        <p class="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Welcome to <strong class="text-slate-900">MJ STUDIOS</strong>. Move smoothly from beat making and vocal tracking to mixing, mastering, project management, and instant <strong class="text-cyan-800">mj AI</strong> replies for any song beat, quiz, or analysis.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="beat-creator.html" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm px-5 py-3 shadow-lg shadow-violet-600/25 transition">
+          <a href="beat-creator.html" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm px-5 py-3 shadow-md shadow-violet-600/20 transition">
             <i data-lucide="drum" class="w-4 h-4"></i>
             <span>Open Beat Creator</span>
           </a>
-          <a href="mj-ai.html" class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm px-5 py-3 border border-zinc-700 transition">
-            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+          <a href="mj-ai.html" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-5 py-3 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i>
             <span>Full mj AI Studio</span>
           </a>
-          <a href="projects.html" class="inline-flex items-center gap-2 rounded-xl bg-zinc-950/80 hover:bg-zinc-900 text-zinc-200 font-semibold text-sm px-5 py-3 border border-zinc-800 transition">
-            <i data-lucide="folder-music" class="w-4 h-4 text-violet-400"></i>
+          <a href="projects.html" class="inline-flex items-center gap-2 rounded-xl bg-white/90 hover:bg-slate-100 text-slate-900 font-semibold text-sm px-5 py-3 border border-slate-300 transition">
+            <i data-lucide="folder-music" class="w-4 h-4 text-violet-700"></i>
             <span>My Projects (<span id="home-project-count">0</span>)</span>
           </a>
         </div>
@@ -94,188 +101,70 @@
     <section class="space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Studio Workflow</h2>
-          <p class="text-xs sm:text-sm text-zinc-400">Jump straight into any stage of your track or AI session.</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Studio Workflow</h2>
+          <p class="text-xs sm:text-sm text-slate-700">Jump straight into any stage of your track or AI session.</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <a href="beat-creator.html" class="group rounded-2xl bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-5 transition flex flex-col justify-between gap-4">
+        <a href="beat-creator.html" class="group rounded-2xl bg-white/80 hover:bg-white border border-slate-300/90 hover:border-violet-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-violet-300">
+            <div class="flex items-center justify-between text-xs font-mono text-violet-700 font-semibold">
               <span>01 / BEAT CREATOR</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-violet-300 transition"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-violet-700 transition"></i>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Drum Sequencer &amp; Grooves</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Build 16-step patterns, adjust tempo and swing, and shape your core rhythm.</p>
+            <h3 class="font-display text-lg font-bold text-slate-900">Drum Sequencer &amp; Grooves</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Build 16-step patterns, adjust tempo and swing, and shape your core rhythm.</p>
           </div>
-          <span class="text-xs font-mono text-zinc-300 group-hover:text-white">Launch Sequencer &rarr;</span>
+          <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-violet-700">Launch Sequencer &rarr;</span>
         </a>
 
-        <a href="vocal-recording.html" class="group rounded-2xl bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800 hover:border-cyan-500/50 p-5 transition flex flex-col justify-between gap-4">
+        <a href="vocal-recording.html" class="group rounded-2xl bg-white/80 hover:bg-white border border-slate-300/90 hover:border-cyan-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-cyan-300">
+            <div class="flex items-center justify-between text-xs font-mono text-cyan-800 font-semibold">
               <span>02 / VOCAL BOOTH</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-cyan-300 transition"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-cyan-800 transition"></i>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Vocal Recording &amp; Takes</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Capture verses, hooks, and ad-libs with clear monitoring and take organization.</p>
+            <h3 class="font-display text-lg font-bold text-slate-900">Vocal Recording &amp; Takes</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Capture verses, hooks, and ad-libs with clear monitoring and take organization.</p>
           </div>
-          <span class="text-xs font-mono text-zinc-300 group-hover:text-white">Enter Vocal Booth &rarr;</span>
+          <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-cyan-800">Enter Vocal Booth &rarr;</span>
         </a>
 
-        <a href="mixing-studio.html" class="group rounded-2xl bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 p-5 transition flex flex-col justify-between gap-4">
+        <a href="mixing-studio.html" class="group rounded-2xl bg-white/80 hover:bg-white border border-slate-300/90 hover:border-emerald-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-emerald-300">
+            <div class="flex items-center justify-between text-xs font-mono text-emerald-800 font-semibold">
               <span>03 / MIXING</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-emerald-300 transition"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-emerald-800 transition"></i>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Balance, EQ &amp; Space</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Carve low-end room for kick and bass, lock vocal presence, and balance levels.</p>
+            <h3 class="font-display text-lg font-bold text-slate-900">Balance, EQ &amp; Space</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Carve low-end room for kick and bass, lock vocal presence, and balance levels.</p>
           </div>
-          <span class="text-xs font-mono text-zinc-300 group-hover:text-white">Open Mixing Studio &rarr;</span>
+          <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-emerald-800">Open Mixing Studio &rarr;</span>
         </a>
 
-        <a href="mastering-studio.html" class="group rounded-2xl bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 p-5 transition flex flex-col justify-between gap-4">
+        <a href="mastering-studio.html" class="group rounded-2xl bg-white/80 hover:bg-white border border-slate-300/90 hover:border-amber-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-amber-300">
+            <div class="flex items-center justify-between text-xs font-mono text-amber-800 font-semibold">
               <span>04 / MASTERING</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-amber-300 transition"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-amber-800 transition"></i>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Loudness &amp; Polish</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Prepare finished tracks with punch, clarity, and streaming-ready loudness targets.</p>
+            <h3 class="font-display text-lg font-bold text-slate-900">Loudness &amp; Polish</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Prepare finished tracks with punch, clarity, and streaming-ready loudness targets.</p>
           </div>
-          <span class="text-xs font-mono text-zinc-300 group-hover:text-white">Open Mastering Studio &rarr;</span>
+          <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-amber-800">Open Mastering Studio &rarr;</span>
         </a>
 
-        <a href="mj-ai.html" class="group rounded-2xl bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800 hover:border-violet-500/50 p-5 transition flex flex-col justify-between gap-4">
+        <a href="mj-ai.html" class="group rounded-2xl bg-white/80 hover:bg-white border border-slate-300/90 hover:border-violet-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-violet-300">
+            <div class="flex items-center justify-between text-xs font-mono text-violet-700 font-semibold">
               <span>05 / mj AI</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-violet-300 transition"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-violet-700 transition"></i>
             </div>
-            <h3 class="font-display text-lg font-bold text-white">Beats, Quizzes &amp; Analysis</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Generate beats for any song or genre, answer any quiz, and run deep analysis.</p>
+            <h3 class="font-display text-lg font-bold text-slate-900">Beats, Quizzes &amp; Analysis</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Generate beats for any song or genre, answer any quiz, and run deep analysis.</p>
           </div>
-          <span class="text-xs font-mono text-zinc-300 group-hover:text-white">Launch mj AI &rarr;</span>
+          <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-violet-700">Launch mj AI &rarr;</span>
         </a>
 
-        <a href="projects.html" class="group rounded-2xl bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800 hover:border-fuchsia-500/50 p-5 transition flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-mono text-fuchsia-300">
-              <span>06 / MY PROJECTS</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-zinc-500 group-hover:text-fuchsia-300 transition"></i>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white">Saved Tracks &amp; Sessions</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">Track BPM, musical keys, production notes, and release status in one place.</p>
-          </div>
-          <span class="text-xs font-mono text-zinc-300 group-hover:text-white">View My Projects &rarr;</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Quick mj AI Home Widget -->
-    <section class="rounded-3xl bg-zinc-900/80 border border-zinc-800 p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Quick Assistant</div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Ask mj AI From Home</h2>
-        </div>
-        <a href="mj-ai.html" class="text-xs font-mono text-violet-300 hover:text-violet-200 underline underline-offset-4">
-          Open Full mj AI Workspace &rarr;
-        </a>
-      </div>
-
-      <div id="home-ai-feed" class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-3 max-h-64 overflow-y-auto text-sm text-zinc-200">
-        <div class="text-xs text-zinc-400">
-          <strong class="text-violet-300">mj AI:</strong> Ready on the home screen. Ask any quiz question, type a song or genre for a beat (e.g., <em>"Make a beat for song Nightfall"</em> or <em>"Amapiano beat at 113 BPM"</em>), or paste numbers/lyrics to analyze.
-        </div>
-      </div>
-
-      <form id="home-ai-form" class="flex flex-col sm:flex-row gap-3">
-        <input
-          id="home-ai-input"
-          type="text"
-          placeholder="Type a quiz question, song/genre beat idea, or data to analyze..."
-          class="flex-1 rounded-xl bg-zinc-950 border border-zinc-800 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"
-        >
-        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3 transition cursor-pointer shrink-0">
-          <i data-lucide="send" class="w-4 h-4"></i>
-          <span>Ask mj AI</span>
-        </button>
-      </form>
-    </section>
-
-  </main>
-
-  <!-- Shared Footer (hydrated by site.js) -->
-  <div id="site-footer"></div>
-
-  <script src="site.js"></script>
-  <script>
-    (function () {
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-          window.lucide.createIcons();
-        }
-      } catch (_) {}
-
-      // Show saved project count on Home
-      try {
-        const countEl = document.getElementById("home-project-count");
-        const saved = JSON.parse(localStorage.getItem("mj_studios_projects_v1") || "[]");
-        if (countEl && Array.isArray(saved)) countEl.textContent = String(saved.length);
-      } catch (_) {}
-
-      // Quick mj AI on Home Screen
-      const form = document.getElementById("home-ai-form");
-      const input = document.getElementById("home-ai-input");
-      const feed = document.getElementById("home-ai-feed");
-      if (!form || !input || !feed) return;
-
-      function pushMsg(who, text) {
-        const row = document.createElement("div");
-        row.className = who === "user"
-          ? "rounded-xl bg-violet-600/15 border border-violet-500/30 px-3.5 py-2.5 text-xs sm:text-sm text-white ml-6 whitespace-pre-line"
-          : "rounded-xl bg-zinc-900/90 border border-zinc-800 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 whitespace-pre-line";
-        row.textContent = (who === "user" ? "You: " : "mj AI: ") + text;
-        feed.appendChild(row);
-        feed.scrollTop = feed.scrollHeight;
-      }
-
-      function quickReply(msg) {
-        const lower = msg.toLowerCase();
-        const math = msg.replace(/,/g, "").match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x×÷])\s*(-?\d+(?:\.\d+)?)/);
-        if (math) {
-          const a = parseFloat(math[1]), op = math[2], b = parseFloat(math[3]);
-          let r = 0;
-          if (op === "+") r = a + b;
-          else if (op === "-") r = a - b;
-          else if (op === "*" || op === "x" || op === "×") r = a * b;
-          else if (op === "/" || op === "÷") r = b !== 0 ? +(a / b).toFixed(4) : "Undefined";
-          return `Answer: ${r} (${a} ${op} ${b} = ${r}).`;
-        }
-        const nums = (msg.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-        if (nums.length >= 2 && (lower.includes("analy") || lower.includes("stats") || lower.includes("data"))) {
-          const sum = nums.reduce((x, y) => x + y, 0);
-          return `Analyzed ${nums.length} numbers — Min: ${Math.min(...nums)}, Max: ${Math.max(...nums)}, Avg: ${+(sum / nums.length).toFixed(2)}.`;
-        }
-        if (lower.includes("beat") || lower.includes("song") || lower.includes("genre") || lower.includes("make ") || lower.includes("create ")) {
-          const bpm = (msg.match(/(\d{2,3})\s*bpm/i) || [])[1] || 108;
-          return `Beat concept queued for "${msg}" at ${bpm} BPM (Kick on 1, 5, 9, 13; syncopated bass & hats). Open mj AI Studio or Beat Creator to play and customize every step.`;
-        }
-        return `Quiz / Question Reply for "${msg}": Identify the core definition, unit, or formula asked in the prompt, eliminate choices that shift the meaning, and verify the exact match.`;
-      }
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const text = input.value.trim();
-        if (!text) return;
-        pushMsg("user", text);
-        input.value = "";
-        pushMsg("ai", quickReply(text));
-      });
-    })();
-  </script>
-</body>
-</html>
+        <a href="projects.html" class="group rounded-2xl bg-white/80 hover:bg-white border border-slate-300/90 hover:border-fuchsia-500 p-5 shadow-md backdrop-blur

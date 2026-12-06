@@ -51,7 +51,7 @@
         </div>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Vocals, Storage &amp; Song Trimmer</h1>
         <p class="text-sm text-zinc-400 mt-1">
-          Allow microphone access, set recording minutes, play beats or files from storage, and trim songs or vocal takes.
+          Allow microphone access, play a song or beat from storage while singing or rapping, set recording minutes, and trim audio.
         </p>
       </div>
 
@@ -88,7 +88,7 @@
         <div class="flex items-center justify-between gap-2">
           <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
             <i data-lucide="hard-drive" class="w-5 h-5 text-violet-400"></i>
-            Storage Beats &amp; Device Song File
+            Storage Beats &amp; Song To Sing Over
           </h2>
           <button id="reload-storage-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-200 transition cursor-pointer">
             Refresh Storage
@@ -111,7 +111,7 @@
         <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <label for="song-file-input" class="text-xs font-mono uppercase text-cyan-300 cursor-pointer">
-              Choose Song / Audio File From Storage (MP3, WAV, OGG, M4A, WEBM)
+              Choose Song / Instrumental From Storage To Sing Over
             </label>
             <span id="song-file-name" class="text-[11px] font-mono text-zinc-400 truncate max-w-[180px]">None selected</span>
           </div>
@@ -146,13 +146,18 @@
         </div>
 
         <div>
-          <label for="vocal-label-input" class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Vocal Take Name</label>
+          <label for="vocal-label-input" class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Vocal / Rap Take Name</label>
           <input id="vocal-label-input" type="text" value="My Vocal Take" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
         </div>
 
         <label class="flex items-center justify-between gap-3 rounded-xl bg-zinc-950/90 border border-zinc-800 px-3.5 py-2.5 text-xs text-zinc-200 cursor-pointer">
-          <span>Auto-play selected storage beat when recording starts</span>
+          <span>Auto-play loaded song or storage beat when recording starts</span>
           <input id="auto-beat-toggle" type="checkbox" checked class="accent-violet-500 w-4 h-4 cursor-pointer">
+        </label>
+
+        <label class="flex items-center justify-between gap-3 rounded-xl bg-zinc-950/90 border border-zinc-800 px-3.5 py-2.5 text-xs text-zinc-200 cursor-pointer">
+          <span>System audio cleanup &amp; live headphone monitor</span>
+          <input id="system-audio-toggle" type="checkbox" checked class="accent-cyan-400 w-4 h-4 cursor-pointer">
         </label>
       </div>
     </section>
@@ -226,65 +231,4 @@
           <input id="trim-end" type="range" min="0" max="10" step="0.1" value="0" class="w-full accent-rose-400 cursor-pointer">
         </div>
         <div>
-          <label for="trim-out-name" class="block text-xs font-mono uppercase text-zinc-400 mb-1">Trimmed File Name</label>
-          <input id="trim-out-name" type="text" value="Trimmed Track" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-400">
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <button id="save-trimmed-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none text-zinc-950 font-bold text-xs uppercase tracking-wider px-5 py-3 transition cursor-pointer">
-          <i data-lucide="scissors" class="w-4 h-4"></i>
-          <span>Cut &amp; Save Trimmed Audio</span>
-        </button>
-
-        <a id="direct-trim-download" download="trimmed-audio.wav" class="hidden inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 transition">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Download Trimmed WAV</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 4. Saved & Recorded Audio List -->
-    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="audio-lines" class="w-5 h-5 text-violet-400"></i>
-          Your Vocals &amp; Trimmed Songs
-        </h2>
-        <span id="clip-count-badge" class="text-xs font-mono text-zinc-400">0 items</span>
-      </div>
-      <div id="clips-container" class="space-y-3">
-        <p class="text-xs text-zinc-500">No recorded vocals or trimmed songs yet.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Shared Footer (hydrated by site.js) -->
-  <div id="site-footer"></div>
-
-  <script src="site.js"></script>
-  <script>
-    (function () {
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-          window.lucide.createIcons();
-        }
-      } catch (_) {}
-
-      const AI_BEAT_KEY = "mj_ai_generated_beat_v1";
-      const BEAT_CREATOR_KEY = "mj_beat_creator_state_v1";
-      const PROJECTS_KEY = "mj_studios_projects_v1";
-
-      const beatPicker = document.getElementById("storage-beat-picker");
-      const reloadStorageBtn = document.getElementById("reload-storage-btn");
-      const toggleBeatBtn = document.getElementById("toggle-beat-btn");
-      const beatBtnText = document.getElementById("beat-btn-text");
-      const autoBeatToggle = document.getElementById("auto-beat-toggle");
-
-      const songFileInput = document.getElementById("song-file-input");
-      const songFileName = document.getElementById("song-file-name");
-      const trimChosenSongBtn = document.getElementById("trim-chosen-song-btn");
-      const songPreviewAudio = document.getElementById("song-preview-audio");
-
-      const minutes
+          <label for="trim-out-name" class="

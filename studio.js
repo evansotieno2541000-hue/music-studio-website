@@ -1,441 +1,164 @@
-// MJ STUDIOS browser tools. Audio stays on the user's device unless they choose to download it.
-(() => {
-  const $ = (id) => document.getElementById(id);
-
-  // Beat sequencer
-  const rows = document.querySelectorAll(".steps");
-  if (rows.length) {
-    const tracks = ["kick", "snare", "hat"];
-    const pattern = {
-      kick: [0, 4, 8, 12],
-      snare: [4, 12],
-      hat: [0, 2, 4, 6, 8, 10, 12, 14]
-    };
-
-    const stepNumbers = $("step-numbers");
-    if (stepNumbers) {
-      stepNumbers.innerHTML = Array.from(
-        { length: 16 },
-        (_, i) => `<span>${i + 1}</span>`
-      ).join("");
-    }
-
-    rows.forEach(row => {
-      const name = row.dataset.track;
-
-      row.innerHTML = Array.from(
-        { length: 16 },
-        (_, i) => `<button class="step ${pattern[name].includes(i) ? "on" : ""}" aria-label="${name} step ${i + 1}" aria-pressed="${pattern[name].includes(i)}"></button>`
-      ).join("");
-
-      row.querySelectorAll(".step").forEach((btn, i) => {
-        btn.addEventListener("click", () => {
-          btn.classList.toggle("on");
-          btn.setAttribute("aria-pressed", String(btn.classList.contains("on")));
-
-          pattern[name] = [...row.querySelectorAll(".step")].flatMap(
-            (b, j) => b.classList.contains("on") ? [j] : []
-          );
-        });
-      });
-    });
-
-    let ctx = null;
-    let timer = null;
-    let current = 0;
-
-    const bpm = $("bpm");
-    const bpmValue = $("bpm-value");
-    const status = $("beat-status");
-
-    bpm?.addEventListener("input", () => {
-      bpmValue.textContent = `${bpm.value} BPM`;
-    });
-
-    function sound(type, time) {
-      if (!ctx) return;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      if (type === "kick") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(130, time);
-        osc.frequency.exponentialRampToValueAtTime(42, time + .13);
-        gain.gain.setValueAtTime(.9, time);
-        gain.gain.exponentialRampToValueAtTime(.001, time + .18);
-        osc.start(time);
-        osc.stop(time + .19);
-      } else if (type === "snare") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(190, time);
-        gain.gain.setValueAtTime(.28, time);
-        gain.gain.exponentialRampToValueAtTime(.001, time + .09);
-        osc.start(time);
-        osc.stop(time + .1);
-      } else {
-        osc.type = "square";
-        osc.frequency.setValueAtTime(9000, time);
-        gain.gain.setValueAtTime(.09, time);
-        gain.gain.exponentialRampToValueAtTime(.001, time + .025);
-        osc.start(time);
-        osc.stop(time + .03);
-      }
-    }
-
-    function tick() {
-      const now = ctx.currentTime;
-
-      tracks.forEach(t => {
-        if (pattern[t].includes(current)) sound(t, now);
-      });
-
-      rows.forEach(row => {
-        row.querySelectorAll(".step").forEach((b, i) => {
-          b.classList.toggle("playing", i === current);
-        });
-      });
-
-      current = (current + 1) % 16;
-    }
-
-    $("play-beat")?.addEventListener("click", async () => {
-      if (timer) return;
-
-      ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-      await ctx.resume();
-
-      current = 0;
-      tick();
-
-      timer = setInterval(tick, 60000 / Number(bpm.value) / 4);
-      status.textContent = "Playing your loop";
-    });
-
-    function stop() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-
-      rows.forEach(r => {
-        r.querySelectorAll(".step").forEach(b => b.classList.remove("playing"));
-      });
-
-      status.textContent = "Playback stopped";
-    }
-
-    $("stop-beat")?.addEventListener("click", stop);
-
-    $("clear-beat")?.addEventListener("click", () => {
-      stop();
-
-      rows.forEach(r => {
-        r.querySelectorAll(".step").forEach(b => {
-          b.classList.remove("on");
-          b.setAttribute("aria-pressed", "false");
-        });
-      });
-
-      tracks.forEach(t => pattern[t] = []);
-      status.textContent = "Pattern cleared";
-    });
-  }
-
-  // Vocal recording: instrumental + microphone are routed to the same recording stream.
-  const file = $("instrumental-file");
-
-  if (file) {
-    let audioCtx;
-    let micStream;
-    let micSource;
-    let analyser;
-    let raf;
-    let recorder;
-    let chunks = [];
-    let mixDest;
-    let mediaElementSource;
-
-    const instrumental = $("instrumental-player");
-    const micStatus = $("mic-status");
-    const start = $("start-record");
-    const stop = $("stop-record");
-    const canvas = $("waveform");
-    const canvasCtx = canvas.getContext("2d");
-
-    let audioUrl = null;
-    let recordingStart = 0;
-    let clockTimer = null;
-    let maxSeconds = 60;
-
-    file.addEventListener("change", () => {
-      if (file.files[0]) {
-        instrumental.src = URL.createObjectURL(file.files[0]);
-        instrumental.load();
-        $("record-status").textContent = "Instrumental loaded. Enable your microphone next.";
-      }
-
-      updateReady();
-    });
-
-    $("duration").addEventListener("change", () => {
-      maxSeconds = Number($("duration").value);
-    });
-
-    async function setupAudio() {
-      if (micStream) return;
-
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          }
-        });
-
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        await audioCtx.resume();
-
-        mixDest = audioCtx.createMediaStreamDestination();
-        micSource = audioCtx.createMediaStreamSource(micStream);
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 1024;
-
-        micSource.connect(analyser);
-        micSource.connect(mixDest);
-
-        if (instrumental.src) {
-          mediaElementSource = audioCtx.createMediaElementSource(instrumental);
-          mediaElementSource.connect(mixDest);
-          mediaElementSource.connect(audioCtx.destination);
-        }
-
-        micStatus.textContent = "Microphone ready";
-        $("record-status").textContent = "Ready to record.";
-
-        drawWave();
-        updateReady();
-
-      } catch (e) {
-        micStatus.textContent = e.name === "NotAllowedError"
-          ? "Microphone permission denied"
-          : "Could not access microphone";
-
-        $("record-status").textContent = "Check browser permissions and try again.";
-      }
-    }
-
-    function drawWave() {
-      if (!analyser || !canvas) return;
-
-      const data = new Uint8Array(analyser.fftSize);
-
-      function frame() {
-        analyser.getByteTimeDomainData(data);
-
-        const w = canvas.width;
-        const h = canvas.height;
-
-        canvasCtx.clearRect(0, 0, w, h);
-        canvasCtx.strokeStyle = "#9b6bff";
-        canvasCtx.lineWidth = 3;
-        canvasCtx.beginPath();
-
-        for (let i = 0; i < data.length; i++) {
-          const x = i / data.length * w;
-          const y = data[i] / 255 * h;
-
-          if (i === 0) canvasCtx.moveTo(x, y);
-          else canvasCtx.lineTo(x, y);
-        }
-
-        canvasCtx.stroke();
-        raf = requestAnimationFrame(frame);
-      }
-
-      frame();
-    }
-
-    function updateReady() {
-      start.disabled = !(micStream && file.files.length);
-    }
-
-    $("mic-check").addEventListener("click", setupAudio);
-
-    start.addEventListener("click", async () => {
-      if (!micStream || !file.files.length) return;
-
-      await audioCtx.resume();
-
-      chunks = [];
-      instrumental.currentTime = 0;
-
-      const mime = [
-        "audio/webm;codecs=opus",
-        "audio/webm",
-        "audio/mp4"
-      ].find(t => MediaRecorder.isTypeSupported(t));
-
-      try {
-        recorder = new MediaRecorder(
-          mixDest.stream,
-          mime ? { mimeType: mime } : undefined
-        );
-      } catch (e) {
-        $("record-status").textContent = "Recording is not supported in this browser.";
-        return;
-      }
-
-      recorder.ondataavailable = e => {
-        if (e.data.size) chunks.push(e.data);
-      };
-
-      recorder.onstop = () => {
-        const blob = new Blob(chunks, {
-          type: recorder.mimeType || "audio/webm"
-        });
-
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
-
-        audioUrl = URL.createObjectURL(blob);
-        $("recorded-player").src = audioUrl;
-        $("download-recording").href = audioUrl;
-        $("download-recording").classList.remove("hidden");
-
-        $("record-status").textContent = "Recording ready. Play it back or download your file.";
-      };
-
-      recorder.start();
-      instrumental.play().catch(() => {});
-
-      recordingStart = Date.now();
-      $("record-status").textContent = "Recording…";
-
-      start.disabled = true;
-      stop.disabled = false;
-
-      clockTimer = setInterval(() => {
-        const elapsed = Math.floor((Date.now() - recordingStart) / 1000);
-
-        $("record-clock").textContent =
-          `${String(Math.floor(elapsed / 60)).padStart(2, "0")}:${String(elapsed % 60).padStart(2, "0")}`;
-
-        if (elapsed >= maxSeconds) finishRecording();
-      }, 250);
-    });
-
-    function finishRecording() {
-      if (recorder && recorder.state !== "inactive") recorder.stop();
-
-      instrumental.pause();
-      clearInterval(clockTimer);
-
-      stop.disabled = true;
-      start.disabled = false;
-
-      $("record-clock").textContent = "Done";
-    }
-
-    stop.addEventListener("click", finishRecording);
-
-    window.addEventListener("beforeunload", () => {
-      if (micStream) micStream.getTracks().forEach(t => t.stop());
-      if (raf) cancelAnimationFrame(raf);
-    });
-  }
-
-  // Project list is local to this browser.
-  if ($("project-form")) {
-    const key = "mj-studios-projects-v1";
-    const list = $("project-list");
-
-    let projects = [];
-
-    try {
-      projects = JSON.parse(localStorage.getItem(key) || "[]");
-    } catch (e) {}
-
-    function render() {
-      list.innerHTML = "";
-
-      if (!projects.length) {
-        list.innerHTML = '<p class="muted">No projects added yet.</p>';
-        return;
-      }
-
-      projects.forEach((p, i) => {
-        const item = document.createElement("div");
-        item.className = "project-item";
-
-        const info = document.createElement("span");
-        const strong = document.createElement("strong");
-        strong.textContent = p.name;
-
-        const small = document.createElement("small");
-        small.textContent = p.note || "No note added";
-
-        info.append(strong, small);
-
-        const del = document.createElement("button");
-        del.className = "btn ghost small-btn";
-        del.textContent = "Remove";
-
-        del.addEventListener("click", () => {
-          projects.splice(i, 1);
-          save();
-        });
-
-        item.append(info, del);
-        list.append(item);
-      });
-    }
-
-    function save() {
-      localStorage.setItem(key, JSON.stringify(projects));
-      render();
-    }
-
-    $("project-form").addEventListener("submit", e => {
-      e.preventDefault();
-
-      projects.push({
-        name: $("project-name").value.trim(),
-        note: $("project-note").value.trim()
-      });
-
-      save();
-      e.target.reset();
-    });
-
-    $("clear-projects").addEventListener("click", () => {
-      if (confirm("Clear your project list from this browser?")) {
-        projects = [];
-        save();
-      }
-    });
-
-    render();
-  }
-
-  // Opens a pre-filled email draft; no form data is sent by this website.
-  $("sponsor-form")?.addEventListener("submit", e => {
-    e.preventDefault();
-
-    const value = id => $(id).value.trim();
-
-    const subject = encodeURIComponent(
-      "MJ STUDIOS partnership enquiry — " + value("company")
-    );
-
-    const body = encodeURIComponent(
-      `Organisation: ${value("company")}\nContact: ${value("contact-name")}\nEmail: ${value("email")}\nInterest: ${value("interest")}\n\nMessage:\n${value("message")}`
-    );
-
-    window.location.href =
-      `mailto:partnerships@mjstudios.example?subject=${subject}&body=${body}`;
+// MJ STUDIOS - Beat Creator
+const beatGrid = document.getElementById("beat-grid");
+
+if (beatGrid) {
+  const tracks = ["Kick", "Snare", "Hi-hat"];
+  const patterns = {};
+
+  tracks.forEach(track => {
+    const key = track.toLowerCase();
+    patterns[key] = Array(16).fill(false);
+    const row = document.createElement("div");
+    row.innerHTML = `
+      <div class="track-name">${track}</div>
+      <div class="step-grid" data-track="${key}">
+        ${Array.from({ length: 16 }, (_, i) =>
+          `<button class="step" aria-label="${track} step ${i + 1}" data-step="${i}"></button>`
+        ).join("")}
+      </div>`;
+    beatGrid.appendChild(row);
   });
-})();
+
+  beatGrid.addEventListener("click", event => {
+    const step = event.target.closest(".step");
+    if (!step) return;
+    const grid = step.closest(".step-grid");
+    const key = grid.dataset.track;
+    const index = Number(step.dataset.step);
+    patterns[key][index] = !patterns[key][index];
+    step.classList.toggle("active", patterns[key][index]);
+  });
+
+  let audioContext;
+  let playing = false;
+  let timer;
+  let currentStep = 0;
+
+  function sound(type, time) {
+    if (!audioContext) return;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    if (type === "kick") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(150, time);
+      osc.frequency.exponentialRampToValueAtTime(45, time + .12);
+      gain.gain.setValueAtTime(.8, time);
+      gain.gain.exponentialRampToValueAtTime(.001, time + .18);
+      osc.start(time);
+      osc.stop(time + .19);
+    } else if (type === "snare") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(180, time);
+      gain.gain.setValueAtTime(.35, time);
+      gain.gain.exponentialRampToValueAtTime(.001, time + .09);
+      osc.start(time);
+      osc.stop(time + .1);
+    } else {
+      const buffer = audioContext.createBuffer(1, audioContext.sampleRate * .04, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = 7000;
+      noise.buffer = buffer;
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.gain.setValueAtTime(.12, time);
+      gain.gain.exponentialRampToValueAtTime(.001, time + .04);
+      noise.start(time);
+    }
+  }
+
+  function tick() {
+    const bpm = Math.max(40, Math.min(200, Number(document.getElementById("bpm").value) || 120));
+    const now = audioContext.currentTime;
+    ["kick", "snare", "hi-hat"].forEach(key => {
+      if (patterns[key][currentStep]) sound(key, now);
+    });
+    currentStep = (currentStep + 1) % 16;
+    timer = setTimeout(tick, 60000 / bpm / 4);
+  }
+
+  document.getElementById("play-beat").addEventListener("click", async () => {
+    if (playing) return;
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    await audioContext.resume();
+    playing = true;
+    currentStep = 0;
+    document.getElementById("beat-status").textContent = "Beat playing...";
+    tick();
+  });
+
+  document.getElementById("stop-beat").addEventListener("click", () => {
+    playing = false;
+    clearTimeout(timer);
+    document.getElementById("beat-status").textContent = "Playback stopped.";
+  });
+
+  document.getElementById("clear-beat").addEventListener("click", () => {
+    Object.keys(patterns).forEach(key => patterns[key].fill(false));
+    beatGrid.querySelectorAll(".step").forEach(step => step.classList.remove("active"));
+    document.getElementById("beat-status").textContent = "Pattern cleared.";
+  });
+}
+
+// MJ STUDIOS - Local project list
+const projectForm = document.getElementById("project-form");
+const projectList = document.getElementById("project-list");
+
+if (projectForm && projectList) {
+  const storageKey = "mjStudiosProjects";
+
+  function renderProjects() {
+    const projects = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    projectList.innerHTML = projects.length
+      ? projects.map((project, index) => `
+          <article class="project-item">
+            <strong>${escapeText(project.name)}</strong>
+            <p>${escapeText(project.note || "No notes added.")}</p>
+            <button class="btn ghost delete-project" data-index="${index}" type="button">DELETE</button>
+          </article>`).join("")
+      : "<p class='muted'>Your saved project ideas will appear here.</p>";
+  }
+
+  function escapeText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[char]));
+  }
+
+  projectForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.getElementById("project-name").value.trim();
+    const note = document.getElementById("project-note").value.trim();
+    if (!name) return;
+    const projects = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    projects.push({ name, note });
+    localStorage.setItem(storageKey, JSON.stringify(projects));
+    projectForm.reset();
+    renderProjects();
+  });
+
+  projectList.addEventListener("click", event => {
+    const button = event.target.closest(".delete-project");
+    if (!button) return;
+    const projects = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    projects.splice(Number(button.dataset.index), 1);
+    localStorage.setItem(storageKey, JSON.stringify(projects));
+    renderProjects();
+  });
+
+  const clearButton = document.getElementById("clear-projects");
+  if (clearButton) {
+    clearButton.addEventListener("click", () => {
+      localStorage.removeItem(storageKey);
+      renderProjects();
+    });
+  }
+
+  renderProjects();
+}

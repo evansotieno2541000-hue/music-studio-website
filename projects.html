@@ -37,7 +37,7 @@
     body {
       background-color: #09090b;
       color: #f4f4f5;
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
         radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
       min-height: 100vh;
@@ -47,14 +47,209 @@
     ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
   </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="projects" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
 
-  <!-- Top Navigation Header -->
-  <header id="site-header" class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
-          <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
+  <!-- Shared Header (hydrated by site.js) -->
+  <div id="site-header"></div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- Page Heading & Project Stats -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          03 / ORGANIZE
         </div>
-        <div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">My Projects</h1>
+        <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Organize song ideas, BPMs, musical keys, production stages, and studio notes locally in your browser.
+        </p>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-zinc-500">Total Tracks</div>
+          <div id="stat-total" class="text-lg sm:text-xl font-mono font-semibold text-white mt-0.5">0</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-violet-400/80">In Work</div>
+          <div id="stat-active" class="text-lg sm:text-xl font-mono font-semibold text-violet-300 mt-0.5">0</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-emerald-400/80">Completed</div>
+          <div id="stat-done" class="text-lg sm:text-xl font-mono font-semibold text-emerald-400 mt-0.5">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Layout: Form Left + Filterable Project Grid Right -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: New Project Form -->
+      <div class="lg:col-span-5 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="folder-plus" class="w-5 h-5 text-violet-400"></i>
+            New Track / Session
+          </h2>
+          <span class="text-[11px] font-mono text-zinc-500">LOCALSTORAGE</span>
+        </div>
+
+        <form id="project-form" class="space-y-4">
+          <div>
+            <label for="project-name" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 m-0">
+              Track / Project Name <span class="text-violet-400">*</span>
+            </label>
+            <input
+              id="project-name"
+              required
+              placeholder="e.g. Midnight Groove (Demo)"
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500"
+            >
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="project-genre" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 m-0">Genre</label>
+              <select id="project-genre" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-violet-500">
+                <option value="Afrobeats">Afrobeats</option>
+                <option value="Amapiano">Amapiano</option>
+                <option value="Drill">Drill</option>
+                <option value="Hip-Hop">Hip-Hop</option>
+                <option value="R&B">R&amp;B</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="project-status" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 m-0">Stage</label>
+              <select id="project-status" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-violet-500">
+                <option value="Idea">Idea</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Mixing">Mixing</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="project-bpm" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 m-0">Tempo (BPM)</label>
+              <input
+                id="project-bpm"
+                type="number"
+                min="40"
+                max="240"
+                placeholder="104"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500"
+              >
+            </div>
+
+            <div>
+              <label for="project-key" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 m-0">Key</label>
+              <input
+                id="project-key"
+                placeholder="F# Minor"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="project-note" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5 m-0">Session Notes</label>
+            <textarea
+              id="project-note"
+              rows="3"
+              placeholder="Arrangement ideas, vocal hook reminders, stem notes..."
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500 resize-y"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-white font-semibold text-xs uppercase tracking-wider py-3.5 px-5 shadow-lg shadow-violet-600/20 transition cursor-pointer"
+          >
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Save Project</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Search, Filters & Saved Projects -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h2 class="font-display text-lg font-bold text-white">Saved Sessions</h2>
+              <span id="visible-count" class="px-2 py-0.5 rounded-full text-xs font-mono bg-zinc-800 text-zinc-300 border border-zinc-700">0</span>
+            </div>
+
+            <button
+              id="clear-projects"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-400 hover:text-rose-400 hover:bg-zinc-800/80 border border-zinc-800 transition cursor-pointer self-start sm:self-auto"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear All</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search title, key, notes..."
+              class="sm:col-span-1 rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500"
+            >
+
+            <select id="filter-status" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-violet-500">
+              <option value="ALL">All Stages</option>
+              <option value="Idea">Idea</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Mixing">Mixing</option>
+              <option value="Completed">Completed</option>
+            </select>
+
+            <select id="filter-genre" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs font-mono text-zinc-300 focus:outline-none focus:border-violet-500">
+              <option value="ALL">All Genres</option>
+              <option value="Afrobeats">Afrobeats</option>
+              <option value="Amapiano">Amapiano</option>
+              <option value="Drill">Drill</option>
+              <option value="Hip-Hop">Hip-Hop</option>
+              <option value="R&B">R&amp;B</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="project-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-zinc-900 border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">Project saved</span>
+    </div>
+  </div>
+
+  <script src="site.js"></script>
+  <script src="studio.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

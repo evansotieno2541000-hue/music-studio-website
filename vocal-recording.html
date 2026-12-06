@@ -1,91 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090710">
-<title>Your recording room. | MJ STUDIOS</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocal Recording | MJ STUDIOS</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="record">
-<div id="site-header"></div>
-<main>
-<section class="page-hero">
-<span class="eyebrow">MJ STUDIOS / RECORD</span>
-<h1>Your recording room.</h1>
-<p>Load an instrumental, connect a microphone and record your vocals. Use headphones to reduce instrumental bleed into your microphone.</p>
-</section>
+  <div id="site-header"></div>
+  <main>
+    <section class="page-heading">
+      <span class="eyebrow">02 / RECORD</span>
+      <h1>Vocal Recording</h1>
+      <p>Prepare your instrumental, microphone and recording space. This page introduces the recording process.</p>
+    </section>
+    <section class="content">
+      <div class="panel">
+        <h2>Recording room</h2>
+        <p>This starter website does not yet include a full multitrack recording system. You can use your computer's recording software to record and edit professional vocal takes.</p>
+        <label for="instrumental-file">Choose an instrumental audio file</label>
+        <input id="instrumental-file" type="file" accept="audio/*">
+        <audio id="instrumental-player" controls style="width:100%; margin-top:20px"></audio>
+        <div class="control-row">
+          <button class="btn primary" id="mic-check" type="button">CHECK MICROPHONE</button>
+        </div>
+        <p class="status" id="mic-status">Choose an instrumental, then check your microphone.</p>
+        <p class="muted">Tip: Use headphones to prevent your instrumental from leaking into your microphone recording.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script>
+    const fileInput = document.getElementById("instrumental-file");
+    const player = document.getElementById("instrumental-player");
+    let currentAudioUrl;
 
-<section class="tool-section">
-<div class="record-grid">
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = URL.createObjectURL(file);
+      player.src = currentAudioUrl;
+    });
 
-<div class="panel">
-<span class="eyebrow">01 / INSTRUMENTAL</span>
-<h2>Choose your backing track</h2>
-
-<label class="file-drop">
-<span class="file-symbol">＋</span>
-<strong>Select an audio file</strong>
-<small>MP3, WAV, M4A or supported audio format</small>
-<input id="instrumental-file" type="file" accept="audio/*">
-</label>
-
-<audio id="instrumental-player" controls></audio>
-
-<div class="field">
-<label for="duration">Recording limit</label>
-<select id="duration">
-<option value="30">30 seconds</option>
-<option value="60" selected>1 minute</option>
-<option value="120">2 minutes</option>
-<option value="180">3 minutes</option>
-<option value="300">5 minutes</option>
-<option value="600">10 minutes</option>
-</select>
-</div>
-</div>
-
-<div class="panel">
-<span class="eyebrow">02 / MICROPHONE</span>
-<h2>Check your input</h2>
-<p class="muted">Allow microphone access when your browser asks. Your browser may show a permission prompt.</p>
-
-<canvas id="waveform" width="720" height="150" aria-label="Live microphone waveform"></canvas>
-
-<div class="transport">
-<button class="btn ghost" id="mic-check">Enable microphone</button>
-<span class="muted" id="mic-status">Microphone not connected</span>
-</div>
-</div>
-</div>
-
-<div class="panel record-panel">
-<span class="eyebrow">03 / CAPTURE</span>
-<h2>Record your performance</h2>
-
-<div class="record-clock" id="record-clock">00:00</div>
-
-<div class="transport">
-<button class="btn primary" id="start-record" disabled>● Start recording</button>
-<button class="btn ghost" id="stop-record" disabled>■ Stop recording</button>
-</div>
-
-<p class="muted" id="record-status">Choose an instrumental and enable your microphone to begin.</p>
-
-<audio id="recorded-player" controls></audio>
-
-<a class="btn ghost hidden" id="download-recording" download="mj-studios-recording.webm">Download recording</a>
-</div>
-
-<div class="notice">
-<strong>Recording note</strong>
-<p>This browser-based starter records the instrumental and microphone together into one audio file. It is not a multitrack DAW. Use headphones, and keep this page open until you download your recording.</p>
-</div>
-</section>
-</main>
-
-<div id="site-footer"></div>
-<script src="site.js"></script>
-<script src="studio.js"></script>
+    document.getElementById("mic-check").addEventListener("click", async () => {
+      const status = document.getElementById("mic-status");
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
+        status.textContent = "Microphone access is working. You're ready to record using recording software.";
+      } catch (error) {
+        status.textContent = "Microphone access was not granted. Check your browser permissions and try again.";
+      }
+    });
+  </script>
+  <script src="site.js"></script>
 </body>
 </html>

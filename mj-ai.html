@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mj AI | MJ STUDIOS</title>
+  <title>mj AI | MJ STUDIOS — Phase 05 AI Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,8 +38,8 @@
       background-color: #09090b;
       color: #f4f4f5;
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.09) 0%, transparent 40%);
       min-height: 100vh;
     }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -57,7 +57,7 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
 
-    <!-- Phase Heading & Telemetry (Matches Beat Creator / Vocal / Mixing / Mastering / Projects) -->
+    <!-- Phase Heading & Telemetry -->
     <section class="page-heading flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
       <div>
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
@@ -66,7 +66,7 @@
         </div>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">mj AI</h1>
         <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
-          Create 16-step beats with instant audio preview, research music production techniques, get arrangement &amp; mixing advice, and control MJ STUDIOS modules when you grant permission.
+          Send messages to <strong>mj AI</strong> to generate beats in <strong>any genre</strong> with multi-channel Web Audio synthesis, answer quiz questions with step-by-step explanations, run deep track/lyric/data analysis, and control MJ STUDIOS pages with your permission.
         </p>
       </div>
 
@@ -100,8 +100,97 @@
     <!-- Main Workspace Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- Left Column: Permission Gate + Beat Studio Controls -->
+      <!-- Left Column: Universal Genre Beat Engine + Permissions + Session Analyzer -->
       <aside class="lg:col-span-5 space-y-6">
+
+        <!-- Universal Genre Beat Maker Card -->
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 shadow-xl backdrop-blur-md space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="drum" class="w-4 h-4 text-violet-400"></i>
+              Any-Genre Beat Engine
+            </h2>
+            <span id="active-pattern-badge" class="text-[11px] font-mono text-violet-300">Afrobeats • 104 BPM</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="col-span-2">
+              <label for="mj-genre" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">Genre (Type Any Genre)</label>
+              <input
+                id="mj-genre"
+                list="genre-suggestions"
+                value="Afrobeats"
+                placeholder="e.g. Gengetone, Amapiano, Phonk, Rhumba..."
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500"
+              >
+              <datalist id="genre-suggestions">
+                <option value="Afrobeats"></option>
+                <option value="Amapiano"></option>
+                <option value="Gengetone"></option>
+                <option value="Bongo Flava"></option>
+                <option value="Drill"></option>
+                <option value="Trap"></option>
+                <option value="Hip-Hop"></option>
+                <option value="Boom Bap"></option>
+                <option value="R&B"></option>
+                <option value="Dancehall"></option>
+                <option value="Reggaeton"></option>
+                <option value="House"></option>
+                <option value="Techno"></option>
+                <option value="Lo-Fi"></option>
+                <option value="Phonk"></option>
+                <option value="Dubstep"></option>
+                <option value="Gospel"></option>
+                <option value="Rhumba"></option>
+                <option value="Jazz"></option>
+                <option value="Rock"></option>
+                <option value="Synthwave"></option>
+                <option value="Ambient"></option>
+              </datalist>
+            </div>
+            <div>
+              <label for="mj-bpm" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">BPM</label>
+              <input id="mj-bpm" type="number" min="45" max="220" value="104" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-violet-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="mj-swing" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">Groove Swing: <span id="mj-swing-val" class="text-violet-300">12%</span></label>
+              <input id="mj-swing" type="range" min="0" max="45" value="12" class="w-full accent-violet-500 cursor-pointer">
+            </div>
+            <div>
+              <label for="mj-root-note" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">Bass / 808 Key</label>
+              <select id="mj-root-note" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-violet-500">
+                <option value="C">C (65.4 Hz)</option>
+                <option value="D">D (73.4 Hz)</option>
+                <option value="E">E (82.4 Hz)</option>
+                <option value="F" selected>F (87.3 Hz)</option>
+                <option value="G">G (98.0 Hz)</option>
+                <option value="A">A (55.0 Hz)</option>
+                <option value="B">B (61.7 Hz)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Visual 16-Step Preview Grid (Kick, Bass/808, Snare, Hat, Perc) -->
+          <div id="ai-step-preview" class="space-y-1.5 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3"></div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button id="ai-gen-beat-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs py-2.5 px-3 transition cursor-pointer">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>Create Beat</span>
+            </button>
+            <button id="ai-play-beat-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs py-2.5 px-3 transition cursor-pointer">
+              <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span id="ai-play-label">Play</span>
+            </button>
+            <button id="ai-send-beat-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/30 font-semibold text-xs py-2.5 px-3 transition cursor-pointer">
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              <span>Send to Studio</span>
+            </button>
+          </div>
+        </div>
 
         <!-- Permission & Site Control Panel -->
         <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 shadow-xl backdrop-blur-md space-y-4">
@@ -115,14 +204,14 @@
             </button>
           </div>
           <p class="text-xs text-zinc-400">
-            mj AI only accesses or controls website features after you turn on permission below (or approve a prompt request).
+            mj AI only accesses or controls website features after you grant permission below or approve a prompt request.
           </p>
 
           <div class="space-y-2.5">
             <label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-zinc-950/90 border border-zinc-800 cursor-pointer">
               <div>
                 <div class="text-xs font-semibold text-white">1. Beat Creator Control</div>
-                <div class="text-[11px] text-zinc-400">Allow mj AI to write 16-step drum patterns &amp; BPM to Beat Creator.</div>
+                <div class="text-[11px] text-zinc-400">Allow mj AI to write 16-step patterns &amp; BPM into Beat Creator.</div>
               </div>
               <input id="perm-beats" type="checkbox" class="mt-1 accent-violet-500 w-4 h-4 cursor-pointer">
             </label>
@@ -130,7 +219,7 @@
             <label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-zinc-950/90 border border-zinc-800 cursor-pointer">
               <div>
                 <div class="text-xs font-semibold text-white">2. My Projects Storage Access</div>
-                <div class="text-[11px] text-zinc-400">Allow mj AI to read saved tracks and save new song ideas to My Projects.</div>
+                <div class="text-[11px] text-zinc-400">Allow mj AI to read and save tracks in My Projects.</div>
               </div>
               <input id="perm-projects" type="checkbox" class="mt-1 accent-violet-500 w-4 h-4 cursor-pointer">
             </label>
@@ -138,71 +227,26 @@
             <label class="flex items-start justify-between gap-3 p-3 rounded-xl bg-zinc-950/90 border border-zinc-800 cursor-pointer">
               <div>
                 <div class="text-xs font-semibold text-white">3. Studio Page Navigation</div>
-                <div class="text-[11px] text-zinc-400">Allow mj AI to open Beat Creator, Vocal Recording, Mixing, or Mastering pages.</div>
+                <div class="text-[11px] text-zinc-400">Allow mj AI to open studio phase pages automatically.</div>
               </div>
               <input id="perm-navigate" type="checkbox" class="mt-1 accent-violet-500 w-4 h-4 cursor-pointer">
             </label>
           </div>
         </div>
 
-        <!-- Live AI Beat Generator & Audition Card -->
-        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 shadow-xl backdrop-blur-md space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-display text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="drum" class="w-4 h-4 text-violet-400"></i>
-              mj AI Beat Maker
-            </h2>
-            <span id="active-pattern-badge" class="text-[11px] font-mono text-violet-300">Afrobeats • 104 BPM</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="mj-genre" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">Style</label>
-              <select id="mj-genre" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500">
-                <option value="Afrobeats">Afrobeats</option>
-                <option value="Amapiano">Amapiano</option>
-                <option value="Drill">Drill</option>
-                <option value="Hip-Hop">Hip-Hop</option>
-                <option value="R&B">R&amp;B</option>
-              </select>
-            </div>
-            <div>
-              <label for="mj-bpm" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">BPM</label>
-              <input id="mj-bpm" type="number" min="50" max="200" value="104" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-violet-500">
-            </div>
-          </div>
-
-          <!-- Visual 16-Step Preview Grid -->
-          <div id="ai-step-preview" class="space-y-1.5 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3"></div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <button id="ai-gen-beat-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs py-2.5 px-3 transition cursor-pointer">
-              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-              <span>Generate</span>
-            </button>
-            <button id="ai-play-beat-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs py-2.5 px-3 transition cursor-pointer">
-              <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i>
-              <span id="ai-play-label">Play</span>
-            </button>
-            <button id="ai-send-beat-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/30 font-semibold text-xs py-2.5 px-3 transition cursor-pointer">
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-              <span>Send to Studio</span>
-            </button>
-          </div>
-        </div>
-
       </aside>
 
-      <!-- Right Column: mj AI Chat, Research & Site Command Console -->
-      <div class="lg:col-span-7 bg-zinc-900/80 border border-zinc-800 rounded-2xl shadow-xl backdrop-blur-md flex flex-col min-h-[600px] overflow-hidden">
+      <!-- Right Column: Interactive mj AI Message Center -->
+      <div class="lg:col-span-7 bg-zinc-900/80 border border-zinc-800 rounded-2xl shadow-xl backdrop-blur-md flex flex-col min-h-[680px] overflow-hidden">
+        <!-- Top Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-zinc-800/80 bg-zinc-950/70">
           <div class="flex items-center gap-2">
-            <i data-lucide="bot" class="w-4 h-4 text-violet-400"></i>
-            <span class="text-xs font-mono uppercase tracking-wider text-zinc-200">mj AI Command &amp; Research Console</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-200">mj AI Message Center — Quiz, Analysis &amp; Any-Genre Beats</span>
           </div>
           <div class="flex items-center gap-2">
             <button id="toggle-api-drawer" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 transition cursor-pointer">
-              API Key (Optional)
+              Cloud API (Optional)
             </button>
             <button id="clear-mj-chat" type="button" class="text-[11px] font-mono text-zinc-400 hover:text-rose-400 transition cursor-pointer">
               Clear
@@ -210,10 +254,10 @@
           </div>
         </div>
 
-        <!-- Collapsible Optional Cloud LLM Drawer -->
+        <!-- Optional Cloud API Drawer -->
         <div id="api-drawer" class="hidden px-5 py-3.5 bg-zinc-950/90 border-b border-zinc-800 space-y-2.5">
           <div class="text-[11px] font-mono text-zinc-400">
-            Optional: Add an OpenAI-compatible endpoint &amp; key for deeper cloud research (kept in your browser only).
+            Optional: Add an OpenAI-compatible API endpoint &amp; key for cloud-backed answers (stored only in your browser).
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input id="mj-api-endpoint" type="url" value="https://api.openai.com/v1/chat/completions" class="rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200">
@@ -222,48 +266,52 @@
           </div>
         </div>
 
-        <!-- Quick Action Chips -->
+        <!-- Quick Action & Test Chips -->
         <div class="px-5 py-3 border-b border-zinc-800/70 bg-zinc-950/40 flex flex-wrap gap-2">
-          <button type="button" data-mj-cmd="Create an Amapiano beat at 113 BPM and send it to Beat Creator" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
-            + Create Amapiano Beat
+          <button type="button" data-mj-cmd="Create a Gengetone beat at 108 BPM" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
+            Beat: Gengetone 108 BPM
           </button>
-          <button type="button" data-mj-cmd="Research best vocal EQ, compression, and reverb settings for Afrobeats" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/25 transition cursor-pointer">
-            Research Vocal Mix
+          <button type="button" data-mj-cmd="Make a Rhumba beat at 116 BPM" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
+            Beat: Rhumba 116 BPM
           </button>
-          <button type="button" data-mj-cmd="Save a new project called Sunset Rhythm at 104 BPM in F Minor" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-emerald-300 border border-emerald-500/25 transition cursor-pointer">
-            Save Track to Projects
+          <button type="button" data-mj-cmd="Quiz: What is the frequency range of human vocal presence and which EQ band boosts clarity? A) 20-60 Hz B) 2-5 kHz C) 16-20 kHz D) 100-150 Hz" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/25 transition cursor-pointer">
+            Quiz: Vocal Presence
           </button>
-          <button type="button" data-mj-cmd="Open Vocal Recording studio" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">
-            Open Vocal Booth
+          <button type="button" data-mj-cmd="Analyze this session: BPM 114, Key F Minor, Verse 1: Midnight lights calling out my name in the rain / Chorus: We rise above the static and we never fade again. Metrics: 1400, 1900, 2650, 3400, 5100" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/25 transition cursor-pointer">
+            Analyze Track &amp; Lyrics
           </button>
         </div>
 
-        <!-- Conversation Thread -->
-        <div id="mj-messages" class="flex-1 p-5 space-y-4 overflow-y-auto max-h-[420px]">
+        <!-- Conversation Feed -->
+        <div id="mj-messages" class="flex-1 p-5 space-y-4 overflow-y-auto max-h-[470px]">
           <div class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
             <div class="text-[10px] font-mono uppercase tracking-widest text-violet-400 mb-1">mj AI</div>
-            Welcome to <strong>Phase 05 — mj AI</strong>. Ask me to:
+            Send any message below. I am ready to:
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs text-zinc-300">
-              <li><strong>Create beats:</strong> e.g. <em>"Make a Drill beat at 142 BPM"</em> or <em>"Generate an Afrobeats groove"</em></li>
-              <li><strong>Research &amp; advise:</strong> e.g. <em>"Research LUFS mastering targets"</em> or <em>"Advise on 808 and kick separation"</em></li>
-              <li><strong>Control the website (with your permission):</strong> e.g. <em>"Send beat to Beat Creator"</em>, <em>"Save project Night Drive"</em>, or <em>"Open Mixing Studio"</em></li>
+              <li><strong>Create a beat in any genre:</strong> e.g. <em>"Make a Bongo Flava beat"</em>, <em>"Create a Techno groove at 132 BPM"</em>, or <em>"Make a Jazz or Rhumba beat"</em>—with Kick, 808/Bass, Snare, Hi-Hat, and Percussion preview.</li>
+              <li><strong>Answer &amp; solve quizzes:</strong> Paste any multiple-choice, music theory, audio engineering, math, science, tech, or general quiz question for a direct answer + explanation.</li>
+              <li><strong>Perform deep analysis:</strong> Paste lyrics, song sections, BPM/key specs, or numbers/metrics for statistical, trend, cadence, and mix/arrangement analysis.</li>
+              <li><strong>Control the website (with permission):</strong> Send beats to Beat Creator, save projects, or open any studio phase.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Prompt Input -->
-        <form id="mj-form" class="p-4 border-t border-zinc-800/80 bg-zinc-950/80 flex gap-2.5">
-          <input
+        <!-- Multi-Line Message Box -->
+        <form id="mj-form" class="p-4 border-t border-zinc-800/80 bg-zinc-950/85 space-y-2.5">
+          <textarea
             id="mj-input"
-            type="text"
+            rows="2"
             required
-            placeholder="Tell mj AI to create a beat, research a topic, give advice, or control the site..."
-            class="flex-1 rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"
-          >
-          <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 transition cursor-pointer">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Ask mj AI</span>
-          </button>
+            placeholder="Message mj AI... (Ask any quiz question, paste text/numbers to analyze, or request a beat in any genre)"
+            class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 resize-y"
+          ></textarea>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[11px] font-mono text-zinc-500">Press Enter to send &bull; Shift+Enter for new line</span>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 shadow-lg shadow-violet-600/20 transition cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+          </div>
         </form>
       </div>
 
@@ -278,208 +326,5 @@
     (function () {
       if (window.lucide) window.lucide.createIcons();
 
-      // 1. Studio background loader
-      const bgCandidates = [
-        "studio-background.jpg",
-        "studio-background.png",
-        "studio-background.webp",
-        "assets/studio-background.jpg",
-        "images/studio-background.jpg"
-      ];
-      (function probeBg(i) {
-        if (i >= bgCandidates.length) return;
-        const img = new Image();
-        img.onload = () => {
-          document.body.style.backgroundImage = `
-            linear-gradient(180deg, rgba(9, 9, 11, 0.82) 0%, rgba(9, 9, 11, 0.90) 55%, rgba(9, 9, 11, 0.96) 100%),
-            url("${bgCandidates[i]}")
-          `;
-          document.body.style.backgroundPosition = "center top";
-          document.body.style.backgroundSize = "cover";
-          document.body.style.backgroundRepeat = "no-repeat";
-          document.body.style.backgroundAttachment = "fixed";
-        };
-        img.onerror = () => probeBg(i + 1);
-        img.src = bgCandidates[i];
-      })(0);
-
-      // 2. Permission Management
-      const PERM_KEY = "mj_ai_permissions_v1";
-      const AI_BEAT_BRIDGE_KEY = "mj_ai_generated_beat_v1";
-      const PROJECTS_KEY = "mj_studios_projects_v1";
-
-      const permBeats = document.getElementById("perm-beats");
-      const permProjects = document.getElementById("perm-projects");
-      const permNavigate = document.getElementById("perm-navigate");
-      const grantAllBtn = document.getElementById("grant-all-perms");
-      const permCountReadout = document.getElementById("perm-count-readout");
-
-      function getPermissions() {
-        return {
-          beats: Boolean(permBeats.checked),
-          projects: Boolean(permProjects.checked),
-          navigate: Boolean(permNavigate.checked)
-        };
-      }
-
-      function savePermissions() {
-        const p = getPermissions();
-        localStorage.setItem(PERM_KEY, JSON.stringify(p));
-        const count = [p.beats, p.projects, p.navigate].filter(Boolean).length;
-        permCountReadout.textContent = `${count} / 3 Granted`;
-      }
-
-      function loadPermissions() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(PERM_KEY) || "{}");
-          permBeats.checked = Boolean(saved.beats);
-          permProjects.checked = Boolean(saved.projects);
-          permNavigate.checked = Boolean(saved.navigate);
-        } catch (_) {}
-        savePermissions();
-      }
-
-      [permBeats, permProjects, permNavigate].forEach((el) => el.addEventListener("change", savePermissions));
-      grantAllBtn.addEventListener("click", () => {
-        permBeats.checked = true;
-        permProjects.checked = true;
-        permNavigate.checked = true;
-        savePermissions();
-        addMessage("ai", "All 3 website control permissions granted. mj AI can now update Beat Creator, manage My Projects, and open studio pages for you.");
-      });
-
-      // 3. Beat Patterns & Web Audio Synthesizer
-      const GENRE_TEMPLATES = {
-        Afrobeats: {
-          bpm: 104,
-          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-          snare: [0,0,0,1, 0,0,1,0, 0,0,0,1, 0,0,1,0],
-          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
-          perc:  [0,0,1,0, 0,1,0,0, 0,0,1,0, 0,1,0,1]
-        },
-        Amapiano: {
-          bpm: 113,
-          kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-          hat:   [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-          perc:  [0,0,1,0, 0,0,1,1, 0,0,1,0, 0,1,0,0]
-        },
-        Drill: {
-          bpm: 142,
-          kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-          hat:   [1,0,1,1, 0,1,1,0, 1,0,1,1, 0,1,1,1],
-          perc:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,1,0,1]
-        },
-        "Hip-Hop": {
-          bpm: 92,
-          kick:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-          perc:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,1,0]
-        },
-        "R&B": {
-          bpm: 78,
-          kick:  [1,0,0,0, 0,0,0,0, 0,1,1,0, 0,0,0,0],
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,1, 1,0,1,0],
-          perc:  [0,0,0,1, 0,0,0,0, 0,0,0,0, 0,1,0,0]
-        }
-      };
-
-      const genreSelect = document.getElementById("mj-genre");
-      const bpmInput = document.getElementById("mj-bpm");
-      const previewEl = document.getElementById("ai-step-preview");
-      const patternBadge = document.getElementById("active-pattern-badge");
-      const genBeatBtn = document.getElementById("ai-gen-beat-btn");
-      const playBeatBtn = document.getElementById("ai-play-beat-btn");
-      const playLabel = document.getElementById("ai-play-label");
-      const sendBeatBtn = document.getElementById("ai-send-beat-btn");
-      const synthReadout = document.getElementById("synth-state-readout");
-
-      let currentBeat = JSON.parse(JSON.stringify(GENRE_TEMPLATES.Afrobeats));
-      let currentGenre = "Afrobeats";
-      let audioCtx = null;
-      let isPlaying = false;
-      let stepTimer = null;
-      let currentStep = 0;
-
-      function renderBeatPreview() {
-        patternBadge.textContent = `${currentGenre} • ${currentBeat.bpm} BPM`;
-        const tracks = [
-          { key: "kick", label: "KICK", color: "bg-violet-500" },
-          { key: "snare", label: "SNARE", color: "bg-cyan-400" },
-          { key: "hat", label: "HAT", color: "bg-emerald-400" },
-          { key: "perc", label: "PERC", color: "bg-amber-400" }
-        ];
-
-        previewEl.innerHTML = "";
-        tracks.forEach((tr) => {
-          const row = document.createElement("div");
-          row.className = "flex items-center gap-2";
-
-          const name = document.createElement("span");
-          name.className = "w-11 text-[10px] font-mono text-zinc-400 shrink-0";
-          name.textContent = tr.label;
-          row.appendChild(name);
-
-          const stepsWrap = document.createElement("div");
-          stepsWrap.className = "grid gap-1 flex-1";
-          stepsWrap.style.gridTemplateColumns = "repeat(16, minmax(0, 1fr))";
-
-          currentBeat[tr.key].forEach((val, idx) => {
-            const cell = document.createElement("button");
-            cell.type = "button";
-            const activePlay = isPlaying && idx === currentStep;
-            cell.className = `h-4 rounded-sm transition cursor-pointer ${
-              val ? tr.color : "bg-zinc-800/90 hover:bg-zinc-700"
-            } ${activePlay ? "ring-2 ring-white scale-110" : ""}`;
-            cell.addEventListener("click", () => {
-              currentBeat[tr.key][idx] = val ? 0 : 1;
-              renderBeatPreview();
-            });
-            stepsWrap.appendChild(cell);
-          });
-
-          row.appendChild(stepsWrap);
-          previewEl.appendChild(row);
-        });
-      }
-
-      function generateBeatFor(genre, customBpm, vary) {
-        const base = GENRE_TEMPLATES[genre] || GENRE_TEMPLATES.Afrobeats;
-        const copy = JSON.parse(JSON.stringify(base));
-        if (customBpm) copy.bpm = Math.max(50, Math.min(200, Number(customBpm) || base.bpm));
-        if (vary) {
-          ["hat", "perc"].forEach((ch) => {
-            copy[ch] = copy[ch].map((v, i) => (i % 4 === 0 ? v : Math.random() < 0.25 ? (v ? 0 : 1) : v));
-          });
-        }
-        currentGenre = genre;
-        currentBeat = copy;
-        genreSelect.value = genre;
-        bpmInput.value = copy.bpm;
-        renderBeatPreview();
-      }
-
-      function triggerDrumHit(type, time) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        if (type === "kick") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(145, time);
-          osc.frequency.exponentialRampToValueAtTime(38, time + 0.14);
-          gain.gain.setValueAtTime(0.85, time);
-          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
-          osc.start(time);
-          osc.stop(time + 0.19);
-        } else if (type === "snare") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(210, time);
-          osc.frequency.exponentialRampToValueAtTime(95, time + 0.09);
-          gain.gain.setValueAtTime(0.45, time);
-          gain.gain.exponentialRamp
+      // =========================================================================
+      //

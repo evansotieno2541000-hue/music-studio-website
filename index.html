@@ -71,10 +71,31 @@
       </div>
     </div>
 
-    <div class="hero-art">
-      <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
+    <div class="hero-art relative flex items-center justify-center">
+      <div class="hero-image w-full h-full" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
 
-      <div class="floating-card max-w-xs">
+      <!-- Centered Studio Logo Overlay -->
+      <div class="absolute inset-0 z-10 flex items-center justify-center p-6 pointer-events-none">
+        <div class="pointer-events-auto flex flex-col items-center justify-center text-center rounded-3xl bg-zinc-950/75 border border-zinc-700/70 backdrop-blur-md px-7 py-6 shadow-2xl shadow-black/70">
+          <img
+            id="hero-center-logo"
+            src="logo.png"
+            alt="MJ STUDIOS Logo"
+            class="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-2xl drop-shadow-[0_10px_25px_rgba(139,92,246,0.45)]"
+          >
+          <div id="hero-logo-fallback" class="hidden w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/30">
+            <i data-lucide="audio-waveform" class="w-12 h-12 text-white"></i>
+          </div>
+          <span class="mt-3 font-display font-extrabold tracking-widest text-sm sm:text-base text-white uppercase">
+            MJ STUDIOS
+          </span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-violet-300 mt-0.5">
+            SOUND &bull; PRODUCTION &bull; MASTERING
+          </span>
+        </div>
+      </div>
+
+      <div class="floating-card max-w-xs z-20">
         <span class="tiny-label">CONTROL ROOM &amp; BOOTH</span>
         <strong>MJ STUDIOS Suite</strong>
         <span class="muted">16-step sequencer, live mic monitor &amp; project tracker</span>
@@ -264,6 +285,7 @@
         window.lucide.createIcons();
       }
 
+      // 1. Studio Background Loader
       const bgCandidates = [
         "studio-background.jpg",
         "studio-background.png",
@@ -305,6 +327,37 @@
         img.onerror = () => probeBg(index + 1);
         img.src = bgCandidates[index];
       })(0);
+
+      // 2. Hero Center Logo Auto-Loader
+      const logoImg = document.getElementById("hero-center-logo");
+      const logoFallback = document.getElementById("hero-logo-fallback");
+      const logoCandidates = [
+        "logo.png",
+        "logo.jpg",
+        "logo.jpeg",
+        "logo.webp",
+        "mj-logo.png",
+        "mj-logo.jpg",
+        "assets/logo.png",
+        "assets/logo.jpg",
+        "images/logo.png",
+        "images/logo.jpg"
+      ];
+
+      if (logoImg) {
+        let logoIdx = 0;
+        logoImg.addEventListener("error", () => {
+          if (logoIdx < logoCandidates.length) {
+            logoImg.src = logoCandidates[logoIdx++];
+          } else {
+            logoImg.classList.add("hidden");
+            if (logoFallback) {
+              logoFallback.classList.remove("hidden");
+              if (window.lucide) window.lucide.createIcons();
+            }
+          }
+        });
+      }
     })();
   </script>
 </body>

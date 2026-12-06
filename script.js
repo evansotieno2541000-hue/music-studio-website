@@ -1,939 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocal Recording | MJ STUDIOS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090b',
+              panel: '#121216',
+              card: '#18181d',
+              border: '#27272f',
+              accent: '#8b5cf6',
+              accentHover: '#7c3aed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
+</head>
+<body data-page="vocal" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
 
-"use strict";
+  <!-- Top Navigation Header -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold tracking-tight text-lg text-white">MJ STUDIOS</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-zinc-800 text-zinc-400 rounded border border-zinc-700/60">Workspace v2.0</span>
+        </div>
+      </a>
 
-/* =================================
-   MJ STUDIOS - RECORDING ENGINE
-================================= */
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400">
+        <a href="beat-creator.html" class="hover:text-white transition">01 / Beat Creator</a>
+        <a href="vocal-recording.html" class="text-white flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+          02 / Vocals
+        </a>
+        <a href="mixing-studio.html" class="hover:text-white transition">03 / Mixing</a>
+        <a href="mastering-studio.html" class="hover:text-white transition">04 / Mastering</a>
+        <a href="projects.html" class="hover:text-white transition">My Projects</a>
+      </nav>
 
+      <div class="flex items-center gap-2">
+        <a href="beat-creator.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Beat Studio</span>
+        </a>
+        <a href="mixing-studio.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-600/20 transition">
+          <span>Mixing</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
 
-/* =================================
-   GET WEBSITE ELEMENTS
-================================= */
+        <!-- Mobile Menu Toggle -->
+        <button id="menuBtn" type="button" aria-label="Toggle navigation" class="lg:hidden p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
 
-const songMinutes = document.getElementById("songMinutes");
+    <!-- Mobile Navigation Drawer -->
+    <div id="navigation" class="hidden lg:hidden border-t border-zinc-800/80 bg-zinc-950/95 px-4 py-3 space-y-1 text-sm font-medium text-zinc-300">
+      <a href="index.html" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 hover:text-white">Home</a>
+      <a href="beat-creator.html" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 hover:text-white">01 / Beat Creator</a>
+      <a href="vocal-recording.html" class="block px-3 py-2 rounded-lg bg-violet-500/10 text-violet-300">02 / Vocal Recording</a>
+      <a href="mixing-studio.html" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 hover:text-white">03 / Mixing Studio</a>
+      <a href="mastering-studio.html" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 hover:text-white">04 / Mastering Studio</a>
+      <a href="projects.html" class="block px-3 py-2 rounded-lg hover:bg-zinc-900 hover:text-white">My Projects</a>
+    </div>
+  </header>
 
-const beatInput = document.getElementById("beatInput");
-const beatPlayer = document.getElementById("beatPlayer");
-const beatDetails = document.getElementById("beatDetails");
-const beatName = document.getElementById("beatName");
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
 
-const startBtn = document.getElementById("startBtn");
-const stopBtn = document.getElementById("stopBtn");
+    <!-- Page Heading & Recording Telemetry -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          02 / RECORD
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Vocal Recording Room</h1>
+        <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Load your instrumental beat, set your session length, monitor live vocal waveforms, and record your performance mixed directly with your track.
+        </p>
+      </div>
 
-const micStatus = document.getElementById("micStatus");
-const micIndicator = document.getElementById("micIndicator");
+      <!-- Quick Telemetry Pills -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-zinc-500">Status</div>
+          <div id="status" class="text-sm sm:text-base font-mono font-semibold text-white mt-1 truncate">STUDIO READY</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-violet-400/80">Elapsed</div>
+          <div id="elapsedTime" class="text-lg sm:text-xl font-mono font-semibold text-violet-300 mt-0.5">00:00</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-cyan-400/80">Remaining</div>
+          <div id="remainingTime" class="text-lg sm:text-xl font-mono font-semibold text-cyan-400 mt-0.5">03:00</div>
+        </div>
+      </div>
+    </section>
 
-const status = document.getElementById("status");
+    <!-- Recording Studio Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-const elapsedTime = document.getElementById("elapsedTime");
-const remainingTime = document.getElementById("remainingTime");
-const progressBar = document.getElementById("progressBar");
+      <!-- Left Column: Beat & Session Setup -->
+      <div class="lg:col-span-5 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="settings-2" class="w-5 h-5 text-violet-400"></i>
+            Session Setup
+          </h2>
+          <span class="text-[11px] font-mono text-zinc-500">BOOTH INPUT</span>
+        </div>
 
-const recordingLabel = document.getElementById("recordingLabel");
-const recordingHint = document.getElementById("recordingHint");
+        <!-- Instrumental Beat File Picker -->
+        <div>
+          <label for="beatInput" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+            Instrumental Beat <span class="text-violet-400">*</span>
+          </label>
+          <label for="beatInput" class="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 hover:border-violet-500 bg-zinc-950/80 hover:bg-zinc-900/80 px-4 py-5 text-center cursor-pointer transition">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center">
+              <i data-lucide="file-audio" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-white">Choose an audio beat file</span>
+              <span class="block text-[11px] font-mono text-zinc-500 mt-0.5">MP3, WAV, OGG, M4A · Loops automatically</span>
+            </div>
+          </label>
+          <input id="beatInput" type="file" accept="audio/*" class="hidden">
 
-const recordingResults = document.getElementById("recordingResults");
+          <div id="beatDetails" class="hidden mt-3 rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-zinc-500 font-mono">LOADED BEAT:</span>
+              <span id="beatName" class="font-mono font-medium text-cyan-300 truncate">No file selected</span>
+            </div>
+            <audio id="beatPlayer" controls class="w-full h-9 rounded-lg"></audio>
+          </div>
+        </div>
 
-const waveformCanvas = document.getElementById("waveform");
-const canvasContext = waveformCanvas.getContext("2d");
+        <!-- Session Duration -->
+        <div>
+          <label for="songMinutes" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+            Song Duration (Minutes)
+          </label>
+          <input
+            id="songMinutes"
+            type="number"
+            min="0.1"
+            max="60"
+            step="0.1"
+            value="3"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition"
+          >
+        </div>
 
-const menuBtn = document.getElementById("menuBtn");
-const navigation = document.getElementById("navigation");
+        <!-- Microphone Status Pill -->
+        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="micIndicator" class="w-2.5 h-2.5 rounded-full bg-zinc-600 shrink-0 transition"></span>
+            <span id="micStatus" class="text-xs font-mono text-zinc-400 truncate">Microphone standby</span>
+          </div>
+          <i data-lucide="mic" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+        </div>
+      </div>
 
+      <!-- Right Column: Live Booth, Waveform & Output -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span id="recordingLabel" class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-zinc-400">
+                STANDBY BOOTH
+              </span>
+              <h2 class="font-display text-xl font-bold text-white mt-0.5">Live Vocal Monitor</h2>
+            </div>
 
-/* =================================
-   RECORDING VARIABLES
-================================= */
+            <div class="flex items-center gap-2.5">
+              <button
+                id="startBtn"
+                type="button"
+                disabled
+                class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 shadow-lg shadow-violet-600/20 transition cursor-pointer"
+              >
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span>START RECORDING</span>
+              </button>
 
-let audioContext = null;
+              <button
+                id="stopBtn"
+                type="button"
+                disabled
+                class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-rose-950/60 text-rose-300 border border-rose-500/30 disabled:opacity-40 disabled:pointer-events-none font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition cursor-pointer"
+              >
+                <i data-lucide="square" class="w-3.5 h-3.5"></i>
+                <span>STOP</span>
+              </button>
+            </div>
+          </div>
 
-let microphoneStream = null;
-let microphoneSource = null;
+          <!-- Progress Bar -->
+          <div class="space-y-1.5">
+            <div class="w-full h-2 rounded-full bg-zinc-950 border border-zinc-800 overflow-hidden">
+              <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-200"></div>
+            </div>
+            <p id="recordingHint" class="text-xs font-mono text-zinc-400">
+              Please select your instrumental beat.
+            </p>
+          </div>
 
-let beatSource = null;
+          <!-- Live Waveform Canvas -->
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800/90 p-3">
+            <canvas id="waveform" class="w-full h-44 rounded-lg block"></canvas>
+          </div>
+        </div>
 
-let analyser = null;
-let analyserData = null;
+        <!-- Recorded Take Output Container -->
+        <div id="recordingResults"></div>
+      </div>
 
-let recordingDestination = null;
+    </section>
+  </main>
 
-let mediaRecorder = null;
-let recordingChunks = [];
+  <!-- Footer -->
+  <footer id="site-footer" class="border-t border-zinc-800/80 mt-16 py-6 text-center text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>&copy; <span id="year"></span> MJ STUDIOS. Creative Production Suite.</span>
+      <span class="font-mono text-zinc-600">CRAFTED FOR SOUND DESIGNERS &amp; ARTISTS</span>
+    </div>
+  </footer>
 
-let beatObjectURL = null;
+  <!-- MJ STUDIOS - RECORDING ENGINE -->
+  <script>
+    "use strict";
 
-let recordingActive = false;
+    (function () {
+      const songMinutes = document.getElementById("songMinutes");
 
-let recordingStartTime = 0;
-let recordingDuration = 0;
+      const beatInput = document.getElementById("beatInput");
+      const beatPlayer = document.getElementById("beatPlayer");
+      const beatDetails = document.getElementById("beatDetails");
+      const beatName = document.getElementById("beatName");
 
-let timerInterval = null;
-let animationFrame = null;
+      const startBtn = document.getElementById("startBtn");
+      const stopBtn = document.getElementById("stopBtn");
 
-let lastRecordingURL = null;
+      const micStatus = document.getElementById("micStatus");
+      const micIndicator = document.getElementById("micIndicator");
 
+      const status = document.getElementById("status");
 
-/* =================================
-   MOBILE NAVIGATION
-================================= */
+      const elapsedTime = document.getElementById("elapsedTime");
+      const remainingTime = document.getElementById("remainingTime");
+      const progressBar = document.getElementById("progressBar");
 
-menuBtn.addEventListener("click", () => {
+      const recordingLabel = document.getElementById("recordingLabel");
+      const recordingHint = document.getElementById("recordingHint");
 
-    navigation.classList.toggle("active");
+      const recordingResults = document.getElementById("recordingResults");
 
-});
+      const waveformCanvas = document.getElementById("waveform");
+      const canvasContext = waveformCanvas.getContext("2d");
 
-navigation.querySelectorAll("a").forEach(link => {
+      const menuBtn = document.getElementById("menuBtn");
+      const navigation = document.getElementById("navigation");
 
-    link.addEventListener("click", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-        navigation.classList.remove("active");
+      let audioContext = null;
 
-    });
+      let microphoneStream = null;
+      let microphoneSource = null;
 
-});
+      let beatSource = null;
 
+      let analyser = null;
+      let analyserData = null;
 
-/* =================================
-   HELPER: FORMAT TIME
-================================= */
+      let recordingDestination = null;
 
-function formatTime(totalSeconds) {
+      let mediaRecorder = null;
+      let recordingChunks = [];
 
-    const seconds = Math.max(0, Math.floor(totalSeconds));
+      let beatObjectURL = null;
 
-    const minutes = Math.floor(seconds / 60);
+      let recordingActive = false;
 
-    const remainingSeconds = seconds % 60;
+      let recordingStartTime = 0;
+      let recordingDuration = 0;
 
-    return (
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(remainingSeconds).padStart(2, "0")
-    );
+      let timerInterval = null;
+      let animationFrame = null;
 
-}
+      let lastRecordingURL = null;
 
+      /* =================================
+         MOBILE NAVIGATION
+      ================================= */
 
-/* =================================
-   UPDATE RECORDING READINESS
-================================= */
+      if (menuBtn && navigation) {
+        menuBtn.addEventListener("click", () => {
+          navigation.classList.toggle("hidden");
+          navigation.classList.toggle("active");
+        });
 
-function updateReadiness() {
+        navigation.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            navigation.classList.add("hidden");
+            navigation.classList.remove("active");
+          });
+        });
+      }
 
-    const minutes = Number(songMinutes.value);
+      /* =================================
+         HELPER: FORMAT TIME
+      ================================= */
 
-    const validDuration =
-        Number.isFinite(minutes) &&
-        minutes >= 0.1 &&
-        minutes <= 60;
+      function formatTime(totalSeconds) {
+        const seconds = Math.max(0, Math.floor(totalSeconds));
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return (
+          String(minutes).padStart(2, "0") +
+          ":" +
+          String(remainingSeconds).padStart(2, "0")
+        );
+      }
 
-    const beatSelected = beatInput.files.length > 0;
+      /* =================================
+         UPDATE RECORDING READINESS
+      ================================= */
 
-    startBtn.disabled =
-        recordingActive ||
-        !validDuration ||
-        !beatSelected;
+      function updateReadiness() {
+        const minutes = Number(songMinutes.value);
 
-    if (!validDuration) {
+        const validDuration =
+          Number.isFinite(minutes) &&
+          minutes >= 0.1 &&
+          minutes <= 60;
 
-        recordingHint.textContent =
+        const beatSelected = beatInput.files.length > 0;
+
+        startBtn.disabled =
+          recordingActive ||
+          !validDuration ||
+          !beatSelected;
+
+        if (!validDuration) {
+          recordingHint.textContent =
             "Enter a duration between 0.1 and 60 minutes.";
-
-    } else if (!beatSelected) {
-
-        recordingHint.textContent =
+        } else if (!beatSelected) {
+          recordingHint.textContent =
             "Please select your instrumental beat.";
-
-    } else {
-
-        recordingHint.textContent =
+        } else {
+          recordingHint.textContent =
             "Your studio is ready. Press START RECORDING.";
+        }
 
-    }
-
-    if (validDuration && !recordingActive) {
-
-        remainingTime.textContent =
+        if (validDuration && !recordingActive) {
+          remainingTime.textContent =
             formatTime(minutes * 60);
+        }
+      }
 
-    }
+      songMinutes.addEventListener("input", updateReadiness);
 
-}
+      /* =================================
+         SELECT INSTRUMENTAL BEAT
+      ================================= */
 
-songMinutes.addEventListener("input", updateReadiness);
+      beatInput.addEventListener("change", () => {
+        const file = beatInput.files[0];
 
+        if (!file) return;
 
-/* =================================
-   SELECT INSTRUMENTAL BEAT
-================================= */
+        if (!file.type.startsWith("audio/")) {
+          alert("Please select a valid audio file.");
+          beatInput.value = "";
+          updateReadiness();
+          return;
+        }
 
-beatInput.addEventListener("change", () => {
+        if (beatObjectURL) {
+          URL.revokeObjectURL(beatObjectURL);
+        }
 
-    const file = beatInput.files[0];
+        beatObjectURL = URL.createObjectURL(file);
 
-    if (!file) return;
+        beatPlayer.src = beatObjectURL;
+        beatPlayer.loop = true;
+        beatPlayer.load();
 
-    if (!file.type.startsWith("audio/")) {
+        beatName.textContent = file.name;
+        beatDetails.classList.remove("hidden");
 
-        alert("Please select a valid audio file.");
-
-        beatInput.value = "";
+        status.textContent = "BEAT SELECTED";
 
         updateReadiness();
+      });
 
-        return;
+      /* =================================
+         PREPARE AUDIO ENGINE
+      ================================= */
 
-    }
-
-    if (beatObjectURL) {
-
-        URL.revokeObjectURL(beatObjectURL);
-
-    }
-
-    beatObjectURL = URL.createObjectURL(file);
-
-    beatPlayer.src = beatObjectURL;
-
-    beatPlayer.loop = true;
-
-    beatPlayer.load();
-
-    beatName.textContent = file.name;
-
-    beatDetails.classList.remove("hidden");
-
-    status.textContent = "BEAT SELECTED";
-
-    updateReadiness();
-
-});
-
-
-/* =================================
-   PREPARE AUDIO ENGINE
-================================= */
-
-async function prepareAudioEngine() {
-
-    if (!navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia) {
-
-        throw new Error(
+      async function prepareAudioEngine() {
+        if (!navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia) {
+          throw new Error(
             "Microphone access requires HTTPS and a supported browser."
-        );
+          );
+        }
 
-    }
-
-    if (!window.MediaRecorder) {
-
-        throw new Error(
+        if (!window.MediaRecorder) {
+          throw new Error(
             "Your browser does not support audio recording."
-        );
+          );
+        }
 
-    }
-
-    /* Create audio context once */
-
-    if (!audioContext) {
-
-        const AudioContextClass =
+        if (!audioContext) {
+          const AudioContextClass =
             window.AudioContext ||
             window.webkitAudioContext;
 
-        if (!AudioContextClass) {
-
+          if (!AudioContextClass) {
             throw new Error(
-                "Web Audio is not supported by your browser."
+              "Web Audio is not supported by your browser."
             );
+          }
 
-        }
+          audioContext = new AudioContextClass();
 
-        audioContext = new AudioContextClass();
+          analyser = audioContext.createAnalyser();
+          analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0.75;
+          analyserData = new Uint8Array(analyser.fftSize);
 
-        /* Create microphone analyser */
-
-        analyser = audioContext.createAnalyser();
-
-        analyser.fftSize = 2048;
-
-        analyser.smoothingTimeConstant = 0.75;
-
-        analyserData = new Uint8Array(
-            analyser.fftSize
-        );
-
-        /* Create destination for final mixed recording */
-
-        recordingDestination =
+          recordingDestination =
             audioContext.createMediaStreamDestination();
 
-        /* Connect instrumental beat to audio engine */
-
-        beatSource =
+          beatSource =
             audioContext.createMediaElementSource(beatPlayer);
 
-        /* Send beat to speakers */
+          beatSource.connect(audioContext.destination);
+          beatSource.connect(recordingDestination);
+        }
 
-        beatSource.connect(audioContext.destination);
+        await audioContext.resume();
+      }
 
-        /* Also send beat into the recording */
+      /* =================================
+         CONNECT MICROPHONE
+      ================================= */
 
-        beatSource.connect(recordingDestination);
+      async function connectMicrophone() {
+        micStatus.textContent =
+          "Waiting for microphone permission...";
 
-    }
-
-    await audioContext.resume();
-
-}
-
-
-/* =================================
-   CONNECT MICROPHONE
-================================= */
-
-async function connectMicrophone() {
-
-    micStatus.textContent =
-        "Waiting for microphone permission...";
-
-    microphoneStream =
-        await navigator.mediaDevices.getUserMedia({
-
+        microphoneStream =
+          await navigator.mediaDevices.getUserMedia({
             audio: {
-                echoCancellation: true,
-                noiseSuppression: true,
-                autoGainControl: true
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true
             }
+          });
 
-        });
-
-    microphoneSource =
-        audioContext.createMediaStreamSource(
+        microphoneSource =
+          audioContext.createMediaStreamSource(
             microphoneStream
-        );
+          );
 
-    /* Analyse microphone sound for waveform */
+        microphoneSource.connect(analyser);
+        microphoneSource.connect(recordingDestination);
 
-    microphoneSource.connect(analyser);
+        micStatus.textContent =
+          "Microphone connected successfully.";
 
-    /* Mix microphone into final recording */
+        micIndicator.classList.remove("bg-zinc-600");
+        micIndicator.classList.add("bg-emerald-400", "shadow-sm", "shadow-emerald-400/70", "connected");
+      }
 
-    microphoneSource.connect(recordingDestination);
+      async function cleanupSession() {
+        clearInterval(timerInterval);
+        cancelAnimationFrame(animationFrame);
 
-    micStatus.textContent =
-        "Microphone connected successfully.";
+        if (microphoneSource) {
+          microphoneSource.disconnect();
+          microphoneSource = null;
+        }
 
-    micIndicator.classList.add("connected");
+        if (microphoneStream) {
+          microphoneStream.getTracks().forEach(track => track.stop());
+          microphoneStream = null;
+        }
 
-}
+        micIndicator.classList.remove("bg-emerald-400", "shadow-sm", "shadow-emerald-400/70", "connected");
+        micIndicator.classList.add("bg-zinc-600");
+      }
 
+      /* =================================
+         START RECORDING
+      ================================= */
 
-/* =================================
-   START RECORDING
-================================= */
+      startBtn.addEventListener("click", async () => {
+        if (recordingActive) return;
 
-startBtn.addEventListener("click", async () => {
+        const minutes = Number(songMinutes.value);
 
-    if (recordingActive) return;
+        if (
+          !Number.isFinite(minutes) ||
+          minutes < 0.1 ||
+          minutes > 60
+        ) {
+          alert("Choose a valid song duration.");
+          return;
+        }
 
-    const minutes = Number(songMinutes.value);
+        if (!beatInput.files.length) {
+          alert("Please select your instrumental beat first.");
+          return;
+        }
 
-    if (
-        !Number.isFinite(minutes) ||
-        minutes < 0.1 ||
-        minutes > 60
-    ) {
-
-        alert("Choose a valid song duration.");
-
-        return;
-
-    }
-
-    if (!beatInput.files.length) {
-
-        alert("Please select your instrumental beat first.");
-
-        return;
-
-    }
-
-    recordingDuration = minutes * 60;
-
-    startBtn.disabled = true;
-
-    status.textContent = "PREPARING STUDIO";
-
-    recordingHint.textContent =
-        "Preparing your recording session...";
-
-    try {
-
-        /* Prepare the audio system */
-
-        await prepareAudioEngine();
-
-        /* Ask user for microphone permission */
-
-        await connectMicrophone();
-
-        /* Reset previous recording data */
-
-        recordingChunks = [];
-
-        /* Select a recording format supported by the browser */
-
-        const supportedFormats = [
-
-            "audio/webm;codecs=opus",
-            "audio/webm",
-            "audio/mp4"
-
-        ];
-
-        const selectedFormat = supportedFormats.find(format => {
-
-            return MediaRecorder.isTypeSupported(format);
-
-        });
-
-        const recorderOptions = selectedFormat
-            ? { mimeType: selectedFormat }
-            : {};
-
-        /* Create recorder for microphone + instrumental mix */
-
-        mediaRecorder = new MediaRecorder(
-            recordingDestination.stream,
-            recorderOptions
-        );
-
-        mediaRecorder.addEventListener(
-            "dataavailable",
-            event => {
-
-                if (event.data && event.data.size > 0) {
-
-                    recordingChunks.push(event.data);
-
-                }
-
-            }
-        );
-
-        mediaRecorder.addEventListener(
-            "stop",
-            saveRecording
-        );
-
-        /* Start instrumental playback */
-
-        beatPlayer.currentTime = 0;
-
-        await beatPlayer.play();
-
-        /* Start recording */
-
-        mediaRecorder.start();
-
-        recordingActive = true;
-
-        recordingStartTime = Date.now();
+        recordingDuration = minutes * 60;
 
         startBtn.disabled = true;
 
-        stopBtn.disabled = false;
-
-        status.textContent = "RECORDING";
-
-        recordingLabel.textContent = "● LIVE RECORDING";
-
-        recordingLabel.classList.add("active");
+        status.textContent = "PREPARING STUDIO";
 
         recordingHint.textContent =
+          "Preparing your recording session...";
+
+        try {
+          await prepareAudioEngine();
+          await connectMicrophone();
+
+          recordingChunks = [];
+
+          const supportedFormats = [
+            "audio/webm;codecs=opus",
+            "audio/webm",
+            "audio/mp4"
+          ];
+
+          const selectedFormat = supportedFormats.find(format => {
+            return MediaRecorder.isTypeSupported(format);
+          });
+
+          const recorderOptions = selectedFormat
+            ? { mimeType: selectedFormat }
+            : {};
+
+          mediaRecorder = new MediaRecorder(
+            recordingDestination.stream,
+            recorderOptions
+          );
+
+          mediaRecorder.addEventListener(
+            "dataavailable",
+            event => {
+              if (event.data && event.data.size > 0) {
+                recordingChunks.push(event.data);
+              }
+            }
+          );
+
+          mediaRecorder.addEventListener(
+            "stop",
+            saveRecording
+          );
+
+          beatPlayer.currentTime = 0;
+          await beatPlayer.play();
+
+          mediaRecorder.start();
+
+          recordingActive = true;
+          recordingStartTime = Date.now();
+
+          startBtn.disabled = true;
+          stopBtn.disabled = false;
+
+          status.textContent = "RECORDING";
+          status.className = "text-sm sm:text-base font-mono font-semibold text-rose-400 mt-1 truncate";
+
+          recordingLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> LIVE RECORDING`;
+          recordingLabel.className = "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-400 active";
+
+          recordingHint.textContent =
             "Your song is being recorded. Sing into your microphone!";
 
-        /* Start timer */
+          startTimer();
+          drawWaveform();
+        } catch (error) {
+          console.error("Recording error:", error);
 
-        startTimer();
-
-        /* Start live waveform */
-
-        drawWaveform();
-
-    } catch (error) {
-
-        console.error("Recording error:", error);
-
-        alert(
+          alert(
             "Could not start recording: " + error.message
-        );
+          );
 
-        await cleanupSession();
+          await cleanupSession();
 
-        status.textContent = "STUDIO READY";
+          status.textContent = "STUDIO READY";
+          status.className = "text-sm sm:text-base font-mono font-semibold text-white mt-1 truncate";
 
-        recordingHint.textContent =
+          recordingHint.textContent =
             "Check microphone permission and try again.";
 
-        updateReadiness();
-
-    }
-
-});
-
-
-/* =================================
-   RECORDING TIMER
-================================= */
-
-function startTimer() {
-
-    clearInterval(timerInterval);
-
-    timerInterval = setInterval(() => {
-
-        if (!recordingActive) return;
-
-        const elapsed =
-            (Date.now() - recordingStartTime) / 1000;
-
-        const remaining = Math.max(
-            0,
-            recordingDuration - elapsed
-        );
-
-        elapsedTime.textContent =
-            formatTime(elapsed);
-
-        remainingTime.textContent =
-            formatTime(remaining);
-
-        const progress = Math.min(
-            100,
-            (elapsed / recordingDuration) * 100
-        );
-
-        progressBar.style.width = progress + "%";
-
-        /* Automatically stop at selected duration */
-
-        if (elapsed >= recordingDuration) {
-
-            stopRecording(true);
-
+          updateReadiness();
         }
+      });
 
-    }, 200);
+      /* =================================
+         RECORDING TIMER
+      ================================= */
 
-}
-
-
-/* =================================
-   LIVE AUDIO WAVEFORM
-================================= */
-
-function drawWaveform() {
-
-    if (!recordingActive || !analyser) return;
-
-    animationFrame = requestAnimationFrame(
-        drawWaveform
-    );
-
-    const width = waveformCanvas.clientWidth;
-
-    const height = waveformCanvas.clientHeight;
-
-    const pixelRatio = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
-
-    const requiredWidth = Math.round(width * pixelRatio);
-
-    const requiredHeight = Math.round(height * pixelRatio);
-
-    if (
-        waveformCanvas.width !== requiredWidth ||
-        waveformCanvas.height !== requiredHeight
-    ) {
-
-        waveformCanvas.width = requiredWidth;
-
-        waveformCanvas.height = requiredHeight;
-
-    }
-
-    canvasContext.setTransform(
-        pixelRatio,
-        0,
-        0,
-        pixelRatio,
-        0,
-        0
-    );
-
-    /* Read actual microphone waveform */
-
-    analyser.getByteTimeDomainData(analyserData);
-
-    canvasContext.clearRect(0, 0, width, height);
-
-    const center = height / 2;
-
-    /* Center line */
-
-    canvasContext.beginPath();
-
-    canvasContext.strokeStyle = "#493455";
-
-    canvasContext.lineWidth = 1;
-
-    canvasContext.moveTo(0, center);
-
-    canvasContext.lineTo(width, center);
-
-    canvasContext.stroke();
-
-    /* Draw sound wave */
-
-    canvasContext.beginPath();
-
-    canvasContext.strokeStyle = "#c084fc";
-
-    canvasContext.lineWidth = 2.5;
-
-    canvasContext.shadowBlur = 12;
-
-    canvasContext.shadowColor = "#a855f7";
-
-    const step = width / analyserData.length;
-
-    for (
-        let i = 0;
-        i < analyserData.length;
-        i++
-    ) {
-
-        const sample = (analyserData[i] - 128) / 128;
-
-        /*
-          Loud sounds have larger deviations
-          from the center line.
-
-          Quiet sounds have smaller deviations.
-        */
-
-        const y = center + sample * center * 0.95;
-
-        const x = i * step;
-
-        if (i === 0) {
-
-            canvasContext.moveTo(x, y);
-
-        } else {
-
-            canvasContext.lineTo(x, y);
-
-        }
-
-    }
-
-    canvasContext.stroke();
-
-    canvasContext.shadowBlur = 0;
-
-}
-
-
-/* =================================
-   STOP RECORDING
-================================= */
-
-stopBtn.addEventListener("click", () => {
-
-    stopRecording(false);
-
-});
-
-
-function stopRecording(automatic = false) {
-
-    if (!recordingActive) return;
-
-    recordingActive = false;
-
-    clearInterval(timerInterval);
-
-    cancelAnimationFrame(animationFrame);
-
-    stopBtn.disabled = true;
-
-    recordingLabel.textContent = "RECORDING FINISHED";
-
-    recordingLabel.classList.remove("active");
-
-    status.textContent = "PROCESSING AUDIO";
-
-    recordingHint.textContent = automatic
-        ? "Your selected recording duration has been reached."
-        : "You stopped the recording.";
-
-    beatPlayer.pause();
-
-    /* Stop MediaRecorder and preserve final audio data */
-
-    if (
-        mediaRecorder &&
-        mediaRecorder.state !== "inactive"
-    ) {
-
-        mediaRecorder.stop();
-
-    }
-
-    /* Disconnect and stop microphone */
-
-    if (microphoneSource) {
-
-        microphoneSource.disconnect();
-
-        microphoneSource = null;
-
-    }
-
-    if (microphoneStream) {
-
-        microphoneStream.getTracks().forEach(track => {
-
-            track.stop();
-
-        });
-
-        microphoneStream = null;
-
-    }
-
-    micIndicator.classList.remove("connected");
-
-    micStatus.textContent = "Microphone disconnected";
-
-    /* Reset buttons */
-
-    updateReadiness();
-
-    startBtn.disabled = !beatInput.files.length;
-
-}
-
-
-/* =================================
-   SAVE FINISHED RECORDING
-================================= */
-
-function saveRecording() {
-
-    if (!recordingChunks.length) {
-
-        status.textContent = "NO AUDIO RECORDED";
-
-        return;
-
-    }
-
-    const mimeType =
-        mediaRecorder.mimeType || "audio/webm";
-
-    const extension = mimeType.includes("mp4")
-        ? "mp4"
-        : "webm";
-
-    /* Combine microphone and beat into one file */
-
-    const audioBlob = new Blob(recordingChunks, {
-
-        type: mimeType
-
-    });
-
-    const recordingURL =
-        URL.createObjectURL(audioBlob);
-
-    if (lastRecordingURL) {
-
-        URL.revokeObjectURL(lastRecordingURL);
-
-    }
-
-    lastRecordingURL = recordingURL;
-
-    /* Create result interface */
-
-    const result = document.createElement("div");
-
-    result.className = "recording-result";
-
-    const heading = document.createElement("h4");
-
-    heading.textContent = "MJ STUDIOS - MY NEW SONG";
-
-    const description = document.createElement("p");
-
-    description.textContent =
-        "Your vocals and instrumental recording are ready.";
-
-    description.style.color = "#b6a5c1";
-
-    description.style.fontSize = "12px";
-
-    description.style.marginBottom = "15px";
-
-    const player = document.createElement("audio");
-
-    player.controls = true;
-
-    player.src = recordingURL;
-
-    const download = document.createElement("a");
-
-    download.href = recordingURL;
-
-    download.download =
-        "MJ-STUDIOS-RECORDING-" +
-        Date.now() +
-        "." +
-        extension;
-
-    download.className = "download-btn";
-
-    download.textContent = "⬇ DOWNLOAD MY SONG";
-
-    result.appendChild(heading);
-
-    result.appendChild(description);
-
-    result.appendChild(player);
-
-    result.appendChild(download);
-
-    recordingResults.innerHTML = "";
-
-    recordingResults.appendChild(result);
-
-    status.textContent = "RECORDING COMPLETE";
-
-    recordingHint.textContent =
-        "Your song is ready. Listen or download it!";
-
-    elapsedTime.textContent =
-        formatTime(recordingDuration);
-
-    remainingTime.textContent = "00:00";
-
-    progressBar.style.width = "100%";
-
-}
-
-
-/* =================================
-   CLEAN UP WHEN PAGE IS CLOSED
-================================= */
-
-window.addEventListener("pagehide", () => {
-
-    clearInterval(timerInterval);
-
-    cancelAnimationFrame(animationFrame);
-
-    if (microphoneStream) {
-
-        microphoneStream.getTracks().forEach(track => {
-
-            track.stop();
-
-        });
-
-    }
-
-    if (audioContext && audioContext.state !== "closed") {
-
-        audioContext.close();
-
-    }
-
-    if (beatObjectURL) {
-
-        URL.revokeObjectURL(beatObjectURL);
-
-    }
-
-    if (lastRecordingURL) {
-
-        URL.revokeObjectURL(lastRecordingURL);
-
-    }
-
-});
-
-
-/* =================================
-   INITIALIZE WEBSITE
-================================= */
-
-function drawIdleWaveform() {
-
-    const width = waveformCanvas.clientWidth;
-
-    const height = waveformCanvas.clientHeight;
-
-    const pixelRatio = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
-
-    waveformCanvas.width = Math.round(width * pixelRatio);
-
-    waveformCanvas.height = Math.round(height * pixelRatio);
-
-    canvasContext.setTransform(
-        pixelRatio,
-        0,
-        0,
-        pixelRatio,
-        0,
-        0
-    );
-
-    canvasContext.clearRect(0, 0, width, height);
-
-    canvasContext.beginPath();
-
-    canvasContext.strokeStyle = "#624477";
-
-    canvasContext.lineWidth = 2;
-
-    canvasContext.moveTo(0, height / 2);
-
-    canvasContext.lineTo(width, height / 2);
-
-    canvasContext.stroke();
-
-}
-
-window.addEventListener("resize", () => {
-
-    if (!recordingActive) {
-
-        drawIdleWaveform();
-
-    }
-
-});
-
-drawIdleWaveform();
-
-updateReadiness();
+      function startTimer() {

@@ -40,7 +40,7 @@
   <!-- Shared Header (hydrated by site.js) -->
   <div id="site-header"></div>
 
-  <!-- Hero Section with Music Creation Video Showcase -->
+  <!-- Hero Section -->
   <section class="hero">
     <div class="hero-copy">
       <span class="eyebrow">
@@ -71,80 +71,13 @@
       </div>
     </div>
 
-    <!-- Big Hero Space: Music Creation Video Reel -->
-    <div class="w-full rounded-2xl bg-zinc-900/85 border border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-md">
-      <!-- Top Reel Header & Session Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-zinc-800/90 bg-zinc-950/80">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-300">STUDIO SESSIONS REEL</span>
-        </div>
+    <div class="hero-art">
+      <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
 
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-video-tab="beats" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-violet-600 text-white transition cursor-pointer">
-            01 Beat Making
-          </button>
-          <button type="button" data-video-tab="vocals" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 transition cursor-pointer">
-            02 Vocals
-          </button>
-          <button type="button" data-video-tab="mixing" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 transition cursor-pointer">
-            03 Mixing
-          </button>
-        </div>
-      </div>
-
-      <!-- Main Video Viewport -->
-      <div class="relative aspect-video w-full bg-zinc-950 overflow-hidden">
-        <video
-          id="studio-showcase-video"
-          class="w-full h-full object-cover"
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="studio-background.jpg"
-        ></video>
-
-        <!-- Fallback Live Visual Feed when no MP4 is loaded yet -->
-        <div id="video-fallback-stage" class="absolute inset-0 flex flex-col justify-between p-5 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(9,9,11,0.35), rgba(9,9,11,0.88)), url('studio-background.jpg');">
-          <div class="flex items-center justify-between">
-            <span id="reel-badge" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-violet-500/30 text-[10px] font-mono uppercase tracking-widest text-violet-300">
-              SESSION 01 // 104 BPM DRUM PROGRAMMING
-            </span>
-            <span class="px-2 py-0.5 rounded bg-zinc-950/80 text-[10px] font-mono text-zinc-400 border border-zinc-800">
-              HD STUDIO FEED
-            </span>
-          </div>
-
-          <canvas id="hero-visualizer" class="w-full h-24 rounded-lg opacity-90"></canvas>
-
-          <div class="flex items-end justify-between gap-3">
-            <div>
-              <h2 id="reel-title" class="font-display text-base sm:text-lg font-bold text-white">Afrobeats &amp; Drill Drum Sequencing</h2>
-              <p id="reel-desc" class="text-xs text-zinc-300 mt-0.5">Live step-grid programming, 808 bounce, and percussion layering inside MJ STUDIOS.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Controls & Local Video Loader -->
-      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-zinc-950/90 border-t border-zinc-800/90">
-        <div class="flex items-center gap-2">
-          <button id="reel-play-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-mono text-zinc-200 border border-zinc-800 transition cursor-pointer">
-            <i data-lucide="play" class="w-3.5 h-3.5 text-violet-400"></i>
-            <span id="reel-play-label">Pause Feed</span>
-          </button>
-          <button id="reel-mute-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-zinc-800 transition cursor-pointer">
-            <i data-lucide="volume-x" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <span id="reel-mute-label">Unmute</span>
-          </button>
-        </div>
-
-        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600/15 hover:bg-violet-600/25 text-violet-300 border border-violet-500/30 text-xs font-mono transition cursor-pointer m-0">
-          <i data-lucide="video" class="w-3.5 h-3.5"></i>
-          <span>Load Studio Video (.mp4)</span>
-          <input id="custom-studio-video" type="file" accept="video/*" class="hidden">
-        </label>
+      <div class="floating-card max-w-xs">
+        <span class="tiny-label">CONTROL ROOM &amp; BOOTH</span>
+        <strong>MJ STUDIOS Suite</strong>
+        <span class="muted">16-step sequencer, live mic monitor &amp; project tracker</span>
       </div>
     </div>
   </section>
@@ -210,87 +143,111 @@
     </div>
   </section>
 
-  <!-- Partners & Sponsors Strip -->
+  <!-- Partners & Sponsor Ad Videos Strip -->
   <section class="section sponsor-strip">
     <div class="section-heading">
       <div>
         <span class="eyebrow">FEATURED SPONSORS</span>
-        <h2>Partners &amp; Brand Supporters</h2>
+        <h2>Partners &amp; Recent Ad Campaigns</h2>
       </div>
-      <p>Supporting independent artists, live sessions, and studio culture.</p>
+      <p>Recent spots from Spotify, Coca-Cola, and SportPesa alongside MJ STUDIOS.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
-      <!-- Spotify -->
+      <!-- Spotify Ad Video -->
       <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 p-5 flex flex-col justify-between gap-4 transition">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">STREAMING</span>
-            <span class="text-[10px] font-mono text-zinc-500">AUDIO</span>
+            <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
           </div>
           <h3 class="font-display text-xl font-bold text-white">Spotify</h3>
 
-          <div class="relative h-36 w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <img
-              src="spotify.jpg"
-              data-sponsor-img="spotify"
-              alt="Spotify partnership picture"
-              class="w-full h-full object-cover"
-            >
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent"></div>
+          <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/WEQvng2kfQU"
+              title="Introducing Reserved by Spotify"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
           </div>
 
-          <p class="text-xs text-zinc-400">Playlist discovery, release spotlights, and independent artist distribution.</p>
+          <p class="text-xs text-zinc-400">Introducing Reserved by Spotify — music discovery, release moments, and artist spotlights.</p>
         </div>
-        <span class="text-[11px] font-mono text-zinc-500">PARTNER TIER // AUDIO</span>
+        <a
+          href="https://www.youtube.com/watch?v=WEQvng2kfQU"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11px] font-mono text-emerald-400 hover:text-emerald-300 transition"
+        >
+          WATCH ON YOUTUBE &rarr;
+        </a>
       </article>
 
-      <!-- Coca-Cola -->
+      <!-- Coca-Cola Ad Video -->
       <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-rose-500/50 p-5 flex flex-col justify-between gap-4 transition">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-mono uppercase tracking-widest text-rose-400">REFRESHMENT</span>
-            <span class="text-[10px] font-mono text-zinc-500">EVENTS</span>
+            <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
           </div>
           <h3 class="font-display text-xl font-bold text-white">Coca-Cola</h3>
 
-          <div class="relative h-36 w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <img
-              src="cocacola.jpg"
-              data-sponsor-img="cocacola"
-              alt="Coca-Cola partnership picture"
-              class="w-full h-full object-cover"
-            >
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent"></div>
+          <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/oozAS8olvzY"
+              title="Coca-Cola Taste Every Second featuring Central Cee"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
           </div>
 
-          <p class="text-xs text-zinc-400">Live session hospitality, youth culture events, and creative showcases.</p>
+          <p class="text-xs text-zinc-400">Taste Every Second featuring Central Cee — high-energy culture, music, and live moments.</p>
         </div>
-        <span class="text-[11px] font-mono text-zinc-500">PARTNER TIER // EVENTS</span>
+        <a
+          href="https://www.youtube.com/watch?v=oozAS8olvzY"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11px] font-mono text-rose-400 hover:text-rose-300 transition"
+        >
+          WATCH ON YOUTUBE &rarr;
+        </a>
       </article>
 
-      <!-- SportPesa -->
+      <!-- SportPesa Ad Video -->
       <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/50 p-5 flex flex-col justify-between gap-4 transition">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">SPORTS &amp; CULTURE</span>
-            <span class="text-[10px] font-mono text-zinc-500">MEDIA</span>
+            <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
           </div>
           <h3 class="font-display text-xl font-bold text-white">SportPesa</h3>
 
-          <div class="relative h-36 w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <img
-              src="sportpesa.jpg"
-              data-sponsor-img="sportpesa"
-              alt="SportPesa partnership picture"
-              class="w-full h-full object-cover"
-            >
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent"></div>
+          <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/6HHhnziuiek"
+              title="SportPesa New Season 2026"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
           </div>
 
-          <p class="text-xs text-zinc-400">Matchday anthems, community activations, and talent support.</p>
+          <p class="text-xs text-zinc-400">SportPesa New Season 2026 — matchday energy, football action, and fan culture.</p>
         </div>
-        <span class="text-[11px] font-mono text-zinc-500">PARTNER TIER // MEDIA</span>
+        <a
+          href="https://www.youtube.com/watch?v=6HHhnziuiek"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 transition"
+        >
+          WATCH ON YOUTUBE &rarr;
+        </a>
       </article>
     </div>
 
@@ -307,16 +264,48 @@
         window.lucide.createIcons();
       }
 
-      // 1. Background image loader
       const bgCandidates = [
         "studio-background.jpg",
         "studio-background.png",
         "studio-background.webp",
         "studio-background.jpeg",
         "assets/studio-background.jpg",
-        "images/studio-background.jpg"
+        "assets/studio-background.png",
+        "images/studio-background.jpg",
+        "images/studio-background.png"
       ];
 
       function applyStudioBackground(url) {
         document.body.style.backgroundImage = `
-          linear-gradient(180deg, rgba(9, 9, 11, 0.80)
+          linear-gradient(180deg, rgba(9, 9, 11, 0.80) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.95) 100%),
+          radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+          radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 40%),
+          url("${url}")
+        `;
+        document.body.style.backgroundPosition = "center, 15% 0%, 85% 15%, center top";
+        document.body.style.backgroundSize = "cover, auto, auto, cover";
+        document.body.style.backgroundRepeat = "no-repeat";
+        document.body.style.backgroundAttachment = "scroll";
+
+        document.querySelectorAll(".hero-image, .split-photo").forEach((el) => {
+          el.style.backgroundImage = `
+            linear-gradient(180deg, rgba(9, 9, 11, 0.15), rgba(9, 9, 11, 0.72)),
+            url("${url}")
+          `;
+          el.style.backgroundPosition = "center";
+          el.style.backgroundSize = "cover";
+          el.style.backgroundRepeat = "no-repeat";
+        });
+      }
+
+      (function probeBg(index) {
+        if (index >= bgCandidates.length) return;
+        const img = new Image();
+        img.onload = () => applyStudioBackground(bgCandidates[index]);
+        img.onerror = () => probeBg(index + 1);
+        img.src = bgCandidates[index];
+      })(0);
+    })();
+  </script>
+</body>
+</html>

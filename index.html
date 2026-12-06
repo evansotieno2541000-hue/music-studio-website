@@ -5,201 +5,402 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#09090d">
-    <meta name="description" content="A modern music studio for recording, audio production and creativity.">
+    <meta name="theme-color" content="#090611">
+    <meta name="description"
+          content="MJ Studios - Your personal music recording studio.">
 
-    <title>SoundWave Studio | Music Production</title>
+    <title>MJ STUDIOS | Recording Studio</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="header">
-        <a href="#" class="logo">SOUND<span>WAVE</span></a>
+<header class="header">
+    <a href="#home" class="logo">MJ <span>STUDIOS</span></a>
 
-        <nav class="navigation">
-            <a href="#home">Home</a>
-            <a href="#studio">Studio</a>
-            <a href="#tools">Studio Tools</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <button class="menu-btn" id="menuBtn"
+            aria-label="Toggle navigation">☰</button>
 
-        <button class="menu-btn" id="menuBtn">☰</button>
-    </header>
+    <nav class="navigation" id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#recording">Recording Studio</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <main>
+<main>
 
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <p class="eyebrow">YOUR SOUND. YOUR IDENTITY.</p>
+    <!-- HERO -->
 
-                <h1>CREATE MUSIC<br>
-                    <span>WITHOUT LIMITS.</span>
-                </h1>
+    <section class="hero" id="home">
+        <div class="hero-content">
 
-                <p class="hero-description">
-                    Welcome to SoundWave Studio.
-                    Explore sound, record your ideas
-                    and bring your creativity to life.
-                </p>
+            <p class="eyebrow">WELCOME TO MJ STUDIOS</p>
 
-                <a href="#tools" class="primary-btn">
-                    EXPLORE STUDIO
-                </a>
-            </div>
-        </section>
+            <h1>
+                YOUR MUSIC.<br>
+                YOUR VOICE.<br>
+                <span>YOUR MOMENT.</span>
+            </h1>
 
-        <section class="section" id="studio">
-            <div class="section-heading">
-                <p class="eyebrow">ABOUT US</p>
-                <h2>WHERE MUSIC COMES ALIVE</h2>
-                <p>
-                    A creative space designed for artists,
-                    producers and music lovers.
-                </p>
-            </div>
+            <p class="hero-description">
+                Step into your creative space.
+                Select your beat, record your vocals
+                and bring your musical ideas to life.
+            </p>
 
-            <div class="services">
+            <a href="#recording" class="primary-btn">
+                ENTER THE STUDIO
+            </a>
 
-                <article class="service-card">
-                    <div class="service-icon">🎙️</div>
-                    <h3>Recording</h3>
-                    <p>Capture your vocals and musical ideas.</p>
-                </article>
+        </div>
 
-                <article class="service-card">
-                    <div class="service-icon">🎚️</div>
-                    <h3>Mixing</h3>
-                    <p>Shape your sound with creative audio tools.</p>
-                </article>
+        <div class="hero-bottom">
+            <span>PROFESSIONAL SOUND EXPERIENCE</span>
+            <span>MJ STUDIOS © 2026</span>
+        </div>
+    </section>
 
-                <article class="service-card">
-                    <div class="service-icon">🎧</div>
-                    <h3>Production</h3>
-                    <p>Explore and create your own musical projects.</p>
-                </article>
 
-            </div>
-        </section>
+    <!-- ABOUT -->
 
-        <section class="section studio-tools" id="tools">
+    <section class="section" id="about">
 
-            <div class="section-heading">
-                <p class="eyebrow">INTERACTIVE STUDIO</p>
-                <h2>YOUR PERSONAL AUDIO SPACE</h2>
-                <p>
-                    Select audio files or use your microphone
-                    to record sound.
-                </p>
-            </div>
+        <div class="section-heading">
+            <p class="eyebrow">ABOUT MJ STUDIOS</p>
 
-            <div class="tool-panel">
+            <h2>WHERE CREATIVITY MEETS SOUND</h2>
 
-                <div class="tool-header">
-                    <h3>STUDIO CONTROL CENTER</h3>
-                    <span class="status" id="status">
-                        READY
-                    </span>
+            <p>
+                MJ Studios is a creative recording space
+                for artists, singers and music lovers.
+                Bring your ideas and turn them into music.
+            </p>
+        </div>
+
+        <div class="services">
+
+            <article class="service-card">
+                <span class="service-icon">🎙️</span>
+                <h3>Vocal Recording</h3>
+                <p>Record your voice over your favourite beat.</p>
+            </article>
+
+            <article class="service-card">
+                <span class="service-icon">🎧</span>
+                <h3>Music Playback</h3>
+                <p>Import and listen to your instrumental beats.</p>
+            </article>
+
+            <article class="service-card">
+                <span class="service-icon">🎚️</span>
+                <h3>Audio Production</h3>
+                <p>Capture your musical ideas in one place.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECORDING STUDIO -->
+
+    <section class="section recording-section" id="recording">
+
+        <div class="section-heading">
+            <p class="eyebrow">MJ RECORDING ROOM</p>
+
+            <h2>LET'S MAKE MUSIC</h2>
+
+            <p>
+                Follow the steps below to prepare your
+                recording session.
+            </p>
+        </div>
+
+
+        <div class="studio-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">CONTROL CENTER</p>
+                    <h3>RECORDING CONSOLE</h3>
                 </div>
 
-                <div class="tool-grid">
+                <span class="status" id="status">
+                    STUDIO READY
+                </span>
+            </div>
 
-                    <div class="tool-card">
-                        <div class="tool-icon">📁</div>
 
-                        <h3>Audio Library</h3>
+            <!-- STEP 1: DURATION -->
 
-                        <p>
-                            Choose audio files from your
-                            computer or mobile phone.
-                        </p>
+            <div class="studio-step">
 
-                        <label for="audioInput" class="primary-btn">
-                            SELECT AUDIO FILES
-                        </label>
+                <div class="step-heading">
+                    <span class="step-number">01</span>
 
+                    <div>
+                        <h3>Choose song duration</h3>
+                        <p>How long do you want to record?</p>
+                    </div>
+                </div>
+
+                <div class="duration-control">
+
+                    <label for="songMinutes">
+                        SONG LENGTH (MINUTES)
+                    </label>
+
+                    <div class="duration-input">
                         <input
-                            type="file"
-                            id="audioInput"
-                            accept="audio/*"
-                            multiple
-                            hidden
-                        />
+                            type="number"
+                            id="songMinutes"
+                            min="0.1"
+                            max="60"
+                            step="0.1"
+                            value="3"
+                        >
+
+                        <span>MINUTES</span>
                     </div>
 
-                    <div class="tool-card">
-                        <div class="tool-icon">🎤</div>
+                    <p class="helper-text">
+                        Example: 3 minutes, 4 minutes or 2.5 minutes.
+                    </p>
 
-                        <h3>Microphone Studio</h3>
-
-                        <p>
-                            Allow microphone access to
-                            record your voice.
-                        </p>
-
-                        <button id="micBtn" class="primary-btn">
-                            ENABLE MICROPHONE
-                        </button>
-
-                        <p id="micStatus" class="small-status">
-                            Microphone not connected
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="audio-library">
-                    <h3>SELECTED AUDIO</h3>
-
-                    <div id="audioList">
-                        <p class="empty-message">
-                            Your selected audio files will appear here.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="recorder">
-                    <h3>VOICE RECORDER</h3>
-
-                    <div class="record-indicator" id="recordIndicator">
-                        <span></span> NOT RECORDING
-                    </div>
-
-                    <div class="recorder-buttons">
-                        <button id="recordBtn" disabled>
-                            ● START RECORDING
-                        </button>
-
-                        <button id="stopBtn" disabled>
-                            ■ STOP
-                        </button>
-                    </div>
-
-                    <div id="recordings">
-                        <p class="empty-message">
-                            Your recordings will appear here.
-                        </p>
-                    </div>
                 </div>
 
             </div>
 
-        </section>
 
-        <section class="section contact" id="contact">
-            <p class="eyebrow">GET IN TOUCH</p>
-            <h2>LET'S CREATE SOMETHING AMAZING.</h2>
-            <p>Music begins with an idea. Let's make yours real.</p>
-        </section>
+            <!-- STEP 2: BEAT -->
 
-    </main>
+            <div class="studio-step">
 
-    <footer>
-        <p>© 2026 SOUNDWAVE STUDIO. ALL RIGHTS RESERVED.</p>
-    </footer>
+                <div class="step-heading">
+                    <span class="step-number">02</span>
 
-    <script src="script.js"></script>
+                    <div>
+                        <h3>Select your instrumental beat</h3>
+                        <p>Choose an audio beat from your device.</p>
+                    </div>
+                </div>
+
+                <label for="beatInput" class="upload-box">
+
+                    <span class="upload-icon">♫</span>
+
+                    <strong>CHOOSE YOUR BEAT</strong>
+
+                    <span>Browse audio files on your device</span>
+
+                    <span class="upload-formats">
+                        MP3, WAV, M4A, OGG and supported audio formats
+                    </span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="beatInput"
+                    accept="audio/*"
+                    hidden
+                >
+
+                <div id="beatDetails" class="beat-details hidden">
+
+                    <div class="beat-info">
+                        <span class="music-symbol">♫</span>
+
+                        <div>
+                            <strong id="beatName">Selected beat</strong>
+                            <p>YOUR INSTRUMENTAL</p>
+                        </div>
+                    </div>
+
+                    <audio
+                        id="beatPlayer"
+                        controls
+                        preload="metadata">
+                    </audio>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3: MICROPHONE -->
+
+            <div class="studio-step">
+
+                <div class="step-heading">
+                    <span class="step-number">03</span>
+
+                    <div>
+                        <h3>Connect your microphone</h3>
+                        <p>Allow access when your browser asks.</p>
+                    </div>
+                </div>
+
+                <div class="microphone-box">
+
+                    <div class="mic-icon">🎤</div>
+
+                    <div class="mic-information">
+                        <strong id="micStatus">
+                            Microphone not connected
+                        </strong>
+
+                        <p>
+                            Your microphone will be used
+                            to capture your vocals.
+                        </p>
+                    </div>
+
+                    <span class="mic-indicator"
+                          id="micIndicator"></span>
+
+                </div>
+
+                <p class="privacy-note">
+                    Your microphone is only activated after
+                    you choose to start recording.
+                </p>
+
+            </div>
+
+
+            <!-- STEP 4: LIVE RECORDING -->
+
+            <div class="studio-step recording-console">
+
+                <div class="step-heading">
+                    <span class="step-number">04</span>
+
+                    <div>
+                        <h3>Recording console</h3>
+                        <p>Watch your vocals while recording.</p>
+                    </div>
+                </div>
+
+
+                <div class="recording-display">
+
+                    <div class="recording-display-header">
+
+                        <span>LIVE AUDIO WAVEFORM</span>
+
+                        <span id="recordingLabel">
+                            STANDBY
+                        </span>
+
+                    </div>
+
+                    <canvas
+                        id="waveform"
+                        aria-label="Live microphone waveform">
+                    </canvas>
+
+
+                    <div class="timer-area">
+
+                        <div>
+                            <p>ELAPSED TIME</p>
+                            <strong id="elapsedTime">00:00</strong>
+                        </div>
+
+                        <div>
+                            <p>TIME REMAINING</p>
+                            <strong id="remainingTime">03:00</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="recording-controls">
+
+                    <button
+                        id="startBtn"
+                        class="record-btn"
+                        disabled>
+                        <span>●</span> START RECORDING
+                    </button>
+
+                    <button
+                        id="stopBtn"
+                        class="stop-btn"
+                        disabled>
+                        ■ STOP RECORDING
+                    </button>
+
+                </div>
+
+                <p class="recording-hint" id="recordingHint">
+                    Select your duration and beat to begin.
+                </p>
+
+            </div>
+
+
+            <!-- STEP 5: RESULT -->
+
+            <div class="studio-step result-section">
+
+                <div class="step-heading">
+                    <span class="step-number">05</span>
+
+                    <div>
+                        <h3>Your recorded song</h3>
+                        <p>Listen to and download your recording.</p>
+                    </div>
+                </div>
+
+                <div id="recordingResults">
+
+                    <p class="empty-message">
+                        Your finished recording will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section contact-section" id="contact">
+
+        <p class="eyebrow">MJ STUDIOS</p>
+
+        <h2>YOUR SOUND DESERVES TO BE HEARD.</h2>
+
+        <p>Make music. Create memories. Share your sound.</p>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>© 2026 MJ STUDIOS. ALL RIGHTS RESERVED.</p>
+    <p>CREATED FOR MUSIC LOVERS.</p>
+</footer>
+
+
+<script src="script.js"></script>
 
 </body>
 </html>

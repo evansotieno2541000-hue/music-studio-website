@@ -56,4 +56,466 @@
       border: 1px solid #27272f;
     }
     input[type="range"].studio-slider::-webkit-slider-thumb {
-      -webkit-appearance:
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      border: 2px solid #f4f4f5;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      background: #a78bfa;
+      transform: scale(1.08);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      border: 2px solid #f4f4f5;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.45);
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="mix" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+
+  <!-- Shared Header (hydrated by site.js) -->
+  <div id="site-header"></div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- Page Heading & Console Telemetry -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          03 / MIX
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Mixing Studio</h1>
+        <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Load audio stems into the 4-channel console, balance volumes and stereo pan, shape lows and highs, and inspect real-time frequency energy.
+        </p>
+      </div>
+
+      <!-- Quick Console Telemetry -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-zinc-500">Loaded Stems</div>
+          <div id="loaded-stems-readout" class="text-lg sm:text-xl font-mono font-semibold text-white mt-0.5">0 / 4</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-cyan-400/80">Transport</div>
+          <div id="mix-transport-readout" class="text-sm sm:text-base font-mono font-semibold text-cyan-400 mt-1">STOPPED</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-emerald-400/80">Master Bus</div>
+          <div id="master-db-readout" class="text-lg sm:text-xl font-mono font-semibold text-emerald-400 mt-0.5">0.0 dB</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transport & Preset Bar -->
+    <section class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 shadow-xl backdrop-blur-sm flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="play-mix" type="button" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 shadow-lg shadow-violet-600/20 transition cursor-pointer">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>Play Stems</span>
+        </button>
+        <button id="pause-mix" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 font-semibold text-xs uppercase tracking-wider px-3.5 py-2.5 transition cursor-pointer">
+          <i data-lucide="pause" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Pause</span>
+        </button>
+        <button id="stop-mix" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs uppercase tracking-wider px-3.5 py-2.5 transition cursor-pointer">
+          <i data-lucide="square" class="w-3.5 h-3.5 text-rose-400"></i>
+          <span>Stop</span>
+        </button>
+        <button id="reset-mix" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 font-semibold text-xs uppercase tracking-wider px-3.5 py-2.5 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset Faders</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="flex items-center gap-2.5 bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2">
+          <label for="master-gain" class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 m-0">Master</label>
+          <input id="master-gain" type="range" min="0" max="1.25" step="0.01" value="0.9" class="studio-slider w-28">
+          <span id="master-pct" class="text-xs font-mono text-white w-11 text-right">90%</span>
+        </div>
+
+        <button id="save-mix-preset" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/30 font-mono text-xs uppercase tracking-wider px-3.5 py-2.5 transition cursor-pointer">
+          <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
+          <span>Save Balance</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4-Stem Mixing Console -->
+    <section id="stem-console" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5"></section>
+
+    <!-- Live Spectrum Analyzer & Mix Notes -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-cyan-400">REAL-TIME RTA</span>
+            <h2 class="font-display text-lg font-bold text-white mt-0.5">Master Spectrum Analyzer</h2>
+          </div>
+          <span id="mix-status-text" class="text-xs font-mono text-zinc-400">Load WAV, MP3, or OGG stems to audition</span>
+        </div>
+
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800/90 p-3">
+          <canvas id="spectrum-canvas" class="w-full h-44 rounded-lg block"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 shadow-xl space-y-4">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-violet-400">CONSOLE CHECKLIST</span>
+        <h3 class="font-display text-lg font-bold text-white">Balance &amp; Headroom</h3>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-400">
+          <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0"></span>
+            <span>Use <strong class="text-zinc-200">Solo (S)</strong> and <strong class="text-zinc-200">Mute (M)</strong> to check kick/bass low-end clarity and vocal presence.</span>
+          </li>
+          <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 shrink-0"></span>
+            <span>Pan drums and vocals near center; spread percussive or synth stems subtly left/right.</span>
+          </li>
+          <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+            <span>Leave ~3–6 dB of headroom before moving on to the Mastering Studio.</span>
+          </li>
+        </ul>
+
+        <div class="pt-2">
+          <a href="mastering-studio.html" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-violet-300 border border-violet-500/30 font-mono text-xs uppercase tracking-wider px-4 py-3 transition">
+            <span>Proceed to Mastering</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-zinc-900 border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">Mix balance saved</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const MIX_STORAGE_KEY = "mj_studios_mix_balance_v1";
+      const STEMS = [
+        { id: "drums", name: "Drums / Beat", tag: "CH 01", accent: "text-violet-400" },
+        { id: "bass", name: "Bass / 808", tag: "CH 02", accent: "text-cyan-400" },
+        { id: "vocals", name: "Lead Vocals", tag: "CH 03", accent: "text-emerald-400" },
+        { id: "melody", name: "Keys / Adlibs", tag: "CH 04", accent: "text-amber-400" }
+      ];
+
+      const consoleEl = document.getElementById("stem-console");
+      const playBtn = document.getElementById("play-mix");
+      const pauseBtn = document.getElementById("pause-mix");
+      const stopBtn = document.getElementById("stop-mix");
+      const resetBtn = document.getElementById("reset-mix");
+      const savePresetBtn = document.getElementById("save-mix-preset");
+      const masterSlider = document.getElementById("master-gain");
+      const masterPct = document.getElementById("master-pct");
+      const masterDbReadout = document.getElementById("master-db-readout");
+      const loadedStemsReadout = document.getElementById("loaded-stems-readout");
+      const transportReadout = document.getElementById("mix-transport-readout");
+      const statusText = document.getElementById("mix-status-text");
+      const spectrumCanvas = document.getElementById("spectrum-canvas");
+      const ctx = spectrumCanvas.getContext("2d");
+
+      const state = {
+        masterGain: 0.9,
+        channels: {}
+      };
+
+      STEMS.forEach((stem) => {
+        state.channels[stem.id] = {
+          gain: 0.85,
+          pan: 0,
+          lowEq: 0,
+          highEq: 0,
+          muted: false,
+          solo: false,
+          fileName: "",
+          audioEl: null,
+          url: null,
+          nodes: null
+        };
+      });
+
+      let audioCtx = null;
+      let masterGainNode = null;
+      let analyserNode = null;
+      let freqData = null;
+      let rafId = null;
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-msg");
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.remove("translate-y-20", "opacity-0");
+        clearTimeout(window.__mixToastTimer);
+        window.__mixToastTimer = setTimeout(() => {
+          toast.classList.add("translate-y-20", "opacity-0");
+        }, 2400);
+      }
+
+      function loadSavedSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(MIX_STORAGE_KEY) || "null");
+          if (!saved) return;
+          if (typeof saved.masterGain === "number") {
+            state.masterGain = saved.masterGain;
+            masterSlider.value = String(saved.masterGain);
+          }
+          if (saved.channels) {
+            STEMS.forEach((stem) => {
+              const s = saved.channels[stem.id];
+              if (!s) return;
+              const ch = state.channels[stem.id];
+              if (typeof s.gain === "number") ch.gain = s.gain;
+              if (typeof s.pan === "number") ch.pan = s.pan;
+              if (typeof s.lowEq === "number") ch.lowEq = s.lowEq;
+              if (typeof s.highEq === "number") ch.highEq = s.highEq;
+              ch.muted = Boolean(s.muted);
+              ch.solo = Boolean(s.solo);
+            });
+          }
+        } catch (_) {}
+      }
+
+      function saveSettings() {
+        const payload = {
+          masterGain: state.masterGain,
+          channels: {}
+        };
+        STEMS.forEach((stem) => {
+          const ch = state.channels[stem.id];
+          payload.channels[stem.id] = {
+            gain: ch.gain,
+            pan: ch.pan,
+            lowEq: ch.lowEq,
+            highEq: ch.highEq,
+            muted: ch.muted,
+            solo: ch.solo
+          };
+        });
+        localStorage.setItem(MIX_STORAGE_KEY, JSON.stringify(payload));
+      }
+
+      function ensureAudioGraph() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          masterGainNode = audioCtx.createGain();
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 256;
+          freqData = new Uint8Array(analyserNode.frequencyBinCount);
+
+          masterGainNode.connect(analyserNode);
+          analyserNode.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        masterGainNode.gain.setValueAtTime(state.masterGain, audioCtx.currentTime);
+      }
+
+      function attachStemToGraph(stemId) {
+        ensureAudioGraph();
+        const ch = state.channels[stemId];
+        if (!ch.audioEl || ch.nodes) return;
+
+        const source = audioCtx.createMediaElementSource(ch.audioEl);
+        const lowFilter = audioCtx.createBiquadFilter();
+        lowFilter.type = "lowshelf";
+        lowFilter.frequency.value = 180;
+
+        const highFilter = audioCtx.createBiquadFilter();
+        highFilter.type = "highshelf";
+        highFilter.frequency.value = 4500;
+
+        const panner = audioCtx.createStereoPanner();
+        const gainNode = audioCtx.createGain();
+
+        source.connect(lowFilter);
+        lowFilter.connect(highFilter);
+        highFilter.connect(panner);
+        panner.connect(gainNode);
+        gainNode.connect(masterGainNode);
+
+        ch.nodes = { source, lowFilter, highFilter, panner, gainNode };
+      }
+
+      function applyAudioParams() {
+        const pct = Math.round(state.masterGain * 100);
+        masterPct.textContent = `${pct}%`;
+        const db = state.masterGain > 0.001 ? (20 * Math.log10(state.masterGain)).toFixed(1) : "-∞";
+        masterDbReadout.textContent = `${db} dB`;
+
+        const anySolo = STEMS.some((s) => state.channels[s.id].solo);
+        let loadedCount = 0;
+
+        STEMS.forEach((stem) => {
+          const ch = state.channels[stem.id];
+          if (ch.audioEl) loadedCount += 1;
+
+          const audible = !ch.muted && (!anySolo || ch.solo);
+          const effectiveGain = audible ? ch.gain : 0;
+
+          if (ch.nodes && audioCtx) {
+            const now = audioCtx.currentTime;
+            ch.nodes.gainNode.gain.setTargetAtTime(effectiveGain, now, 0.02);
+            ch.nodes.panner.pan.setTargetAtTime(ch.pan, now, 0.02);
+            ch.nodes.lowFilter.gain.setTargetAtTime(ch.lowEq, now, 0.02);
+            ch.nodes.highFilter.gain.setTargetAtTime(ch.highEq, now, 0.02);
+          }
+        });
+
+        loadedStemsReadout.textContent = `${loadedCount} / ${STEMS.length}`;
+        if (masterGainNode && audioCtx) {
+          masterGainNode.gain.setTargetAtTime(state.masterGain, audioCtx.currentTime, 0.02);
+        }
+      }
+
+      function renderConsole() {
+        consoleEl.innerHTML = STEMS.map((stem) => {
+          const ch = state.channels[stem.id];
+          const volPct = Math.round(ch.gain * 100);
+          const panLabel = ch.pan === 0 ? "C" : ch.pan < 0 ? `L${Math.abs(Math.round(ch.pan * 100))}` : `R${Math.round(ch.pan * 100)}`;
+
+          return `
+            <article class="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-mono uppercase tracking-widest ${stem.accent}">${stem.tag}</span>
+                    <h2 class="font-display text-base font-bold text-white">${stem.name}</h2>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-mute="${stem.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition cursor-pointer ${ch.muted ? "bg-rose-500/20 text-rose-300 border-rose-500/40" : "bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-white"}">M</button>
+                    <button type="button" data-solo="${stem.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition cursor-pointer ${ch.solo ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-white"}">S</button>
+                  </div>
+                </div>
+
+                <label class="block cursor-pointer rounded-xl border border-dashed border-zinc-700/90 hover:border-violet-500 bg-zinc-950/80 px-3 py-2.5 text-xs transition m-0">
+                  <span class="block font-mono text-[11px] text-zinc-300 truncate">${ch.fileName || "Load stem audio file..."}</span>
+                  <input type="file" accept="audio/*" data-stem-file="${stem.id}" class="hidden">
+                </label>
+
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-mono text-zinc-400">
+                    <span>LEVEL</span>
+                    <span class="text-white">${volPct}%</span>
+                  </div>
+                  <input type="range" min="0" max="1.2" step="0.01" value="${ch.gain}" data-gain="${stem.id}" class="studio-slider w-full">
+                </div>
+
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-mono text-zinc-400">
+                    <span>PAN</span>
+                    <span class="text-cyan-300">${panLabel}</span>
+                  </div>
+                  <input type="range" min="-1" max="1" step="0.02" value="${ch.pan}" data-pan="${stem.id}" class="studio-slider w-full">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] font-mono text-zinc-500">
+                      <span>LOW</span>
+                      <span>${ch.lowEq > 0 ? "+" : ""}${ch.lowEq.toFixed(1)}dB</span>
+                    </div>
+                    <input type="range" min="-12" max="12" step="0.5" value="${ch.lowEq}" data-low="${stem.id}" class="studio-slider w-full">
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] font-mono text-zinc-500">
+                      <span>HIGH</span>
+                      <span>${ch.highEq > 0 ? "+" : ""}${ch.highEq.toFixed(1)}dB</span>
+                    </div>
+                    <input type="range" min="-12" max="12" step="0.5" value="${ch.highEq}" data-high="${stem.id}" class="studio-slider w-full">
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        applyAudioParams();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function drawSpectrum() {
+        rafId = requestAnimationFrame(drawSpectrum);
+        const width = spectrumCanvas.clientWidth;
+        const height = spectrumCanvas.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.round(width * dpr);
+        const h = Math.round(height * dpr);
+        if (spectrumCanvas.width !== w || spectrumCanvas.height !== h) {
+          spectrumCanvas.width = w;
+          spectrumCanvas.height = h;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        if (!analyserNode || !freqData) {
+          ctx.strokeStyle = "#27272f";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, height - 1);
+          ctx.lineTo(width, height - 1);
+          ctx.stroke();
+          return;
+        }
+
+        analyserNode.getByteFrequencyData(freqData);
+        const bins = Math.min(freqData.length, 48);
+        const gap = 3;
+        const barWidth = Math.max(3, (width - gap * (bins - 1)) / bins);
+
+        for (let i = 0; i < bins; i++) {
+          const norm = freqData[i] / 255;
+          const barH = Math.max(3, norm * (height - 10));
+          const x = i * (barWidth + gap);
+          const y = height - barH;
+
+          const grad = ctx.createLinearGradient(0, height, 0, 0);
+          grad.addColorStop(0, "#7c3aed");
+          grad.addColorStop(0.65, "#8b5cf6");
+          grad.addColorStop(1, "#22d3ee");
+
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, barWidth, barH);
+        }
+      }
+
+      consoleEl.addEventListener("change", (e) => {
+        const fileInput = e.target.closest("[data-stem-file]");
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+        const stemId = fileInput.dataset.stemFile;
+        const file = fileInput.files[0];
+        const ch = state.channels[stemId];
+
+        if (ch.url) URL.revokeObjectURL(ch.url);
+        ch.url = URL.createObjectURL(file);
+        ch.fileName =

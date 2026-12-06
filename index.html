@@ -71,26 +71,28 @@
       </div>
     </div>
 
-    <div class="hero-art relative flex items-center justify-center min-h-[360px]">
-      <div class="hero-image w-full h-full" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
+    <div class="hero-art relative flex items-center justify-center">
+      <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
 
       <!-- Centered Studio Logo Badge -->
-      <div class="relative z-20 flex flex-col items-center justify-center text-center rounded-3xl bg-zinc-950/85 border border-violet-500/40 backdrop-blur-md px-9 py-8 shadow-2xl">
-        <img
-          id="hero-center-logo"
-          src="logo.png"
-          alt="MJ STUDIOS Logo"
-          class="w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-2xl drop-shadow-[0_12px_28px_rgba(139,92,246,0.45)]"
-        >
-        <div id="hero-logo-fallback" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 items-center justify-center shadow-lg">
-          <i data-lucide="audio-waveform" class="w-16 h-16 text-white"></i>
+      <div class="absolute inset-0 z-10 flex items-center justify-center p-6 pointer-events-none">
+        <div class="pointer-events-auto flex flex-col items-center justify-center text-center rounded-3xl bg-zinc-950/80 border border-violet-500/40 backdrop-blur-md px-9 py-8 shadow-2xl">
+          <img
+            id="hero-center-logo"
+            src="logo.png"
+            alt="MJ STUDIOS Logo"
+            class="w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-2xl drop-shadow-[0_12px_28px_rgba(139,92,246,0.45)]"
+          >
+          <div id="hero-logo-fallback" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 items-center justify-center shadow-lg">
+            <i data-lucide="audio-waveform" class="w-16 h-16 text-white"></i>
+          </div>
+          <span class="mt-4 font-display font-extrabold tracking-widest text-base sm:text-lg text-white uppercase">
+            MJ STUDIOS
+          </span>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-violet-300 mt-1">
+            SOUND &bull; PRODUCTION &bull; MASTERING
+          </span>
         </div>
-        <span class="mt-4 font-display font-extrabold tracking-widest text-base sm:text-lg text-white uppercase">
-          MJ STUDIOS
-        </span>
-        <span class="text-[11px] font-mono uppercase tracking-widest text-violet-300 mt-1">
-          SOUND &bull; PRODUCTION &bull; MASTERING
-        </span>
       </div>
 
       <div class="floating-card max-w-xs z-20">
@@ -283,7 +285,7 @@
         window.lucide.createIcons();
       }
 
-      // 1. Studio Background Loader
+      // 1. Studio Background Loader (restored to initial setup)
       const bgCandidates = [
         "studio-background.jpg",
         "studio-background.png",
@@ -297,4 +299,71 @@
 
       function applyStudioBackground(url) {
         document.body.style.backgroundImage = `
-          linear-gradient(180deg, rgba(9, 9, 11, 0.80)
+          linear-gradient(180deg, rgba(9, 9, 11, 0.80) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.95) 100%),
+          radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+          radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 40%),
+          url("${url}")
+        `;
+        document.body.style.backgroundPosition = "center, 15% 0%, 85% 15%, center top";
+        document.body.style.backgroundSize = "cover, auto, auto, cover";
+        document.body.style.backgroundRepeat = "no-repeat";
+        document.body.style.backgroundAttachment = "scroll";
+
+        document.querySelectorAll(".hero-image, .split-photo").forEach((el) => {
+          el.style.backgroundImage = `
+            linear-gradient(180deg, rgba(9, 9, 11, 0.15), rgba(9, 9, 11, 0.72)),
+            url("${url}")
+          `;
+          el.style.backgroundPosition = "center";
+          el.style.backgroundSize = "cover";
+          el.style.backgroundRepeat = "no-repeat";
+        });
+      }
+
+      (function probeBg(index) {
+        if (index >= bgCandidates.length) return;
+        const img = new Image();
+        img.onload = () => applyStudioBackground(bgCandidates[index]);
+        img.onerror = () => probeBg(index + 1);
+        img.src = bgCandidates[index];
+      })(0);
+
+      // 2. Hero Center Logo Auto-Loader
+      const logoImg = document.getElementById("hero-center-logo");
+      const logoFallback = document.getElementById("hero-logo-fallback");
+      const logoCandidates = [
+        "logo.png",
+        "logo.jpg",
+        "logo.jpeg",
+        "logo.webp",
+        "mj-logo.png",
+        "mj-logo.jpg",
+        "assets/logo.png",
+        "assets/logo.jpg",
+        "images/logo.png",
+        "images/logo.jpg"
+      ];
+
+      function showFallback() {
+        if (!logoImg || !logoFallback) return;
+        logoImg.style.display = "none";
+        logoFallback.classList.remove("hidden");
+        logoFallback.classList.add("flex");
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      if (logoImg) {
+        let idx = 0;
+        logoImg.addEventListener("error", () => {
+          idx += 1;
+          if (idx < logoCandidates.length) {
+            logoImg.src = logoCandidates[idx];
+          } else {
+            showFallback();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

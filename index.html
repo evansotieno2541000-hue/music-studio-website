@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#09090d">
+    <meta name="description" content="A modern music studio for recording, audio production and creativity.">
+
+    <title>SoundWave Studio | Music Production</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">SOUND<span>WAVE</span></a>
+
+        <nav class="navigation">
+            <a href="#home">Home</a>
+            <a href="#studio">Studio</a>
+            <a href="#tools">Studio Tools</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR SOUND. YOUR IDENTITY.</p>
+
+                <h1>CREATE MUSIC<br>
+                    <span>WITHOUT LIMITS.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Welcome to SoundWave Studio.
+                    Explore sound, record your ideas
+                    and bring your creativity to life.
+                </p>
+
+                <a href="#tools" class="primary-btn">
+                    EXPLORE STUDIO
+                </a>
+            </div>
+        </section>
+
+        <section class="section" id="studio">
+            <div class="section-heading">
+                <p class="eyebrow">ABOUT US</p>
+                <h2>WHERE MUSIC COMES ALIVE</h2>
+                <p>
+                    A creative space designed for artists,
+                    producers and music lovers.
+                </p>
+            </div>
+
+            <div class="services">
+
+                <article class="service-card">
+                    <div class="service-icon">🎙️</div>
+                    <h3>Recording</h3>
+                    <p>Capture your vocals and musical ideas.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🎚️</div>
+                    <h3>Mixing</h3>
+                    <p>Shape your sound with creative audio tools.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🎧</div>
+                    <h3>Production</h3>
+                    <p>Explore and create your own musical projects.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="section studio-tools" id="tools">
+
+            <div class="section-heading">
+                <p class="eyebrow">INTERACTIVE STUDIO</p>
+                <h2>YOUR PERSONAL AUDIO SPACE</h2>
+                <p>
+                    Select audio files or use your microphone
+                    to record sound.
+                </p>
+            </div>
+
+            <div class="tool-panel">
+
+                <div class="tool-header">
+                    <h3>STUDIO CONTROL CENTER</h3>
+                    <span class="status" id="status">
+                        READY
+                    </span>
+                </div>
+
+                <div class="tool-grid">
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📁</div>
+
+                        <h3>Audio Library</h3>
+
+                        <p>
+                            Choose audio files from your
+                            computer or mobile phone.
+                        </p>
+
+                        <label for="audioInput" class="primary-btn">
+                            SELECT AUDIO FILES
+                        </label>
+
+                        <input
+                            type="file"
+                            id="audioInput"
+                            accept="audio/*"
+                            multiple
+                            hidden
+                        />
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎤</div>
+
+                        <h3>Microphone Studio</h3>
+
+                        <p>
+                            Allow microphone access to
+                            record your voice.
+                        </p>
+
+                        <button id="micBtn" class="primary-btn">
+                            ENABLE MICROPHONE
+                        </button>
+
+                        <p id="micStatus" class="small-status">
+                            Microphone not connected
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="audio-library">
+                    <h3>SELECTED AUDIO</h3>
+
+                    <div id="audioList">
+                        <p class="empty-message">
+                            Your selected audio files will appear here.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="recorder">
+                    <h3>VOICE RECORDER</h3>
+
+                    <div class="record-indicator" id="recordIndicator">
+                        <span></span> NOT RECORDING
+                    </div>
+
+                    <div class="recorder-buttons">
+                        <button id="recordBtn" disabled>
+                            ● START RECORDING
+                        </button>
+
+                        <button id="stopBtn" disabled>
+                            ■ STOP
+                        </button>
+                    </div>
+
+                    <div id="recordings">
+                        <p class="empty-message">
+                            Your recordings will appear here.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="section contact" id="contact">
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h2>LET'S CREATE SOMETHING AMAZING.</h2>
+            <p>Music begins with an idea. Let's make yours real.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SOUNDWAVE STUDIO. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

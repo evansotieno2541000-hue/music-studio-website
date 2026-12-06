@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mj AI | MJ STUDIOS — Phase 05 AI Studio</title>
+  <title>mj AI | MJ STUDIOS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
         </div>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">mj AI</h1>
         <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
-          Send messages to <strong>mj AI</strong> to generate beats in <strong>any genre</strong> with multi-channel Web Audio synthesis, answer quiz questions with step-by-step explanations, run deep track/lyric/data analysis, and control MJ STUDIOS pages with your permission.
+          Message <strong>mj AI</strong> to generate beats for <strong>any song or genre</strong>, reply to <strong>any quiz</strong> with explanations, run deep track/lyric/number analysis, and control MJ STUDIOS modules with permission.
         </p>
       </div>
 
@@ -100,52 +100,42 @@
     <!-- Main Workspace Grid -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- Left Column: Universal Genre Beat Engine + Permissions + Session Analyzer -->
+      <!-- Left Column: Any-Song / Any-Genre Beat Engine + Permissions -->
       <aside class="lg:col-span-5 space-y-6">
 
-        <!-- Universal Genre Beat Maker Card -->
+        <!-- Any-Song & Any-Genre Beat Maker Card -->
         <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 shadow-xl backdrop-blur-md space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <h2 class="font-display text-base font-bold text-white flex items-center gap-2">
               <i data-lucide="drum" class="w-4 h-4 text-violet-400"></i>
-              Any-Genre Beat Engine
+              Any-Song &amp; Genre Beat Engine
             </h2>
-            <span id="active-pattern-badge" class="text-[11px] font-mono text-violet-300">Afrobeats • 104 BPM</span>
+            <span id="active-pattern-badge" class="text-[11px] font-mono text-violet-300 truncate max-w-[160px]">Afrobeats • 104 BPM</span>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5">
             <div class="col-span-2">
-              <label for="mj-genre" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">Genre (Type Any Genre)</label>
+              <label for="mj-genre" class="block text-[11px] font-mono uppercase text-zinc-400 mb-1">Any Song Name or Genre</label>
               <input
                 id="mj-genre"
-                list="genre-suggestions"
+                list="song-genre-suggestions"
                 value="Afrobeats"
-                placeholder="e.g. Gengetone, Amapiano, Phonk, Rhumba..."
+                placeholder="Type any song or genre..."
                 class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500"
               >
-              <datalist id="genre-suggestions">
+              <datalist id="song-genre-suggestions">
                 <option value="Afrobeats"></option>
                 <option value="Amapiano"></option>
                 <option value="Gengetone"></option>
                 <option value="Bongo Flava"></option>
                 <option value="Drill"></option>
                 <option value="Trap"></option>
-                <option value="Hip-Hop"></option>
-                <option value="Boom Bap"></option>
-                <option value="R&B"></option>
-                <option value="Dancehall"></option>
                 <option value="Reggaeton"></option>
-                <option value="House"></option>
-                <option value="Techno"></option>
-                <option value="Lo-Fi"></option>
+                <option value="Dancehall"></option>
                 <option value="Phonk"></option>
-                <option value="Dubstep"></option>
-                <option value="Gospel"></option>
+                <option value="Lo-Fi"></option>
                 <option value="Rhumba"></option>
                 <option value="Jazz"></option>
-                <option value="Rock"></option>
-                <option value="Synthwave"></option>
-                <option value="Ambient"></option>
               </datalist>
             </div>
             <div>
@@ -173,7 +163,7 @@
             </div>
           </div>
 
-          <!-- Visual 16-Step Preview Grid (Kick, Bass/808, Snare, Hat, Perc) -->
+          <!-- Visual 16-Step Preview Grid -->
           <div id="ai-step-preview" class="space-y-1.5 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3"></div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -204,7 +194,7 @@
             </button>
           </div>
           <p class="text-xs text-zinc-400">
-            mj AI only accesses or controls website features after you grant permission below or approve a prompt request.
+            mj AI only modifies Beat Creator, My Projects, or navigates pages after you grant permission below or approve a prompt action.
           </p>
 
           <div class="space-y-2.5">
@@ -242,7 +232,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-zinc-800/80 bg-zinc-950/70">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-mono uppercase tracking-wider text-zinc-200">mj AI Message Center — Quiz, Analysis &amp; Any-Genre Beats</span>
+            <span class="text-xs font-mono uppercase tracking-wider text-zinc-200">mj AI Message Center — Any Quiz, Any Song Beat &amp; Analysis</span>
           </div>
           <div class="flex items-center gap-2">
             <button id="toggle-api-drawer" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300 transition cursor-pointer">
@@ -257,7 +247,7 @@
         <!-- Optional Cloud API Drawer -->
         <div id="api-drawer" class="hidden px-5 py-3.5 bg-zinc-950/90 border-b border-zinc-800 space-y-2.5">
           <div class="text-[11px] font-mono text-zinc-400">
-            Optional: Add an OpenAI-compatible API endpoint &amp; key for cloud-backed answers (stored only in your browser).
+            Optional: Add an OpenAI-compatible API endpoint &amp; key for external cloud responses (stored locally in your browser).
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input id="mj-api-endpoint" type="url" value="https://api.openai.com/v1/chat/completions" class="rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-200">
@@ -266,19 +256,19 @@
           </div>
         </div>
 
-        <!-- Quick Action & Test Chips -->
+        <!-- Quick Test Chips -->
         <div class="px-5 py-3 border-b border-zinc-800/70 bg-zinc-950/40 flex flex-wrap gap-2">
-          <button type="button" data-mj-cmd="Create a Gengetone beat at 108 BPM" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
-            Beat: Gengetone 108 BPM
+          <button type="button" data-mj-cmd="Make a beat for any song: Midnight Groove at 106 BPM" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
+            Song Beat: Midnight Groove
           </button>
-          <button type="button" data-mj-cmd="Make a Rhumba beat at 116 BPM" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
-            Beat: Rhumba 116 BPM
+          <button type="button" data-mj-cmd="Create a Gengetone beat at 110 BPM" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/25 transition cursor-pointer">
+            Beat: Gengetone 110 BPM
           </button>
-          <button type="button" data-mj-cmd="Quiz: What is the frequency range of human vocal presence and which EQ band boosts clarity? A) 20-60 Hz B) 2-5 kHz C) 16-20 kHz D) 100-150 Hz" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/25 transition cursor-pointer">
-            Quiz: Vocal Presence
+          <button type="button" data-mj-cmd="Quiz: What streaming loudness target is standard for Spotify? A) -3 LUFS B) -14 LUFS C) -28 LUFS D) 0 LUFS" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/25 transition cursor-pointer">
+            Quiz: Loudness Target
           </button>
-          <button type="button" data-mj-cmd="Analyze this session: BPM 114, Key F Minor, Verse 1: Midnight lights calling out my name in the rain / Chorus: We rise above the static and we never fade again. Metrics: 1400, 1900, 2650, 3400, 5100" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/25 transition cursor-pointer">
-            Analyze Track &amp; Lyrics
+          <button type="button" data-mj-cmd="Analyze this data: 850, 1200, 1650, 2300, 3150 at 112 BPM in A Minor" class="px-2.5 py-1 rounded-lg text-xs bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/25 transition cursor-pointer">
+            Analyze Metrics &amp; Track
           </button>
         </div>
 
@@ -286,12 +276,11 @@
         <div id="mj-messages" class="flex-1 p-5 space-y-4 overflow-y-auto max-h-[470px]">
           <div class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
             <div class="text-[10px] font-mono uppercase tracking-widest text-violet-400 mb-1">mj AI</div>
-            Send any message below. I am ready to:
+            Send any message below. I will reply to:
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-xs text-zinc-300">
-              <li><strong>Create a beat in any genre:</strong> e.g. <em>"Make a Bongo Flava beat"</em>, <em>"Create a Techno groove at 132 BPM"</em>, or <em>"Make a Jazz or Rhumba beat"</em>—with Kick, 808/Bass, Snare, Hi-Hat, and Percussion preview.</li>
-              <li><strong>Answer &amp; solve quizzes:</strong> Paste any multiple-choice, music theory, audio engineering, math, science, tech, or general quiz question for a direct answer + explanation.</li>
-              <li><strong>Perform deep analysis:</strong> Paste lyrics, song sections, BPM/key specs, or numbers/metrics for statistical, trend, cadence, and mix/arrangement analysis.</li>
-              <li><strong>Control the website (with permission):</strong> Send beats to Beat Creator, save projects, or open any studio phase.</li>
+              <li><strong>Beats for any song or genre:</strong> Type any song title, artist style, or genre (e.g., <em>"Make a beat for song Sunroof"</em>, <em>"Create a beat like Amapiano"</em>, or <em>"Make a Drill beat at 142 BPM"</em>).</li>
+              <li><strong>Any quiz or question:</strong> Ask any multiple-choice, math, music theory, audio engineering, science, tech, or general quiz question for a direct answer + explanation.</li>
+              <li><strong>Deep analysis:</strong> Paste numbers, lyrics, song sections, or mix specs for statistical, trend, timing, and arrangement analysis.</li>
             </ul>
           </div>
         </div>
@@ -301,8 +290,7 @@
           <textarea
             id="mj-input"
             rows="2"
-            required
-            placeholder="Message mj AI... (Ask any quiz question, paste text/numbers to analyze, or request a beat in any genre)"
+            placeholder="Message mj AI... (Ask any quiz, request a beat for any song/genre, or paste data/lyrics to analyze)"
             class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 resize-y"
           ></textarea>
           <div class="flex items-center justify-between gap-3">
@@ -324,7 +312,125 @@
   <script src="site.js"></script>
   <script>
     (function () {
-      if (window.lucide) window.lucide.createIcons();
+      function safeIcons() {
+        try {
+          if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
+          }
+        } catch (_) {}
+      }
+
+      safeIcons();
 
       // =========================================================================
-      //
+      // 1. STUDIO BACKGROUND LOADER
+      // =========================================================================
+      const BG_CANDIDATES = [
+        "studio-background.jpg",
+        "studio-background.png",
+        "studio-background.webp",
+        "studio-background.jpeg",
+        "assets/studio-background.jpg",
+        "images/studio-background.jpg"
+      ];
+
+      (function probeBg(index) {
+        if (index >= BG_CANDIDATES.length) return;
+        const img = new Image();
+        img.onload = () => {
+          document.body.style.backgroundImage = `
+            linear-gradient(180deg, rgba(9, 9, 11, 0.82) 0%, rgba(9, 9, 11, 0.90) 55%, rgba(9, 9, 11, 0.96) 100%),
+            url("${BG_CANDIDATES[index]}")
+          `;
+          document.body.style.backgroundPosition = "center top";
+          document.body.style.backgroundSize = "cover";
+          document.body.style.backgroundRepeat = "no-repeat";
+          document.body.style.backgroundAttachment = "fixed";
+        };
+        img.onerror = () => probeBg(index + 1);
+        img.src = BG_CANDIDATES[index];
+      })(0);
+
+      // =========================================================================
+      // 2. SAFE STORAGE & PERMISSION CONTROLS
+      // =========================================================================
+      const PERM_KEY = "mj_ai_permissions_v1";
+      const AI_BEAT_BRIDGE_KEY = "mj_ai_generated_beat_v1";
+      const PROJECTS_KEY = "mj_studios_projects_v1";
+
+      const permBeats = document.getElementById("perm-beats");
+      const permProjects = document.getElementById("perm-projects");
+      const permNavigate = document.getElementById("perm-navigate");
+      const grantAllBtn = document.getElementById("grant-all-perms");
+      const permCountReadout = document.getElementById("perm-count-readout");
+
+      function safeReadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function getPermissions() {
+        return {
+          beats: Boolean(permBeats && permBeats.checked),
+          projects: Boolean(permProjects && permProjects.checked),
+          navigate: Boolean(permNavigate && permNavigate.checked)
+        };
+      }
+
+      function savePermissions() {
+        const perms = getPermissions();
+        safeWriteJson(PERM_KEY, perms);
+        const count = [perms.beats, perms.projects, perms.navigate].filter(Boolean).length;
+        if (permCountReadout) permCountReadout.textContent = `${count} / 3 Granted`;
+      }
+
+      function loadPermissions() {
+        const saved = safeReadJson(PERM_KEY, {});
+        if (permBeats) permBeats.checked = Boolean(saved.beats);
+        if (permProjects) permProjects.checked = Boolean(saved.projects);
+        if (permNavigate) permNavigate.checked = Boolean(saved.navigate);
+        savePermissions();
+      }
+
+      [permBeats, permProjects, permNavigate].forEach((el) => {
+        if (el) el.addEventListener("change", savePermissions);
+      });
+
+      if (grantAllBtn) {
+        grantAllBtn.addEventListener("click", () => {
+          if (permBeats) permBeats.checked = true;
+          if (permProjects) permProjects.checked = true;
+          if (permNavigate) permNavigate.checked = true;
+          savePermissions();
+          appendMessage("ai", "All 3 website control permissions granted. mj AI can now update Beat Creator, save tracks to My Projects, and navigate studio pages.");
+        });
+      }
+
+      // =========================================================================
+      // 3. ANY-SONG & ANY-GENRE 16-STEP BEAT ENGINE + WEB AUDIO SYNTH
+      // =========================================================================
+      const NOTE_FREQUENCIES = {
+        C: 65.41, D: 73.42, E: 82.41, F: 87.31, G: 98.00, A: 55.00, B: 61.74
+      };
+
+      const GENRE_PROFILES = {
+        afrobeats: { bpm: 104, swing: 16, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], bass: [1,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1], perc: [0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,1] },
+        amapiano: { bpm: 113, swing: 18, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], bass: [0,0,1,0,0,1,0,1,0,0,1,0,1,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], perc: [0,0,1,0,0,0,1,1,0,0,1,0,0,1,0,0] },
+        gengetone: { bpm: 108, swing: 14, kick: [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], bass: [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,1,0,0,1,0,0,1,0,1,0,0,1,0,1,0] },
+        "bongo flava": { bpm: 100, swing: 14, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], bass: [1,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1], perc: [0,0,1,0,0,1,0,0,0,0,1,0,0,1,0,0] },
+        drill: { bpm: 142, swing: 8, kick: [1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0], bass: [1,0,0,0,0,0,1,1,0,0,1,0,0,1,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,1], perc: [0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,1] },
+        trap: { bpm: 140, swing: 6, kick: [1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0], bass: [1,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], perc: [0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0] },
+        reggaeton: { bpm: 96, swing: 10, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], bass: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0] },
+        dancehall: { bpm: 102, swing: 12, kick: [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], bass: [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1] },
+        phonk: { bpm: 130, swing: 12, kick: [1,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0], bass: [1,0,0,1,0,0,1,0,1,0,0,0,1,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], perc: [1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1] },
+        "lo-fi": { bpm: 80, swing: 24, kick: [1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0], bass: [1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,0,0,0,1,0,0,0

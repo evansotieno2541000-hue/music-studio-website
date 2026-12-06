@@ -1,67 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090710">
-<title>Partner with MJ STUDIOS. | MJ STUDIOS</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Become a Partner | MJ STUDIOS</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="sponsors">
-<div id="site-header"></div>
+  <div id="site-header"></div>
+  <main>
+    <section class="page-heading">
+      <span class="eyebrow">LET'S WORK TOGETHER</span>
+      <h1>Become a Partner</h1>
+      <p>Share a little about yourself and the partnership you would like to explore.</p>
+    </section>
+    <section class="content">
+      <div class="panel">
+        <h2>Partnership enquiry</h2>
+        <form id="partner-form">
+          <label for="company">Company or organisation</label>
+          <input id="company" required placeholder="Your organisation">
+          <label for="contact-name">Contact person</label>
+          <input id="contact-name" required placeholder="Your name">
+          <label for="email">Email address</label>
+          <input id="email" type="email" required placeholder="you@example.com">
+          <label for="interest">Partnership interest</label>
+          <select id="interest" required>
+            <option value="">Choose an option</option>
+            <option>Brand partnership</option>
+            <option>Equipment support</option>
+            <option>Community project</option>
+            <option>Creative collaboration</option>
+            <option>Other</option>
+          </select>
+          <label for="message">Tell us more</label>
+          <textarea id="message" required placeholder="Describe your idea..."></textarea>
+          <button class="btn primary" type="submit">PREPARE ENQUIRY EMAIL</button>
+        </form>
+        <p class="muted" id="form-status" style="margin-top:15px">Your email app will open with your enquiry prepared. You can review and send it there.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="site.js"></script>
+  <script>
+    document.getElementById("partner-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const company = document.getElementById("company").value.trim();
+      const contact = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const interest = document.getElementById("interest").value;
+      const message = document.getElementById("message").value.trim();
 
-<main>
-<section class="page-hero">
-<span class="eyebrow">MJ STUDIOS / SPONSORS</span>
-<h1>Partner with MJ STUDIOS.</h1>
-<p>Tell us a little about your organisation and the kind of collaboration you have in mind.</p>
-</section>
+      const subject = encodeURIComponent("MJ STUDIOS partnership enquiry - " + company);
+      const body = encodeURIComponent(
+        "Organisation: " + company +
+        "\nContact: " + contact +
+        "\nEmail: " + email +
+        "\nInterest: " + interest +
+        "\n\nMessage:\n" + message
+      );
 
-<section class="tool-section">
-<div class="panel form-panel">
-<form id="sponsor-form">
-
-<div class="field">
-<label for="company">Company / organisation</label>
-<input id="company" required placeholder="Your organisation">
-</div>
-
-<div class="field">
-<label for="contact-name">Contact person</label>
-<input id="contact-name" required placeholder="Full name">
-</div>
-
-<div class="field">
-<label for="email">Email address</label>
-<input id="email" type="email" required placeholder="name@company.com">
-</div>
-
-<div class="field">
-<label for="interest">Partnership interest</label>
-<select id="interest">
-<option>Brand partnership</option>
-<option>Equipment or studio support</option>
-<option>Artist development</option>
-<option>Event or campaign collaboration</option>
-<option>Other</option>
-</select>
-</div>
-
-<div class="field">
-<label for="message">Tell us about your idea</label>
-<textarea id="message" rows="5" placeholder="Share a few details..."></textarea>
-</div>
-
-<button class="btn primary" type="submit">Prepare enquiry email ↗</button>
-<p class="muted small">This opens your email app with a draft. No details are sent automatically.</p>
-
-</form>
-</div>
-</section>
-</main>
-
-<div id="site-footer"></div>
-<script src="site.js"></script>
-<script src="studio.js"></script>
+      // Replace this address with your real MJ STUDIOS contact email.
+      window.location.href = "mailto:YOUR-EMAIL@example.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
 </body>
 </html>

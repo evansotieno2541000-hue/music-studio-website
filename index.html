@@ -33,250 +33,289 @@
       }
     }
   </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="home" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+<body data-page="home" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col min-h-screen bg-zinc-950 text-zinc-100">
 
   <!-- Shared Header (hydrated by site.js) -->
   <div id="site-header"></div>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="eyebrow">
-        <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
-        MJ STUDIOS WORKSPACE
-      </span>
-      <h1>Create Your Sound From <span>First Beat</span> to Final Master.</h1>
-      <p>
-        Build 16-step grooves, record vocals against your instrumental, organize song ideas locally, and manage studio partnerships in one dark workspace.
-      </p>
-      <div class="hero-actions">
-        <a href="beat-creator.html" class="btn primary">
-          <i data-lucide="sliders" class="w-4 h-4"></i>
-          <span>Open Beat Creator</span>
-        </a>
-        <a href="vocal-recording.html" class="btn ghost">
-          <i data-lucide="mic" class="w-4 h-4 text-cyan-400"></i>
-          <span>Vocal Recording</span>
-        </a>
-        <a href="projects.html" class="btn ghost">
-          <i data-lucide="folder-kanban" class="w-4 h-4 text-violet-400"></i>
-          <span>My Projects</span>
-        </a>
-      </div>
-      <div class="hero-note">
-        <span class="live-dot"></span>
-        <span>LOCAL BROWSER AUDIO &amp; PROJECT STORAGE READY</span>
-      </div>
-    </div>
+  <!-- Main Content -->
+  <main class="flex-1">
 
-    <div class="hero-art relative flex items-center justify-center">
-      <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          MJ STUDIOS WORKSPACE
+        </span>
+        <h1>Create Your Sound From <span>First Beat</span> to Final Master.</h1>
+        <p>
+          Build 16-step grooves, record vocals against your instrumental, generate beats with mj AI, organize song ideas locally, and manage studio partnerships in one dark workspace.
+        </p>
+        <div class="hero-actions">
+          <a href="beat-creator.html" class="btn primary">
+            <i data-lucide="sliders" class="w-4 h-4"></i>
+            <span>Open Beat Creator</span>
+          </a>
+          <a href="mj-ai.html" class="btn ghost">
+            <i data-lucide="bot" class="w-4 h-4 text-violet-400"></i>
+            <span>Launch mj AI</span>
+          </a>
+          <a href="vocal-recording.html" class="btn ghost">
+            <i data-lucide="mic" class="w-4 h-4 text-cyan-400"></i>
+            <span>Vocal Recording</span>
+          </a>
+          <a href="projects.html" class="btn ghost">
+            <i data-lucide="folder-kanban" class="w-4 h-4 text-emerald-400"></i>
+            <span>My Projects</span>
+          </a>
+        </div>
+        <div class="hero-note">
+          <span class="live-dot"></span>
+          <span>LOCAL BROWSER AUDIO &amp; PROJECT STORAGE READY</span>
+        </div>
+      </div>
 
-      <!-- Centered Studio Logo Badge -->
-      <div class="absolute inset-0 z-10 flex items-center justify-center p-6 pointer-events-none">
-        <div class="pointer-events-auto flex flex-col items-center justify-center text-center rounded-3xl bg-zinc-950/80 border border-violet-500/40 backdrop-blur-md px-9 py-8 shadow-2xl">
-          <img
-            id="hero-center-logo"
-            src="logo.png"
-            alt="MJ STUDIOS Logo"
-            class="w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-2xl drop-shadow-[0_12px_28px_rgba(139,92,246,0.45)]"
+      <div class="hero-art relative flex items-center justify-center">
+        <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
+
+        <!-- Centered Studio Logo Badge -->
+        <div class="absolute inset-0 z-10 flex items-center justify-center p-6 pointer-events-none">
+          <div class="pointer-events-auto flex flex-col items-center justify-center text-center rounded-3xl bg-zinc-950/80 border border-violet-500/40 backdrop-blur-md px-9 py-8 shadow-2xl">
+            <img
+              id="hero-center-logo"
+              src="logo.png"
+              alt="MJ STUDIOS Logo"
+              class="w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-2xl drop-shadow-[0_12px_28px_rgba(139,92,246,0.45)]"
+            >
+            <div id="hero-logo-fallback" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 items-center justify-center shadow-lg">
+              <i data-lucide="audio-waveform" class="w-16 h-16 text-white"></i>
+            </div>
+            <span class="mt-4 font-display font-extrabold tracking-widest text-base sm:text-lg text-white uppercase">
+              MJ STUDIOS
+            </span>
+            <span class="text-[11px] font-mono uppercase tracking-widest text-violet-300 mt-1">
+              SOUND &bull; PRODUCTION &bull; MASTERING
+            </span>
+          </div>
+        </div>
+
+        <div class="floating-card max-w-xs z-20">
+          <span class="tiny-label">CONTROL ROOM &amp; BOOTH</span>
+          <strong>MJ STUDIOS Suite</strong>
+          <span class="muted">16-step sequencer, live mic monitor, mj AI &amp; project tracker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Stages Grid -->
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PRODUCTION PIPELINE</span>
+          <h2>Built for Every Stage of a Track</h2>
+        </div>
+        <p>Jump straight into rhythm programming, vocal booth capture, mixing, mastering, mj AI, or project tracking.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="drum" class="w-5 h-5"></i></div>
+          <span class="card-kicker">01 / SEQUENCE</span>
+          <h3>Beat Creator</h3>
+          <p>Program 16-step kick, snare, hi-hat, and percussion patterns with live tempo control and presets.</p>
+          <a href="beat-creator.html" class="card-link">LAUNCH SEQUENCER &rarr;</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="mic" class="w-5 h-5"></i></div>
+          <span class="card-kicker">02 / RECORD</span>
+          <h3>Vocal Recording</h3>
+          <p>Load instrumentals, monitor live microphone input levels, and record vocal takes in the booth.</p>
+          <a href="vocal-recording.html" class="card-link">OPEN RECORDING ROOM &rarr;</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="sliders-vertical" class="w-5 h-5"></i></div>
+          <span class="card-kicker">03 / BALANCE</span>
+          <h3>Mixing Studio</h3>
+          <p>Balance stems, carve EQ headroom, and dial in stereo clarity across drums, bass, and vocals.</p>
+          <a href="mixing-studio.html" class="card-link">OPEN MIXING DESK &rarr;</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="disc-3" class="w-5 h-5"></i></div>
+          <span class="card-kicker">04 / POLISH</span>
+          <h3>Mastering Studio</h3>
+          <p>Apply final loudness limiting, tonal polish, and streaming-ready output checks for release.</p>
+          <a href="mastering-studio.html" class="card-link">OPEN MASTERING SUITE &rarr;</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="bot" class="w-5 h-5"></i></div>
+          <span class="card-kicker">05 / AI STUDIO</span>
+          <h3>mj AI</h3>
+          <p>Create 16-step beats, research mix techniques, and control studio modules with your permission.</p>
+          <a href="mj-ai.html" class="card-link">LAUNCH MJ AI &rarr;</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><i data-lucide="folder-kanban" class="w-5 h-5"></i></div>
+          <span class="card-kicker">06 / ORGANIZE</span>
+          <h3>My Projects</h3>
+          <p>Track song ideas, BPM, musical keys, production stages, and session notes in local storage.</p>
+          <a href="projects.html" class="card-link">VIEW PROJECTS &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Split Studio Showcase -->
+    <section class="split-section">
+      <div class="split-photo" role="img" aria-label="MJ STUDIOS mixing desk and illuminated booth window"></div>
+      <div class="split-copy">
+        <span class="eyebrow">STUDIO ENVIRONMENT</span>
+        <h2>Turn Raw Ideas Into <span>Finished Sessions</span></h2>
+        <p>
+          Keep your beats, vocal checks, AI sessions, and release notes organized in one place. When you are ready to collaborate or pitch a campaign, generate a structured partnership brief in seconds.
+        </p>
+        <div class="hero-actions">
+          <a href="become-sponsor.html" class="btn primary">Start Partnership Enquiry</a>
+          <a href="sponsors.html" class="btn ghost">Explore Partners</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners & Sponsor Ad Videos Strip -->
+    <section class="section sponsor-strip">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FEATURED SPONSORS</span>
+          <h2>Partners &amp; Recent Ad Campaigns</h2>
+        </div>
+        <p>Recent spots from Spotify, Coca-Cola, and SportPesa alongside MJ STUDIOS.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+        <!-- Spotify Ad Video -->
+        <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 p-5 flex flex-col justify-between gap-4 transition">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">STREAMING</span>
+              <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Spotify</h3>
+
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/WEQvng2kfQU"
+                title="Introducing Reserved by Spotify"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <p class="text-xs text-zinc-400">Introducing Reserved by Spotify — music discovery, release moments, and artist spotlights.</p>
+          </div>
+          <a
+            href="https://www.youtube.com/watch?v=WEQvng2kfQU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-mono text-emerald-400 hover:text-emerald-300 transition"
           >
-          <div id="hero-logo-fallback" class="hidden w-32 h-32 sm:w-36 sm:h-36 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 items-center justify-center shadow-lg">
-            <i data-lucide="audio-waveform" class="w-16 h-16 text-white"></i>
+            WATCH ON YOUTUBE &rarr;
+          </a>
+        </article>
+
+        <!-- Coca-Cola Ad Video -->
+        <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-rose-500/50 p-5 flex flex-col justify-between gap-4 transition">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-rose-400">REFRESHMENT</span>
+              <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Coca-Cola</h3>
+
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/oozAS8olvzY"
+                title="Coca-Cola Taste Every Second featuring Central Cee"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <p class="text-xs text-zinc-400">Taste Every Second featuring Central Cee — high-energy culture, music, and live moments.</p>
           </div>
-          <span class="mt-4 font-display font-extrabold tracking-widest text-base sm:text-lg text-white uppercase">
-            MJ STUDIOS
-          </span>
-          <span class="text-[11px] font-mono uppercase tracking-widest text-violet-300 mt-1">
-            SOUND &bull; PRODUCTION &bull; MASTERING
-          </span>
-        </div>
+          <a
+            href="https://www.youtube.com/watch?v=oozAS8olvzY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-mono text-rose-400 hover:text-rose-300 transition"
+          >
+            WATCH ON YOUTUBE &rarr;
+          </a>
+        </article>
+
+        <!-- SportPesa Ad Video -->
+        <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/50 p-5 flex flex-col justify-between gap-4 transition">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">SPORTS &amp; CULTURE</span>
+              <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">SportPesa</h3>
+
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/6HHhnziuiek"
+                title="SportPesa New Season 2026"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <p class="text-xs text-zinc-400">SportPesa New Season 2026 — matchday energy, football action, and fan culture.</p>
+          </div>
+          <a
+            href="https://www.youtube.com/watch?v=6HHhnziuiek"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 transition"
+          >
+            WATCH ON YOUTUBE &rarr;
+          </a>
+        </article>
       </div>
 
-      <div class="floating-card max-w-xs z-20">
-        <span class="tiny-label">CONTROL ROOM &amp; BOOTH</span>
-        <strong>MJ STUDIOS Suite</strong>
-        <span class="muted">16-step sequencer, live mic monitor &amp; project tracker</span>
-      </div>
-    </div>
-  </section>
+      <a href="become-sponsor.html" class="text-link">PROPOSE A PARTNERSHIP &rarr;</a>
+    </section>
 
-  <!-- Studio Stages Grid -->
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">PRODUCTION PIPELINE</span>
-        <h2>Built for Every Stage of a Track</h2>
-      </div>
-      <p>Jump straight into rhythm programming, vocal booth preparation, project notes, or brand partnerships.</p>
-    </div>
-
-    <div class="feature-grid">
-      <article class="feature-card">
-        <div class="feature-icon"><i data-lucide="drum" class="w-5 h-5"></i></div>
-        <span class="card-kicker">01 / SEQUENCE</span>
-        <h3>Beat Creator</h3>
-        <p>Program 16-step kick, snare, hi-hat, and percussion patterns with live tempo control and presets.</p>
-        <a href="beat-creator.html" class="card-link">LAUNCH SEQUENCER &rarr;</a>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon"><i data-lucide="mic" class="w-5 h-5"></i></div>
-        <span class="card-kicker">02 / RECORD</span>
-        <h3>Vocal Recording</h3>
-        <p>Load instrumentals, monitor live microphone input levels, and record vocal takes in the booth.</p>
-        <a href="vocal-recording.html" class="card-link">OPEN RECORDING ROOM &rarr;</a>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon"><i data-lucide="folder-kanban" class="w-5 h-5"></i></div>
-        <span class="card-kicker">03 / ORGANIZE</span>
-        <h3>My Projects</h3>
-        <p>Track song ideas, BPM, musical keys, production stages, and session notes in local storage.</p>
-        <a href="projects.html" class="card-link">VIEW PROJECTS &rarr;</a>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon"><i data-lucide="handshake" class="w-5 h-5"></i></div>
-        <span class="card-kicker">04 / COLLABORATE</span>
-        <h3>Partners &amp; Sponsors</h3>
-        <p>Explore brand partnerships, equipment support, community projects, and creative collaborations.</p>
-        <a href="become-sponsor.html" class="card-link">BECOME A PARTNER &rarr;</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- Split Studio Showcase -->
-  <section class="split-section">
-    <div class="split-photo" role="img" aria-label="MJ STUDIOS mixing desk and illuminated booth window"></div>
-    <div class="split-copy">
-      <span class="eyebrow">STUDIO ENVIRONMENT</span>
-      <h2>Turn Raw Ideas Into <span>Finished Sessions</span></h2>
-      <p>
-        Keep your beats, vocal checks, and release notes organized in one place. When you are ready to collaborate or pitch a campaign, generate a structured partnership brief in seconds.
-      </p>
-      <div class="hero-actions">
-        <a href="become-sponsor.html" class="btn primary">Start Partnership Enquiry</a>
-        <a href="sponsors.html" class="btn ghost">Explore Partners</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Partners & Sponsor Ad Videos Strip -->
-  <section class="section sponsor-strip">
-    <div class="section-heading">
-      <div>
-        <span class="eyebrow">FEATURED SPONSORS</span>
-        <h2>Partners &amp; Recent Ad Campaigns</h2>
-      </div>
-      <p>Recent spots from Spotify, Coca-Cola, and SportPesa alongside MJ STUDIOS.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
-      <!-- Spotify Ad Video -->
-      <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 p-5 flex flex-col justify-between gap-4 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">STREAMING</span>
-            <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white">Spotify</h3>
-
-          <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/WEQvng2kfQU"
-              title="Introducing Reserved by Spotify"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-
-          <p class="text-xs text-zinc-400">Introducing Reserved by Spotify — music discovery, release moments, and artist spotlights.</p>
-        </div>
-        <a
-          href="https://www.youtube.com/watch?v=WEQvng2kfQU"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[11px] font-mono text-emerald-400 hover:text-emerald-300 transition"
-        >
-          WATCH ON YOUTUBE &rarr;
-        </a>
-      </article>
-
-      <!-- Coca-Cola Ad Video -->
-      <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-rose-500/50 p-5 flex flex-col justify-between gap-4 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-rose-400">REFRESHMENT</span>
-            <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white">Coca-Cola</h3>
-
-          <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/oozAS8olvzY"
-              title="Coca-Cola Taste Every Second featuring Central Cee"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-
-          <p class="text-xs text-zinc-400">Taste Every Second featuring Central Cee — high-energy culture, music, and live moments.</p>
-        </div>
-        <a
-          href="https://www.youtube.com/watch?v=oozAS8olvzY"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[11px] font-mono text-rose-400 hover:text-rose-300 transition"
-        >
-          WATCH ON YOUTUBE &rarr;
-        </a>
-      </article>
-
-      <!-- SportPesa Ad Video -->
-      <article class="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/50 p-5 flex flex-col justify-between gap-4 transition">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">SPORTS &amp; CULTURE</span>
-            <span class="text-[10px] font-mono text-zinc-500">2026 SPOT</span>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white">SportPesa</h3>
-
-          <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/6HHhnziuiek"
-              title="SportPesa New Season 2026"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-
-          <p class="text-xs text-zinc-400">SportPesa New Season 2026 — matchday energy, football action, and fan culture.</p>
-        </div>
-        <a
-          href="https://www.youtube.com/watch?v=6HHhnziuiek"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 transition"
-        >
-          WATCH ON YOUTUBE &rarr;
-        </a>
-      </article>
-    </div>
-
-    <a href="become-sponsor.html" class="text-link">PROPOSE A PARTNERSHIP &rarr;</a>
-  </section>
+  </main>
 
   <!-- Shared Footer (hydrated by site.js) -->
   <div id="site-footer"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-zinc-900 border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">MJ STUDIOS ready</span>
+    </div>
+  </div>
 
   <script src="site.js"></script>
   <script>
@@ -285,7 +324,7 @@
         window.lucide.createIcons();
       }
 
-      // 1. Studio Background Loader (restored to initial setup)
+      // 1. Studio Background Loader
       const bgCandidates = [
         "studio-background.jpg",
         "studio-background.png",
@@ -301,69 +340,4 @@
         document.body.style.backgroundImage = `
           linear-gradient(180deg, rgba(9, 9, 11, 0.80) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.95) 100%),
           radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
-          radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 40%),
-          url("${url}")
-        `;
-        document.body.style.backgroundPosition = "center, 15% 0%, 85% 15%, center top";
-        document.body.style.backgroundSize = "cover, auto, auto, cover";
-        document.body.style.backgroundRepeat = "no-repeat";
-        document.body.style.backgroundAttachment = "scroll";
-
-        document.querySelectorAll(".hero-image, .split-photo").forEach((el) => {
-          el.style.backgroundImage = `
-            linear-gradient(180deg, rgba(9, 9, 11, 0.15), rgba(9, 9, 11, 0.72)),
-            url("${url}")
-          `;
-          el.style.backgroundPosition = "center";
-          el.style.backgroundSize = "cover";
-          el.style.backgroundRepeat = "no-repeat";
-        });
-      }
-
-      (function probeBg(index) {
-        if (index >= bgCandidates.length) return;
-        const img = new Image();
-        img.onload = () => applyStudioBackground(bgCandidates[index]);
-        img.onerror = () => probeBg(index + 1);
-        img.src = bgCandidates[index];
-      })(0);
-
-      // 2. Hero Center Logo Auto-Loader
-      const logoImg = document.getElementById("hero-center-logo");
-      const logoFallback = document.getElementById("hero-logo-fallback");
-      const logoCandidates = [
-        "logo.png",
-        "logo.jpg",
-        "logo.jpeg",
-        "logo.webp",
-        "mj-logo.png",
-        "mj-logo.jpg",
-        "assets/logo.png",
-        "assets/logo.jpg",
-        "images/logo.png",
-        "images/logo.jpg"
-      ];
-
-      function showFallback() {
-        if (!logoImg || !logoFallback) return;
-        logoImg.style.display = "none";
-        logoFallback.classList.remove("hidden");
-        logoFallback.classList.add("flex");
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      if (logoImg) {
-        let idx = 0;
-        logoImg.addEventListener("error", () => {
-          idx += 1;
-          if (idx < logoCandidates.length) {
-            logoImg.src = logoCandidates[idx];
-          } else {
-            showFallback();
-          }
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+          radial-gradient(circle at 85

@@ -1,69 +1,238 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Become a Partner | MJ STUDIOS</title>
-  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090b',
+              panel: '#121216',
+              card: '#18181d',
+              border: '#27272f',
+              accent: '#8b5cf6',
+              accentHover: '#7c3aed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+  </style>
 </head>
-<body data-page="sponsors">
-  <div id="site-header"></div>
-  <main>
-    <section class="page-heading">
-      <span class="eyebrow">LET'S WORK TOGETHER</span>
-      <h1>Become a Partner</h1>
-      <p>Share a little about yourself and the partnership you would like to explore.</p>
-    </section>
-    <section class="content">
-      <div class="panel">
-        <h2>Partnership enquiry</h2>
-        <form id="partner-form">
-          <label for="company">Company or organisation</label>
-          <input id="company" required placeholder="Your organisation">
-          <label for="contact-name">Contact person</label>
-          <input id="contact-name" required placeholder="Your name">
-          <label for="email">Email address</label>
-          <input id="email" type="email" required placeholder="you@example.com">
-          <label for="interest">Partnership interest</label>
-          <select id="interest" required>
-            <option value="">Choose an option</option>
-            <option>Brand partnership</option>
-            <option>Equipment support</option>
-            <option>Community project</option>
-            <option>Creative collaboration</option>
-            <option>Other</option>
-          </select>
-          <label for="message">Tell us more</label>
-          <textarea id="message" required placeholder="Describe your idea..."></textarea>
-          <button class="btn primary" type="submit">PREPARE ENQUIRY EMAIL</button>
-        </form>
-        <p class="muted" id="form-status" style="margin-top:15px">Your email app will open with your enquiry prepared. You can review and send it there.</p>
+<body data-page="sponsors" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold tracking-tight text-lg text-white">MJ STUDIOS</span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-zinc-800 text-zinc-400 rounded border border-zinc-700/60">Workspace v2.0</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+        <a href="index.html" class="hover:text-white transition">Studio Home</a>
+        <a href="projects.html" class="hover:text-white transition">My Projects</a>
+        <a href="sponsors.html" class="hover:text-white transition">Partners</a>
+        <a href="become-sponsor.html" class="text-white flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+          Become a Partner
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="sponsors.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Partners</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- Page Heading -->
+    <section class="page-heading flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-mono uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse"></span>
+          LET'S WORK TOGETHER
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Become a Partner</h1>
+        <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
+          Share a little about yourself and the partnership you would like to explore.
+        </p>
+      </div>
+
+      <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3 shrink-0">
+        <div class="text-[11px] font-mono uppercase text-emerald-400/80">Response Window</div>
+        <div class="text-base sm:text-lg font-mono font-semibold text-white mt-0.5">24 – 48 Hours</div>
       </div>
     </section>
-  </main>
-  <div id="site-footer"></div>
-  <script src="site.js"></script>
-  <script>
-    document.getElementById("partner-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const company = document.getElementById("company").value.trim();
-      const contact = document.getElementById("contact-name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const interest = document.getElementById("interest").value;
-      const message = document.getElementById("message").value.trim();
 
-      const subject = encodeURIComponent("MJ STUDIOS partnership enquiry - " + company);
-      const body = encodeURIComponent(
-        "Organisation: " + company +
-        "\nContact: " + contact +
-        "\nEmail: " + email +
-        "\nInterest: " + interest +
-        "\n\nMessage:\n" + message
-      );
+    <!-- Main Form & Summary Grid -->
+    <section class="content grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      // Replace this address with your real MJ STUDIOS contact email.
-      window.location.href = "mailto:YOUR-EMAIL@example.com?subject=" + subject + "&body=" + body;
-    });
-  </script>
-</body>
-</html>
+      <!-- Left: Partnership Enquiry Form -->
+      <div class="lg:col-span-7 panel bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 sm:p-7 shadow-xl backdrop-blur-sm">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="handshake" class="w-5 h-5 text-violet-400"></i>
+            Partnership enquiry
+          </h2>
+          <span class="text-[11px] font-mono text-zinc-500">MAILTO + BRIEF LOG</span>
+        </div>
+
+        <form id="partner-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="company" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+                Company or organisation <span class="text-violet-400">*</span>
+              </label>
+              <input
+                id="company"
+                required
+                placeholder="Your organisation"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition"
+              >
+            </div>
+
+            <div>
+              <label for="contact-name" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+                Contact person <span class="text-violet-400">*</span>
+              </label>
+              <input
+                id="contact-name"
+                required
+                placeholder="Your name"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="email" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+                Email address <span class="text-violet-400">*</span>
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition"
+              >
+            </div>
+
+            <div>
+              <label for="interest" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+                Partnership interest <span class="text-violet-400">*</span>
+              </label>
+              <select
+                id="interest"
+                required
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition"
+              >
+                <option value="">Choose an option</option>
+                <option value="Brand partnership">Brand partnership</option>
+                <option value="Equipment support">Equipment support</option>
+                <option value="Community project">Community project</option>
+                <option value="Creative collaboration">Creative collaboration</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+              Tell us more <span class="text-violet-400">*</span>
+            </label>
+            <textarea
+              id="message"
+              rows="4"
+              required
+              placeholder="Describe your idea..."
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition resize-y"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button
+              class="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-white font-semibold text-xs uppercase tracking-wider py-3.5 px-5 shadow-lg shadow-violet-600/20 transition cursor-pointer"
+              type="submit"
+            >
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>PREPARE ENQUIRY EMAIL</span>
+            </button>
+
+            <button
+              id="copy-brief-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-semibold text-xs uppercase tracking-wider py-3.5 px-4 transition cursor-pointer"
+            >
+              <i data-lucide="copy" class="w-4 h-4 text-cyan-400"></i>
+              <span>COPY BRIEF</span>
+            </button>
+          </div>
+
+          <p class="muted text-xs text-zinc-400 pt-2 flex items-start gap-2" id="form-status">
+            <i data-lucide="info" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i>
+            <span>Your email app will open with your enquiry prepared. You can review and send it there.</span>
+          </p>
+        </form>
+      </div>
+
+      <!-- Right: Live Email Preview & Partnership Guide -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-cyan-400">LIVE BRIEF PREVIEW</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-950 text-zinc-400 border border-zinc-800">TO: MJ STUDIOS</span>
+          </div>
+
+          <pre id="brief-preview" class="rounded-xl bg-zinc-950 border border-zinc-800/90 p-4 text-xs font-mono text-zinc-300 whitespace-pre-wrap leading-relaxed">Organisation: [Your organisation]
+Contact: [Your name]
+Email: [you@example.com]
+Interest: [Not selected yet]
+
+Message:
+[Describe your idea...]</pre>
+        </div>
+
+        <div class="bg-zinc-900/50 border border-zinc-800/90 rounded-2xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vocal Recording Studio | MJ STUDIOS</title>
+  <title>Vocals &amp; Song Trimmer | MJ STUDIOS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,6 @@
         radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 42%);
       min-height: 100vh;
     }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #09090b; }
-    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
   </style>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -44,44 +40,38 @@
   <!-- Shared Header (hydrated by site.js) -->
   <div id="site-header"></div>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
 
-    <!-- Top Heading & Live Telemetry -->
-    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-zinc-800">
+    <!-- Header & Status -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-zinc-800">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono uppercase tracking-widest mb-2">
-          <span id="rec-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          02 / VOCAL RECORDING STUDIO
+          <span id="rec-indicator" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          02 / VOCAL BOOTH &amp; TRIMMER
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Vocal Recorder, Storage &amp; Trim Editor
-        </h1>
-        <p class="text-sm text-zinc-400 mt-1.5 max-w-2xl">
-          Request microphone permission, pick a beat or audio file from storage, set how many minutes to record, view live sound waves, apply optional templates, and edit or trim your recordings for download.
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Vocals, Storage &amp; Song Trimmer</h1>
+        <p class="text-sm text-zinc-400 mt-1">
+          Allow microphone access, set recording minutes, play beats or files from storage, and trim songs or vocal takes.
         </p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+      <div class="grid grid-cols-3 gap-3 shrink-0">
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
-          <div class="text-[10px] font-mono uppercase text-zinc-400">Mic Status</div>
-          <div id="mic-status-badge" class="text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-0.5">Locked</div>
+          <div class="text-[10px] font-mono uppercase text-zinc-400">Mic Access</div>
+          <div id="mic-status" class="text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-0.5">Not Allowed</div>
         </div>
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
-          <div class="text-[10px] font-mono uppercase text-zinc-400">Elapsed / Limit</div>
-          <div id="rec-timer" class="text-xs sm:text-sm font-mono font-semibold text-white mt-0.5">00:00.0</div>
+          <div class="text-[10px] font-mono uppercase text-zinc-400">Recorded</div>
+          <div id="recorded-clock" class="text-xs sm:text-sm font-mono font-semibold text-white mt-0.5">00:00.0</div>
         </div>
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
-          <div class="text-[10px] font-mono uppercase text-zinc-400">Remaining</div>
-          <div id="rec-remaining" class="text-xs sm:text-sm font-mono font-semibold text-violet-300 mt-0.5">02:00.0</div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2.5">
-          <div class="text-[10px] font-mono uppercase text-zinc-400">Wave Peak</div>
-          <div id="peak-readout" class="text-xs sm:text-sm font-mono font-semibold text-cyan-300 mt-0.5">0%</div>
+          <div class="text-[10px] font-mono uppercase text-zinc-400">Time Left</div>
+          <div id="left-clock" class="text-xs sm:text-sm font-mono font-semibold text-violet-300 mt-0.5">02:00.0</div>
         </div>
       </div>
     </section>
 
-    <!-- Studio Phase Nav -->
+    <!-- Phase Nav -->
     <nav aria-label="Studio Phases" class="flex flex-wrap items-center gap-2 text-xs font-mono">
       <a href="index.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">Home</a>
       <a href="beat-creator.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">01 / Beat Creator</a>
@@ -92,7 +82,209 @@
       <a href="projects.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">06 / My Projects</a>
     </nav>
 
-    <!-- Row 1: Storage Beats + Device Audio File Picker + Duration & Template Setup -->
+    <!-- 1. Storage Beats, Device Song/Audio File & Minute Duration -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="hard-drive" class="w-5 h-5 text-violet-400"></i>
+            Storage Beats &amp; Device Song File
+          </h2>
+          <button id="reload-storage-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-200 transition cursor-pointer">
+            Refresh Storage
+          </button>
+        </div>
 
-      <!-- Storage Beats & Device Audio
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-8">
+            <label for="storage-beat-picker" class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Saved Beats From Browser Storage</label>
+            <select id="storage-beat-picker" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-violet-500"></select>
+          </div>
+          <div class="sm:col-span-4 flex gap-2">
+            <button id="toggle-beat-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider py-2.5 px-3 transition cursor-pointer">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="beat-btn-text">Play Beat</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="song-file-input" class="text-xs font-mono uppercase text-cyan-300 cursor-pointer">
+              Choose Song / Audio File From Storage (MP3, WAV, OGG, M4A, WEBM)
+            </label>
+            <span id="song-file-name" class="text-[11px] font-mono text-zinc-400 truncate max-w-[180px]">None selected</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="song-file-input" type="file" accept="audio/*" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-mono file:bg-cyan-600/20 file:text-cyan-300 hover:file:bg-cyan-600/30 cursor-pointer">
+            <button id="trim-chosen-song-btn" type="button" disabled class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none text-zinc-950 font-semibold text-xs font-mono shrink-0 transition cursor-pointer">
+              Trim This Song
+            </button>
+          </div>
+          <audio id="song-preview-audio" controls class="w-full h-9 hidden"></audio>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+        <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="timer" class="w-5 h-5 text-cyan-400"></i>
+          Choose Minutes &amp; Vocal Name
+        </h2>
+
+        <div>
+          <label for="minutes-choice" class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Record For How Many Minutes</label>
+          <select id="minutes-choice" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-cyan-500">
+            <option value="0.5">0.5 Minute (30 sec)</option>
+            <option value="1">1 Minute</option>
+            <option value="2" selected>2 Minutes</option>
+            <option value="3">3 Minutes</option>
+            <option value="5">5 Minutes</option>
+            <option value="10">10 Minutes</option>
+            <option value="15">15 Minutes</option>
+            <option value="0">Unlimited (Stop Manually)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="vocal-label-input" class="block text-xs font-mono uppercase text-zinc-400 mb-1.5">Vocal Take Name</label>
+          <input id="vocal-label-input" type="text" value="My Vocal Take" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-cyan-500">
+        </div>
+
+        <label class="flex items-center justify-between gap-3 rounded-xl bg-zinc-950/90 border border-zinc-800 px-3.5 py-2.5 text-xs text-zinc-200 cursor-pointer">
+          <span>Auto-play selected storage beat when recording starts</span>
+          <input id="auto-beat-toggle" type="checkbox" checked class="accent-violet-500 w-4 h-4 cursor-pointer">
+        </label>
+      </div>
+    </section>
+
+    <!-- 2. Microphone Permission, Live Sound Waves & Record Controls -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-zinc-300">Microphone &amp; Live Sound Wave</span>
+        <span id="rec-message" class="text-xs font-mono text-cyan-300">Click "Allow Microphone" first</span>
+      </div>
+
+      <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-3">
+        <canvas id="mic-wave-canvas" width="1040" height="190" class="w-full h-40 sm:h-48 rounded-xl bg-[#07070a] block"></canvas>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="allow-mic-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>Allow Microphone</span>
+        </button>
+
+        <button id="record-start-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 transition cursor-pointer">
+          <i data-lucide="circle-dot" class="w-4 h-4"></i>
+          <span>Start Recording</span>
+        </button>
+
+        <button id="record-pause-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
+          <i data-lucide="pause" class="w-4 h-4"></i>
+          <span id="pause-btn-text">Pause</span>
+        </button>
+
+        <button id="record-stop-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-amber-300 font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
+          <i data-lucide="square" class="w-4 h-4"></i>
+          <span>Stop Recording</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Trim Song or Vocal Take -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="scissors" class="w-5 h-5 text-amber-400"></i>
+            Trim Song or Recording
+          </h2>
+          <p class="text-xs text-zinc-400">Set start and end seconds to cut out parts you do not want, then save and download the trimmed WAV.</p>
+        </div>
+        <span id="trim-target-label" class="text-xs font-mono text-amber-300">Nothing loaded to trim yet</span>
+      </div>
+
+      <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between text-[11px] font-mono text-zinc-400 px-1">
+          <span>TRIM WAVEFORM PREVIEW</span>
+          <span id="trim-summary">Start: 0.0s &bull; End: 0.0s &bull; Kept: 0.0s</span>
+        </div>
+        <canvas id="trim-canvas" width="1040" height="125" class="w-full h-28 rounded-xl bg-[#07070a] block"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="trim-start" class="block text-xs font-mono uppercase text-zinc-400 mb-1">
+            Trim Start: <span id="trim-start-label" class="text-cyan-300">0.0s</span>
+          </label>
+          <input id="trim-start" type="range" min="0" max="10" step="0.1" value="0" class="w-full accent-cyan-400 cursor-pointer">
+        </div>
+        <div>
+          <label for="trim-end" class="block text-xs font-mono uppercase text-zinc-400 mb-1">
+            Trim End: <span id="trim-end-label" class="text-rose-300">0.0s</span>
+          </label>
+          <input id="trim-end" type="range" min="0" max="10" step="0.1" value="0" class="w-full accent-rose-400 cursor-pointer">
+        </div>
+        <div>
+          <label for="trim-out-name" class="block text-xs font-mono uppercase text-zinc-400 mb-1">Trimmed File Name</label>
+          <input id="trim-out-name" type="text" value="Trimmed Track" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-400">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="save-trimmed-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none text-zinc-950 font-bold text-xs uppercase tracking-wider px-5 py-3 transition cursor-pointer">
+          <i data-lucide="scissors" class="w-4 h-4"></i>
+          <span>Cut &amp; Save Trimmed Audio</span>
+        </button>
+
+        <a id="direct-trim-download" download="trimmed-audio.wav" class="hidden inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download Trimmed WAV</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Saved & Recorded Audio List -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="audio-lines" class="w-5 h-5 text-violet-400"></i>
+          Your Vocals &amp; Trimmed Songs
+        </h2>
+        <span id="clip-count-badge" class="text-xs font-mono text-zinc-400">0 items</span>
+      </div>
+      <div id="clips-container" class="space-y-3">
+        <p class="text-xs text-zinc-500">No recorded vocals or trimmed songs yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (_) {}
+
+      const AI_BEAT_KEY = "mj_ai_generated_beat_v1";
+      const BEAT_CREATOR_KEY = "mj_beat_creator_state_v1";
+      const PROJECTS_KEY = "mj_studios_projects_v1";
+
+      const beatPicker = document.getElementById("storage-beat-picker");
+      const reloadStorageBtn = document.getElementById("reload-storage-btn");
+      const toggleBeatBtn = document.getElementById("toggle-beat-btn");
+      const beatBtnText = document.getElementById("beat-btn-text");
+      const autoBeatToggle = document.getElementById("auto-beat-toggle");
+
+      const songFileInput = document.getElementById("song-file-input");
+      const songFileName = document.getElementById("song-file-name");
+      const trimChosenSongBtn = document.getElementById("trim-chosen-song-btn");
+      const songPreviewAudio = document.getElementById("song-preview-audio");
+
+      const minutes

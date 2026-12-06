@@ -40,7 +40,7 @@
   <!-- Shared Header (hydrated by site.js) -->
   <div id="site-header"></div>
 
-  <!-- Hero Section -->
+  <!-- Hero Section with Music Creation Video Showcase -->
   <section class="hero">
     <div class="hero-copy">
       <span class="eyebrow">
@@ -71,13 +71,80 @@
       </div>
     </div>
 
-    <div class="hero-art">
-      <div class="hero-image" role="img" aria-label="MJ STUDIOS control room, mixing console, studio monitors, and vocal booth"></div>
+    <!-- Big Hero Space: Music Creation Video Reel -->
+    <div class="w-full rounded-2xl bg-zinc-900/85 border border-zinc-800 shadow-2xl overflow-hidden backdrop-blur-md">
+      <!-- Top Reel Header & Session Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-zinc-800/90 bg-zinc-950/80">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-300">STUDIO SESSIONS REEL</span>
+        </div>
 
-      <div class="floating-card max-w-xs">
-        <span class="tiny-label">CONTROL ROOM &amp; BOOTH</span>
-        <strong>MJ STUDIOS Suite</strong>
-        <span class="muted">16-step sequencer, live mic monitor &amp; project tracker</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-video-tab="beats" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-violet-600 text-white transition cursor-pointer">
+            01 Beat Making
+          </button>
+          <button type="button" data-video-tab="vocals" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 transition cursor-pointer">
+            02 Vocals
+          </button>
+          <button type="button" data-video-tab="mixing" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 transition cursor-pointer">
+            03 Mixing
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Video Viewport -->
+      <div class="relative aspect-video w-full bg-zinc-950 overflow-hidden">
+        <video
+          id="studio-showcase-video"
+          class="w-full h-full object-cover"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="studio-background.jpg"
+        ></video>
+
+        <!-- Fallback Live Visual Feed when no MP4 is loaded yet -->
+        <div id="video-fallback-stage" class="absolute inset-0 flex flex-col justify-between p-5 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(9,9,11,0.35), rgba(9,9,11,0.88)), url('studio-background.jpg');">
+          <div class="flex items-center justify-between">
+            <span id="reel-badge" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-violet-500/30 text-[10px] font-mono uppercase tracking-widest text-violet-300">
+              SESSION 01 // 104 BPM DRUM PROGRAMMING
+            </span>
+            <span class="px-2 py-0.5 rounded bg-zinc-950/80 text-[10px] font-mono text-zinc-400 border border-zinc-800">
+              HD STUDIO FEED
+            </span>
+          </div>
+
+          <canvas id="hero-visualizer" class="w-full h-24 rounded-lg opacity-90"></canvas>
+
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h2 id="reel-title" class="font-display text-base sm:text-lg font-bold text-white">Afrobeats &amp; Drill Drum Sequencing</h2>
+              <p id="reel-desc" class="text-xs text-zinc-300 mt-0.5">Live step-grid programming, 808 bounce, and percussion layering inside MJ STUDIOS.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Controls & Local Video Loader -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-zinc-950/90 border-t border-zinc-800/90">
+        <div class="flex items-center gap-2">
+          <button id="reel-play-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-mono text-zinc-200 border border-zinc-800 transition cursor-pointer">
+            <i data-lucide="play" class="w-3.5 h-3.5 text-violet-400"></i>
+            <span id="reel-play-label">Pause Feed</span>
+          </button>
+          <button id="reel-mute-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-zinc-800 transition cursor-pointer">
+            <i data-lucide="volume-x" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span id="reel-mute-label">Unmute</span>
+          </button>
+        </div>
+
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600/15 hover:bg-violet-600/25 text-violet-300 border border-violet-500/30 text-xs font-mono transition cursor-pointer m-0">
+          <i data-lucide="video" class="w-3.5 h-3.5"></i>
+          <span>Load Studio Video (.mp4)</span>
+          <input id="custom-studio-video" type="file" accept="video/*" class="hidden">
+        </label>
       </div>
     </div>
   </section>
@@ -240,68 +307,16 @@
         window.lucide.createIcons();
       }
 
+      // 1. Background image loader
       const bgCandidates = [
         "studio-background.jpg",
         "studio-background.png",
         "studio-background.webp",
         "studio-background.jpeg",
         "assets/studio-background.jpg",
-        "assets/studio-background.png",
-        "images/studio-background.jpg",
-        "images/studio-background.png"
+        "images/studio-background.jpg"
       ];
 
       function applyStudioBackground(url) {
         document.body.style.backgroundImage = `
-          linear-gradient(180deg, rgba(9, 9, 11, 0.80) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.95) 100%),
-          radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
-          radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.10) 0%, transparent 40%),
-          url("${url}")
-        `;
-        document.body.style.backgroundPosition = "center, 15% 0%, 85% 15%, center top";
-        document.body.style.backgroundSize = "cover, auto, auto, cover";
-        document.body.style.backgroundRepeat = "no-repeat";
-        document.body.style.backgroundAttachment = "scroll";
-
-        document.querySelectorAll(".hero-image, .split-photo").forEach((el) => {
-          el.style.backgroundImage = `
-            linear-gradient(180deg, rgba(9, 9, 11, 0.15), rgba(9, 9, 11, 0.72)),
-            url("${url}")
-          `;
-          el.style.backgroundPosition = "center";
-          el.style.backgroundSize = "cover";
-          el.style.backgroundRepeat = "no-repeat";
-        });
-      }
-
-      (function probeBg(index) {
-        if (index >= bgCandidates.length) return;
-        const img = new Image();
-        img.onload = () => applyStudioBackground(bgCandidates[index]);
-        img.onerror = () => probeBg(index + 1);
-        img.src = bgCandidates[index];
-      })(0);
-
-      document.querySelectorAll("img[data-sponsor-img]").forEach((img) => {
-        const slug = img.dataset.sponsorImg;
-        const candidates = [
-          `${slug}.jpg`,
-          `${slug}.png`,
-          `${slug}.webp`,
-          `assets/${slug}.jpg`,
-          `assets/${slug}.png`,
-          `images/${slug}.jpg`,
-          `images/${slug}.png`,
-          "studio-background.jpg"
-        ];
-        let i = 0;
-        img.addEventListener("error", () => {
-          if (i < candidates.length) {
-            img.src = candidates[i++];
-          }
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
+          linear-gradient(180deg, rgba(9, 9, 11, 0.80)

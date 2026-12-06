@@ -47,45 +47,12 @@
     ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
   </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="beat" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
 
-  <!-- Top Navigation Header -->
-  <header id="site-header" class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
-          <i data-lucide="audio-waveform" class="w-5 h-5 text-white"></i>
-        </div>
-        <div>
-          <span class="font-display font-extrabold tracking-tight text-lg text-white">MJ STUDIOS</span>
-          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-zinc-800 text-zinc-400 rounded border border-zinc-700/60">Workspace v2.0</span>
-        </div>
-      </a>
-
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-400">
-        <a href="beat-creator.html" class="text-white flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
-          01 / Beat Creator
-        </a>
-        <a href="vocal-recording.html" class="hover:text-white transition">02 / Vocals</a>
-        <a href="mixing-studio.html" class="hover:text-white transition">03 / Mixing</a>
-        <a href="mastering-studio.html" class="hover:text-white transition">04 / Mastering</a>
-        <a href="projects.html" class="hover:text-white transition">My Projects</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button id="save-to-projects-btn" type="button" title="Save pattern to My Projects" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">
-          <i data-lucide="folder-plus" class="w-3.5 h-3.5 text-violet-400"></i>
-          <span class="hidden sm:inline">Save to Projects</span>
-        </button>
-        <a href="vocal-recording.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-600/20 transition">
-          <span>Vocals</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </div>
-  </header>
+  <!-- Shared Header (hydrated by site.js) -->
+  <div id="site-header"></div>
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
@@ -105,4 +72,141 @@
 
       <!-- Quick Telemetry Pills -->
       <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-zinc-500">Tempo</div>
+          <div id="bpm-readout" class="text-lg sm:text-xl font-mono font-semibold text-white mt-0.5">104 BPM</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-violet-400/80">Active Hits</div>
+          <div id="hits-readout" class="text-lg sm:text-xl font-mono font-semibold text-violet-300 mt-0.5">0 Steps</div>
+        </div>
+        <div class="bg-zinc-900/90 border border-zinc-800/90 rounded-xl px-4 py-3">
+          <div class="text-[11px] font-mono uppercase text-cyan-400/80">Playhead</div>
+          <div id="step-readout" class="text-lg sm:text-xl font-mono font-semibold text-cyan-400 mt-0.5">01 / 16</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drum Machine Panel -->
+    <section class="content p-0 max-w-none">
+      <div class="panel bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm space-y-6">
+
+        <!-- Top Transport, Tempo & Groove Presets Bar -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-display text-xl font-bold text-white flex items-center gap-2 mr-2">
+              <i data-lucide="grid" class="w-5 h-5 text-violet-400"></i>
+              Your drum machine
+            </h2>
+
+            <!-- Transport Controls -->
+            <div class="control-row m-0 flex items-center gap-2">
+              <button class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 active:bg-violet-700 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 shadow-lg shadow-violet-600/20 transition cursor-pointer" id="play-beat" type="button">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>PLAY BEAT</span>
+              </button>
+              <button class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 font-semibold text-xs uppercase tracking-wider px-3.5 py-2.5 transition cursor-pointer" id="stop-beat" type="button">
+                <i data-lucide="square" class="w-3.5 h-3.5 text-rose-400"></i>
+                <span>STOP</span>
+              </button>
+              <button class="inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 font-semibold text-xs uppercase tracking-wider px-3.5 py-2.5 transition cursor-pointer" id="clear-beat" type="button">
+                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                <span>CLEAR</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tempo & Genre Groove Presets -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5">
+              <label for="bpm" class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 m-0">Tempo (BPM)</label>
+              <input
+                id="bpm"
+                type="number"
+                min="40"
+                max="200"
+                value="104"
+                class="w-16 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1 text-sm font-mono text-white text-center focus:outline-none focus:border-violet-500"
+              >
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-mono uppercase text-zinc-500 hidden sm:inline">Grooves:</span>
+              <button type="button" data-preset="afrobeats" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">Afrobeats</button>
+              <button type="button" data-preset="drill" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">Drill</button>
+              <button type="button" data-preset="amapiano" class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">Amapiano</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 16-Step Sequencer Grid (hydrated by studio.js) -->
+        <div class="overflow-x-auto pb-2">
+          <div id="beat-grid" class="min-w-[720px]"></div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-zinc-800/80 text-xs">
+          <p class="status m-0 font-mono text-violet-300" id="beat-status">
+            Your beat is ready. Select some steps to begin.
+          </p>
+          <span class="font-mono text-zinc-500">TIP: Click channel names to audition sounds</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-zinc-900 border border-zinc-700 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">Pattern updated</span>
+    </div>
+  </div>
+
+  <script src="site.js"></script>
+  <script src="studio.js"></script>
+  <script>
+    (function () {
+      const saveBtn = document.getElementById("save-to-projects-btn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+          const bpmVal = Number(document.getElementById("bpm")?.value) || 104;
+          const activePads = document.querySelectorAll("#beat-grid .step.active").length;
+          const STORAGE_KEY = "mj_studios_projects_v2";
+          let list = [];
+          try {
+            list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          } catch (_) {
+            list = [];
+          }
+          list.unshift({
+            id: "proj-" + Date.now(),
+            name: `Beat Sketch (${bpmVal} BPM)`,
+            genre: bpmVal >= 135 ? "Drill" : (bpmVal >= 110 ? "Amapiano" : "Afrobeats"),
+            status: "Idea",
+            bpm: String(bpmVal),
+            musicalKey: "",
+            note: `Saved from Beat Creator (${activePads} active steps).`,
+            updatedAt: new Date().toISOString()
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+          const toast = document.getElementById("toast");
+          const toastMsg = document.getElementById("toast-msg");
+          if (toast && toastMsg) {
+            toastMsg.textContent = "Saved beat sketch to My Projects";
+            toast.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => toast.classList.add("translate-y-20", "opacity-0"), 2400);
+          }
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

@@ -53,7 +53,7 @@
           Audio Editor &amp; SMS Dispatch
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Load audio from internal storage, trim, adjust gain, fade in/out, change speed, reverse, export WAV, and send track updates or audio via SMS.
+          Load audio from internal storage, trim, adjust gain, fade in/out, change speed, reverse, save to editor, put audio together, export WAV, and send SMS.
         </p>
       </div>
 
@@ -192,9 +192,14 @@
             <span>Reset</span>
           </button>
 
+          <button id="ed-save-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition cursor-pointer">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Save to Editor</span>
+          </button>
+
           <button id="ed-export-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none text-zinc-950 font-bold text-xs uppercase tracking-wider px-5 py-2.5 transition cursor-pointer">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Render &amp; Prepare SMS</span>
+            <span>Release &amp; Render WAV</span>
           </button>
 
           <a id="ed-download-link" download="edited-audio.wav" class="hidden inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition">
@@ -205,6 +210,68 @@
       </div>
 
       <audio id="rendered-audio-player" controls playsinline class="w-full h-10 hidden"></audio>
+
+      <!-- Saved Editor Clips List -->
+      <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase text-zinc-300">Saved Clips in Editor</span>
+          <span id="saved-clips-count" class="text-xs font-mono text-indigo-300">0 saved</span>
+        </div>
+        <div id="saved-clips-list" class="space-y-2 text-xs text-zinc-400">
+          <div>No saved editor clips yet. Click "Save to Editor" after loading or editing audio.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. Put Audio Together / Add -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-violet-400"></i>
+            Put Audio Together / Add
+          </h2>
+          <p class="text-xs text-zinc-400 mt-0.5">
+            Add another audio file or saved editor clip to join end-to-end (put together) or layer together into one track.
+          </p>
+        </div>
+        <span id="join-status" class="text-xs font-mono text-violet-300">Load a main track and second audio to combine.</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5 space-y-2">
+          <label for="join-file-input" class="block text-xs font-mono uppercase text-zinc-400">Add Audio File</label>
+          <input
+            id="join-file-input"
+            type="file"
+            accept="audio/*"
+            class="block w-full text-xs text-zinc-300 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-mono file:font-semibold file:bg-violet-500/20 file:text-violet-300 hover:file:bg-violet-500/30 cursor-pointer"
+          >
+        </div>
+
+        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5 space-y-2">
+          <label for="join-saved-select" class="block text-xs font-mono uppercase text-zinc-400">Or Pick Saved Clip</label>
+          <select id="join-saved-select" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-400">
+            <option value="">-- Select Saved Clip --</option>
+          </select>
+        </div>
+
+        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-3.5 space-y-2">
+          <label for="join-mode-select" class="block text-xs font-mono uppercase text-zinc-400">Combine Mode</label>
+          <select id="join-mode-select" class="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-400">
+            <option value="append">Put Together (Join End-to-End)</option>
+            <option value="mix">Add / Layer Together (Mix)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="join-audio-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 transition cursor-pointer">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Put Audio Together</span>
+        </button>
+        <span id="join-second-name" class="text-xs font-mono text-zinc-400">No second audio selected</span>
+      </div>
     </section>
 
     <!-- 3. Connect & Send via SMS -->
@@ -216,7 +283,7 @@
             3. SMS Connection &amp; Audio Share
           </h2>
           <p class="text-xs text-zinc-400 mt-0.5">
-            Send an SMS notification with track details directly to a phone number, or share the rendered `.wav` audio file via your device's Messages/SMS app.
+            When you insert a phone number, SMS dispatch triggers automatically. After releasing audio, the confirmation message is prepared automatically.
           </p>
         </div>
         <span id="sms-feedback" class="text-xs font-mono text-emerald-300">Ready to connect SMS</span>
@@ -225,7 +292,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div class="lg:col-span-4 space-y-2">
           <label for="sms-phone-input" class="block text-xs font-mono uppercase text-zinc-400">
-            Recipient Phone Number
+            Recipient Phone Number (Auto-Sends on Entry)
           </label>
           <input
             id="sms-phone-input"
@@ -233,7 +300,7 @@
             placeholder="+254712345678"
             class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-400"
           >
-          <p class="text-[11px] text-zinc-500">Include country code (e.g., +254...) or local number.</p>
+          <p class="text-[11px] text-zinc-500">Entering a valid number automatically triggers the SMS link.</p>
         </div>
 
         <div class="lg:col-span-8 space-y-2">
@@ -249,14 +316,14 @@
             id="sms-message-box"
             rows="3"
             class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400"
-          >MJ STUDIOS: New edited audio track ready! Check out the WAV file.</textarea>
+          >congragulation your audio is safely edited</textarea>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
         <a
           id="send-sms-link"
-          href="sms:?body=MJ%20STUDIOS%3A%20New%20edited%20audio%20track%20ready!"
+          href="sms:?body=congragulation%20your%20audio%20is%20safely%20edited"
           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 transition"
         >
           <i data-lucide="send" class="w-4 h-4"></i>
@@ -270,6 +337,15 @@
         >
           <i data-lucide="share-2" class="w-4 h-4"></i>
           <span>Attach WAV &amp; Share to SMS / Messages</span>
+        </button>
+
+        <button
+          id="send-reminder-sms-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer"
+        >
+          <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          <span>Reminder SMS</span>
         </button>
 
         <button
@@ -298,6 +374,10 @@
       } catch (_) {}
 
       const PROJECTS_KEY = "mj_studios_projects_v1";
+      const SAVED_CLIPS_KEY = "mj_studios_editor_library_v1";
+      const USAGE_COUNT_KEY = "mj_studios_usage_count_v1";
+      const REMINDER_DUE_KEY = "mj_studios_reminder_due_v1";
+      const REMINDER_MS = 3 * 24 * 60 * 60 * 1000; // 3 days reminder window
 
       const editorFileInput = document.getElementById("editor-file-input");
       const editorStatus = document.getElementById("editor-status");
@@ -328,24 +408,42 @@
       const edPreviewBtn = document.getElementById("ed-preview-btn");
       const edPreviewText = document.getElementById("ed-preview-text");
       const edResetBtn = document.getElementById("ed-reset-btn");
+      const edSaveBtn = document.getElementById("ed-save-btn");
       const edExportBtn = document.getElementById("ed-export-btn");
       const edDownloadLink = document.getElementById("ed-download-link");
       const renderedAudioPlayer = document.getElementById("rendered-audio-player");
 
+      const savedClipsCount = document.getElementById("saved-clips-count");
+      const savedClipsList = document.getElementById("saved-clips-list");
+
+      // Put Audio Together / Add elements
+      const joinFileInput = document.getElementById("join-file-input");
+      const joinSavedSelect = document.getElementById("join-saved-select");
+      const joinModeSelect = document.getElementById("join-mode-select");
+      const joinAudioBtn = document.getElementById("join-audio-btn");
+      const joinSecondName = document.getElementById("join-second-name");
+      const joinStatus = document.getElementById("join-status");
+
+      // SMS Elements
       const smsPhoneInput = document.getElementById("sms-phone-input");
       const smsMessageBox = document.getElementById("sms-message-box");
       const refreshSmsTextBtn = document.getElementById("refresh-sms-text-btn");
       const sendSmsLink = document.getElementById("send-sms-link");
       const shareAudioSmsBtn = document.getElementById("share-audio-sms-btn");
+      const sendReminderSmsBtn = document.getElementById("send-reminder-sms-btn");
       const copySmsBtn = document.getElementById("copy-sms-btn");
       const smsFeedback = document.getElementById("sms-feedback");
 
       let audioCtx = null;
       let editorBuffer = null;
+      let secondaryBuffer = null;
+      let secondaryTitle = "";
       let editorTitle = "";
       let latestRenderedBlob = null;
       let latestRenderedFileName = "edited-audio.wav";
       let latestRenderedDuration = 0;
+      let autoSmsTimer = null;
+      let lastAutoSentPhone = "";
 
       let previewSource = null;
       let previewPlaying = false;
@@ -366,6 +464,38 @@
         }
       }
 
+      function incrementUsageCount() {
+        try {
+          const current = Number(localStorage.getItem(USAGE_COUNT_KEY) || "0") + 1;
+          localStorage.setItem(USAGE_COUNT_KEY, String(current));
+          return current;
+        } catch (_) {
+          return 1;
+        }
+      }
+
+      function isPatrioticCustomer() {
+        try {
+          return Number(localStorage.getItem(USAGE_COUNT_KEY) || "0") >= 3;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function scheduleReminderWindow() {
+        try {
+          localStorage.setItem(REMINDER_DUE_KEY, String(Date.now() + REMINDER_MS));
+        } catch (_) {}
+      }
+
+      function buildReleaseSmsMessage() {
+        const baseMsg = "congragulation your audio is safely edited";
+        if (isPatrioticCustomer()) {
+          return `${baseMsg} thankyou for being our patriotic customer`;
+        }
+        return baseMsg;
+      }
+
       function updateSmsHref() {
         if (!sendSmsLink) return;
         const rawPhone = (smsPhoneInput && smsPhoneInput.value.trim()) || "";
@@ -377,22 +507,180 @@
         sendSmsLink.href = `${target}${sep}body=${encodeURIComponent(bodyText)}`;
       }
 
-      function autoFillSmsBody() {
+      function triggerSmsDispatch(reasonLabel) {
+        updateSmsHref();
+        const rawPhone = (smsPhoneInput && smsPhoneInput.value.trim()) || "";
+        const cleanPhone = rawPhone.replace(/[^+\d]/g, "");
+        if (!sendSmsLink) return;
+        if (statSmsState) statSmsState.textContent = cleanPhone ? "Sent" : "Ready";
+        if (smsFeedback) {
+          smsFeedback.textContent = cleanPhone
+            ? `${reasonLabel}: SMS triggered for ${cleanPhone}.`
+            : `${reasonLabel}: SMS message ready.`;
+        }
+        sendSmsLink.click();
+      }
+
+      function autoFillSmsBody(afterRelease) {
         if (!smsMessageBox) return;
-        const name = (edExportName && edExportName.value.trim()) || editorTitle || "Studio Track";
-        const durText = latestRenderedDuration > 0
-          ? `${latestRenderedDuration.toFixed(2)}s`
-          : (statDuration ? statDuration.textContent : "0.00s");
-        smsMessageBox.value = `MJ STUDIOS Audio Update: "${name}" (${durText}) is edited and ready (${latestRenderedFileName}).`;
+        smsMessageBox.value = afterRelease
+          ? buildReleaseSmsMessage()
+          : (isPatrioticCustomer()
+              ? "congragulation your audio is safely edited thankyou for being our patriotic customer"
+              : "congragulation your audio is safely edited");
         updateSmsHref();
       }
 
-      if (smsPhoneInput) smsPhoneInput.addEventListener("input", updateSmsHref);
+      function getSavedClips() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SAVED_CLIPS_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function setSavedClips(clips) {
+        try {
+          localStorage.setItem(SAVED_CLIPS_KEY, JSON.stringify(clips.slice(0, 12)));
+        } catch (_) {}
+        renderSavedClipsUI();
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function saveCurrentClipToEditor() {
+        if (!editorBuffer) return;
+        incrementUsageCount();
+        scheduleReminderWindow();
+
+        const rendered = latestRenderedBlob
+          ? null
+          : await renderOfflineBuffer();
+        const wavBlob = latestRenderedBlob || (rendered ? encodeWav(rendered) : null);
+        if (!wavBlob) return;
+
+        const name = (edExportName && edExportName.value.trim()) || editorTitle || "Saved Studio Clip";
+        const dur = latestRenderedDuration || (rendered ? rendered.duration : editorBuffer.duration);
+
+        try {
+          const dataUrl = await blobToDataUrl(wavBlob);
+          const clips = getSavedClips();
+          clips.unshift({
+            id: `clip-${Date.now()}`,
+            name,
+            durationSec: Number(dur.toFixed(2)),
+            savedAt: new Date().toLocaleString(),
+            dataUrl
+          });
+          setSavedClips(clips);
+          if (editorStatus) editorStatus.textContent = `Saved "${name}" to Editor library.`;
+          if (statTrackState) statTrackState.textContent = "Saved";
+        } catch (_) {
+          if (editorStatus) editorStatus.textContent = `Saved metadata for "${name}" to Editor.`;
+        }
+      }
+
+      async function loadClipFromDataUrl(dataUrl, name) {
+        const ctxAudio = unlockAudio();
+        if (!ctxAudio || !dataUrl) return;
+        stopPreview();
+        try {
+          const res = await fetch(dataUrl);
+          const arr = await res.arrayBuffer();
+          const decoded = await ctxAudio.decodeAudioData(arr);
+          applyDecodedToMainEditor(decoded, name);
+          if (editorStatus) editorStatus.textContent = `Loaded saved clip "${name}" (${decoded.duration.toFixed(2)}s).`;
+        } catch (_) {
+          if (editorStatus) editorStatus.textContent = `Could not load saved clip "${name}".`;
+        }
+      }
+
+      function renderSavedClipsUI() {
+        const clips = getSavedClips();
+        if (savedClipsCount) savedClipsCount.textContent = `${clips.length} saved`;
+
+        if (joinSavedSelect) {
+          joinSavedSelect.innerHTML = `<option value="">-- Select Saved Clip --</option>` + clips.map((c, idx) =>
+            `<option value="${idx}">${c.name} (${c.durationSec}s)</option>`
+          ).join("");
+        }
+
+        if (!savedClipsList) return;
+        if (!clips.length) {
+          savedClipsList.innerHTML = `<div>No saved editor clips yet. Click "Save to Editor" after loading or editing audio.</div>`;
+          return;
+        }
+
+        savedClipsList.innerHTML = clips.map((clip, idx) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2">
+            <div>
+              <span class="font-semibold text-white">${clip.name}</span>
+              <span class="text-[11px] font-mono text-zinc-400 ml-2">${clip.durationSec}s &bull; ${clip.savedAt}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-load-idx="${idx}" class="load-saved-clip-btn px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 font-mono text-[11px] hover:bg-amber-500/30 cursor-pointer">
+                Load in Editor
+              </button>
+              <button type="button" data-del-idx="${idx}" class="del-saved-clip-btn px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300 font-mono text-[11px] hover:bg-zinc-700 cursor-pointer">
+                Remove
+              </button>
+            </div>
+          </div>
+        `).join("");
+
+        savedClipsList.querySelectorAll(".load-saved-clip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-load-idx"));
+            const item = clips[idx];
+            if (item && item.dataUrl) loadClipFromDataUrl(item.dataUrl, item.name);
+          });
+        });
+
+        savedClipsList.querySelectorAll(".del-saved-clip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-del-idx"));
+            const next = clips.filter((_, i) => i !== idx);
+            setSavedClips(next);
+          });
+        });
+      }
+
+      if (smsPhoneInput) {
+        smsPhoneInput.addEventListener("input", () => {
+          updateSmsHref();
+          const digitsOnly = smsPhoneInput.value.replace(/\D/g, "");
+          clearTimeout(autoSmsTimer);
+          if (digitsOnly.length >= 7 && smsPhoneInput.value.trim() !== lastAutoSentPhone) {
+            autoSmsTimer = setTimeout(() => {
+              lastAutoSentPhone = smsPhoneInput.value.trim();
+              triggerSmsDispatch("Auto-SMS on number entry");
+            }, 600);
+          }
+        });
+      }
+
       if (smsMessageBox) smsMessageBox.addEventListener("input", updateSmsHref);
       if (refreshSmsTextBtn) {
         refreshSmsTextBtn.addEventListener("click", () => {
-          autoFillSmsBody();
-          if (smsFeedback) smsFeedback.textContent = "SMS message updated with current track details.";
+          autoFillSmsBody(false);
+          if (smsFeedback) smsFeedback.textContent = "SMS message updated.";
+        });
+      }
+
+      if (sendReminderSmsBtn) {
+        sendReminderSmsBtn.addEventListener("click", () => {
+          if (smsMessageBox) {
+            smsMessageBox.value = "record with mj studios,,home of local talents.";
+          }
+          triggerSmsDispatch("Reminder SMS");
         });
       }
 
@@ -409,7 +697,7 @@
 
       if (shareAudioSmsBtn) {
         shareAudioSmsBtn.addEventListener("click", async () => {
-          const text = (smsMessageBox && smsMessageBox.value) || "MJ STUDIOS Edited Audio";
+          const text = (smsMessageBox && smsMessageBox.value) || buildReleaseSmsMessage();
           const title = (edExportName && edExportName.value.trim()) || "MJ STUDIOS Track";
 
           if (latestRenderedBlob && navigator.canShare && navigator.share) {
@@ -432,9 +720,7 @@
             } catch (_) {}
           }
 
-          updateSmsHref();
-          if (sendSmsLink) sendSmsLink.click();
-          if (smsFeedback) smsFeedback.textContent = "Opened SMS app with pre-filled track message.";
+          triggerSmsDispatch("SMS Share");
         });
       }
 
@@ -502,351 +788,4 @@
         editorCtx.lineWidth = 1.5;
         for (let x = 0; x < w; x++) {
           const sampleStart = x * step;
-          const sampleEnd = Math.min(totalSamples, sampleStart + step);
-          let min = 1;
-          let max = -1;
-          for (let i = sampleStart; i < sampleEnd; i++) {
-            const idx = rev ? (totalSamples - 1 - i) : i;
-            const v = Math.max(-1, Math.min(1, raw[idx] * gainScale));
-            if (v < min) min = v;
-            if (v > max) max = v;
-          }
-          const t = (x / w) * dur;
-          editorCtx.strokeStyle = t >= sSec && t <= eSec ? "#fbbf24" : "#3f3f46";
-          editorCtx.beginPath();
-          editorCtx.moveTo(x, (0.5 + min * 0.45) * h);
-          editorCtx.lineTo(x, (0.5 + max * 0.45) * h);
-          editorCtx.stroke();
-        }
-
-        editorCtx.strokeStyle = "#22d3ee";
-        editorCtx.lineWidth = 2;
-        editorCtx.beginPath();
-        editorCtx.moveTo(sX, 0);
-        editorCtx.lineTo(sX, h);
-        editorCtx.stroke();
-
-        editorCtx.strokeStyle = "#fb7185";
-        editorCtx.beginPath();
-        editorCtx.moveTo(eX, 0);
-        editorCtx.lineTo(eX, h);
-        editorCtx.stroke();
-
-        if (typeof playheadSec === "number" && playheadSec >= sSec && playheadSec <= eSec) {
-          const pX = (playheadSec / dur) * w;
-          editorCtx.strokeStyle = "#34d399";
-          editorCtx.lineWidth = 2.5;
-          editorCtx.beginPath();
-          editorCtx.moveTo(pX, 0);
-          editorCtx.lineTo(pX, h);
-          editorCtx.stroke();
-        }
-      }
-
-      function syncEditorControls() {
-        if (!editorBuffer) return;
-        const dur = editorBuffer.duration;
-        let s = parseFloat(edStart.value) || 0;
-        let e = parseFloat(edEnd.value) || dur;
-        if (s >= e - 0.1) {
-          s = Math.max(0, e - 0.1);
-          edStart.value = s.toFixed(2);
-        }
-
-        const gainPct = Number(edGain.value) || 100;
-        const fIn = parseFloat(edFadeIn.value) || 0;
-        const fOut = parseFloat(edFadeOut.value) || 0;
-        const spd = parseFloat(edSpeed.value) || 1;
-        const finalLen = (e - s) / spd;
-
-        if (edStartVal) edStartVal.textContent = `${s.toFixed(2)}s`;
-        if (edEndVal) edEndVal.textContent = `${e.toFixed(2)}s`;
-        if (edGainVal) edGainVal.textContent = `${gainPct}%`;
-        if (edFadeInVal) edFadeInVal.textContent = `${fIn.toFixed(1)}s`;
-        if (edFadeOutVal) edFadeOutVal.textContent = `${fOut.toFixed(1)}s`;
-        if (edSpeedVal) edSpeedVal.textContent = `${spd.toFixed(2)}x`;
-        if (statDuration) statDuration.textContent = `${finalLen.toFixed(2)}s`;
-
-        if (editorRangeSummary) {
-          editorRangeSummary.textContent = `Start: ${s.toFixed(2)}s • End: ${e.toFixed(2)}s • Final: ${finalLen.toFixed(2)}s`;
-        }
-
-        drawWaveform(null);
-      }
-
-      async function loadFileIntoEditor(file) {
-        const ctxAudio = unlockAudio();
-        if (!ctxAudio || !file) return;
-        stopPreview();
-
-        try {
-          if (editorStatus) editorStatus.textContent = `Decoding "${file.name}"...`;
-          const arr = await file.arrayBuffer();
-          const decoded = await ctxAudio.decodeAudioData(arr);
-
-          editorBuffer = decoded;
-          editorTitle = file.name.replace(/\.[^/.]+$/, "");
-          const dur = decoded.duration;
-
-          if (editorTrackName) editorTrackName.textContent = file.name;
-          if (edExportName) edExportName.value = `${editorTitle} Edited`;
-          if (statTrackState) statTrackState.textContent = "Loaded";
-
-          edStart.max = dur.toFixed(2);
-          edEnd.max = dur.toFixed(2);
-          edStart.value = "0";
-          edEnd.value = dur.toFixed(2);
-          edGain.value = "100";
-          edFadeIn.value = "0";
-          edFadeOut.value = "0";
-          edSpeed.value = "1.00";
-          if (edReverse) edReverse.checked = false;
-
-          edPreviewBtn.disabled = false;
-          edResetBtn.disabled = false;
-          edExportBtn.disabled = false;
-          if (edDownloadLink) edDownloadLink.classList.add("hidden");
-          if (renderedAudioPlayer) renderedAudioPlayer.classList.add("hidden");
-
-          syncEditorControls();
-          autoFillSmsBody();
-          if (editorStatus) editorStatus.textContent = `Loaded "${editorTitle}" (${dur.toFixed(2)}s) — edit below and click Render & Prepare SMS.`;
-        } catch (err) {
-          if (editorStatus) editorStatus.textContent = `Could not decode audio (${err.name || "Format error"}).`;
-        }
-      }
-
-      function buildOrientedBuffer(srcBuf, offlineCtx) {
-        const chans = srcBuf.numberOfChannels;
-        const rate = srcBuf.sampleRate;
-        const len = srcBuf.length;
-        const rev = !!(edReverse && edReverse.checked);
-
-        const out = offlineCtx
-          ? offlineCtx.createBuffer(chans, len, rate)
-          : audioCtx.createBuffer(chans, len, rate);
-
-        for (let c = 0; c < chans; c++) {
-          const src = srcBuf.getChannelData(c);
-          const dst = out.getChannelData(c);
-          if (rev) {
-            for (let i = 0; i < len; i++) dst[i] = src[len - 1 - i];
-          } else {
-            dst.set(src);
-          }
-        }
-        return out;
-      }
-
-      async function renderOfflineBuffer() {
-        if (!editorBuffer) return null;
-        const sSec = Math.max(0, parseFloat(edStart.value) || 0);
-        const eSec = Math.min(editorBuffer.duration, parseFloat(edEnd.value) || editorBuffer.duration);
-        const sliceDur = Math.max(0.1, eSec - sSec);
-        const speed = Math.max(0.5, parseFloat(edSpeed.value) || 1);
-        const outDur = sliceDur / speed;
-        const gainVal = (parseFloat(edGain.value) || 100) / 100;
-        const fadeInSec = Math.min(outDur * 0.5, parseFloat(edFadeIn.value) || 0);
-        const fadeOutSec = Math.min(outDur * 0.5, parseFloat(edFadeOut.value) || 0);
-
-        const OfflineCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-        const offline = new OfflineCtor(
-          editorBuffer.numberOfChannels,
-          Math.max(1, Math.ceil(outDur * editorBuffer.sampleRate)),
-          editorBuffer.sampleRate
-        );
-
-        const oriented = buildOrientedBuffer(editorBuffer, offline);
-        const src = offline.createBufferSource();
-        src.buffer = oriented;
-        src.playbackRate.value = speed;
-
-        const gainNode = offline.createGain();
-        gainNode.gain.setValueAtTime(fadeInSec > 0 ? 0.0001 : gainVal, 0);
-        if (fadeInSec > 0) gainNode.gain.linearRampToValueAtTime(gainVal, fadeInSec);
-        if (fadeOutSec > 0) {
-          gainNode.gain.setValueAtTime(gainVal, Math.max(fadeInSec, outDur - fadeOutSec));
-          gainNode.gain.linearRampToValueAtTime(0.0001, outDur);
-        }
-
-        src.connect(gainNode);
-        gainNode.connect(offline.destination);
-        src.start(0, sSec, sliceDur);
-
-        return await offline.startRendering();
-      }
-
-      function encodeWav(buffer) {
-        const chans = buffer.numberOfChannels;
-        const rate = buffer.sampleRate;
-        const len = buffer.length;
-        const bytesPerSample = 2;
-        const dataBytes = len * chans * bytesPerSample;
-        const out = new ArrayBuffer(44 + dataBytes);
-        const view = new DataView(out);
-
-        const writeStr = (pos, text) => {
-          for (let i = 0; i < text.length; i++) view.setUint8(pos + i, text.charCodeAt(i));
-        };
-
-        writeStr(0, "RIFF");
-        view.setUint32(4, 36 + dataBytes, true);
-        writeStr(8, "WAVE");
-        writeStr(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, chans, true);
-        view.setUint32(24, rate, true);
-        view.setUint32(28, rate * chans * bytesPerSample, true);
-        view.setUint16(32, chans * bytesPerSample, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, "data");
-        view.setUint32(40, dataBytes, true);
-
-        let offset = 44;
-        for (let i = 0; i < len; i++) {
-          for (let c = 0; c < chans; c++) {
-            const sample = Math.max(-1, Math.min(1, buffer.getChannelData(c)[i]));
-            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-            offset += 2;
-          }
-        }
-        return new Blob([out], { type: "audio/wav" });
-      }
-
-      if (editorFileInput) {
-        editorFileInput.addEventListener("change", () => {
-          const f = editorFileInput.files && editorFileInput.files[0];
-          if (f) loadFileIntoEditor(f);
-        });
-      }
-
-      [edStart, edEnd, edGain, edFadeIn, edFadeOut, edSpeed, edReverse].forEach((el) => {
-        if (!el) return;
-        el.addEventListener("input", () => {
-          if (previewPlaying) stopPreview();
-          syncEditorControls();
-        });
-      });
-
-      if (edPreviewBtn) {
-        edPreviewBtn.addEventListener("click", () => {
-          if (!editorBuffer) return;
-          if (previewPlaying) {
-            stopPreview();
-            return;
-          }
-
-          const ctxAudio = unlockAudio();
-          if (!ctxAudio) return;
-
-          const sSec = Math.max(0, parseFloat(edStart.value) || 0);
-          const eSec = Math.min(editorBuffer.duration, parseFloat(edEnd.value) || editorBuffer.duration);
-          const sliceDur = Math.max(0.1, eSec - sSec);
-          const speed = Math.max(0.5, parseFloat(edSpeed.value) || 1);
-          const outDur = sliceDur / speed;
-          const gainVal = (parseFloat(edGain.value) || 100) / 100;
-          const fadeInSec = Math.min(outDur * 0.5, parseFloat(edFadeIn.value) || 0);
-          const fadeOutSec = Math.min(outDur * 0.5, parseFloat(edFadeOut.value) || 0);
-
-          const oriented = buildOrientedBuffer(editorBuffer, null);
-          const src = ctxAudio.createBufferSource();
-          src.buffer = oriented;
-          src.playbackRate.value = speed;
-
-          const gainNode = ctxAudio.createGain();
-          const now = ctxAudio.currentTime;
-          gainNode.gain.setValueAtTime(fadeInSec > 0 ? 0.0001 : gainVal, now);
-          if (fadeInSec > 0) gainNode.gain.linearRampToValueAtTime(gainVal, now + fadeInSec);
-          if (fadeOutSec > 0) {
-            gainNode.gain.setValueAtTime(gainVal, now + Math.max(fadeInSec, outDur - fadeOutSec));
-            gainNode.gain.linearRampToValueAtTime(0.0001, now + outDur);
-          }
-
-          src.connect(gainNode);
-          gainNode.connect(ctxAudio.destination);
-
-          previewSource = src;
-          previewPlaying = true;
-          previewStartedAt = now;
-          previewOffsetSec = sSec;
-          previewDurationSec = sliceDur;
-          if (edPreviewText) edPreviewText.textContent = "Stop Preview";
-
-          src.onended = () => {
-            if (previewPlaying) stopPreview();
-          };
-          src.start(now, sSec, sliceDur);
-
-          const tick = () => {
-            if (!previewPlaying) return;
-            const pos = previewOffsetSec + (ctxAudio.currentTime - previewStartedAt) * speed;
-            if (pos <= previewOffsetSec + previewDurationSec) {
-              drawWaveform(pos);
-              previewRaf = requestAnimationFrame(tick);
-            }
-          };
-          tick();
-        });
-      }
-
-      if (edResetBtn) {
-        edResetBtn.addEventListener("click", () => {
-          if (!editorBuffer) return;
-          stopPreview();
-          edStart.value = "0";
-          edEnd.value = editorBuffer.duration.toFixed(2);
-          edGain.value = "100";
-          edFadeIn.value = "0";
-          edFadeOut.value = "0";
-          edSpeed.value = "1.00";
-          if (edReverse) edReverse.checked = false;
-          syncEditorControls();
-        });
-      }
-
-      if (edExportBtn) {
-        edExportBtn.addEventListener("click", async () => {
-          if (!editorBuffer) return;
-          stopPreview();
-          if (editorStatus) editorStatus.textContent = "Rendering edited WAV and preparing SMS...";
-
-          const rendered = await renderOfflineBuffer();
-          if (!rendered) return;
-
-          const wavBlob = encodeWav(rendered);
-          const wavUrl = URL.createObjectURL(wavBlob);
-          const outName = (edExportName && edExportName.value.trim()) || `${editorTitle || "Audio"} Edited`;
-          const fileName = `${outName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.wav`;
-
-          latestRenderedBlob = wavBlob;
-          latestRenderedFileName = fileName;
-          latestRenderedDuration = rendered.duration;
-
-          if (edDownloadLink) {
-            edDownloadLink.href = wavUrl;
-            edDownloadLink.download = fileName;
-            edDownloadLink.classList.remove("hidden");
-          }
-          if (renderedAudioPlayer) {
-            renderedAudioPlayer.src = wavUrl;
-            renderedAudioPlayer.classList.remove("hidden");
-          }
-
-          saveMetadataToProjects(outName, rendered.duration);
-          autoFillSmsBody();
-          updateSmsHref();
-
-          if (statTrackState) statTrackState.textContent = "Rendered";
-          if (statSmsState) statSmsState.textContent = "Prepared";
-          if (editorStatus) editorStatus.textContent = `Rendered "${fileName}" (${rendered.duration.toFixed(2)}s) — ready to download or send via SMS!`;
-          if (smsFeedback) smsFeedback.textContent = `Track "${outName}" linked to SMS below.`;
-        });
-      }
-
-      drawWaveform(null);
-      updateSmsHref();
-    })();
-  </script>
-</body>
-</html>
+          const sampleEnd = Math.min(

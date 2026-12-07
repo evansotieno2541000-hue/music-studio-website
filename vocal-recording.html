@@ -47,13 +47,13 @@
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono uppercase tracking-widest mb-2">
           <span id="rec-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          02 / VOCAL BOOTH &bull; AUTO SONG MIX
+          02 / VOCAL BOOTH &bull; AUTO SONG MIX &amp; MASTER ENGINE
         </div>
         <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
           Internal Audio &amp; Vocal Recorder
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Requests microphone access as soon as you open this page, plays your chosen internal audio while you record vocals, and automatically mixes your selected audio with your voice into a song.
+          Requests microphone access immediately on load, plays your chosen internal audio while recording vocals, applies vocal processing and quality presets, and saves your mixed song for WhatsApp and other apps.
         </p>
       </div>
 
@@ -84,19 +84,19 @@
       <a href="projects.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">06 / My Projects</a>
     </nav>
 
-    <!-- Step 1: Choose Audio From Internal Storage -->
+    <!-- Step 1: Choose Audio From Internal Storage & Quality -->
     <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
           <i data-lucide="hard-drive" class="w-5 h-5 text-cyan-400"></i>
-          1. Choose Audio From Internal Storage
+          1. Choose Audio From Internal Storage &amp; Song Quality
         </h2>
         <span id="chosen-audio-badge" class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-mono">
           No audio chosen yet
         </span>
       </div>
 
-      <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-3">
+      <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <label for="internal-audio-input" class="text-xs font-mono uppercase text-cyan-300 font-semibold cursor-pointer">
             Select Audio File From Internal Storage (MP3, WAV, M4A, AAC, OGG, WEBM)
@@ -111,28 +111,59 @@
           class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-mono file:font-semibold file:bg-cyan-600/25 file:text-cyan-300 hover:file:bg-cyan-600/35 cursor-pointer"
         >
 
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="text-[11px] font-mono text-zinc-400 shrink-0">Beat Volume:</span>
-            <input id="audio-vol-slider" type="range" min="0" max="100" value="80" class="w-40 sm:w-52 accent-cyan-400 cursor-pointer">
-            <span id="audio-vol-text" class="text-[11px] font-mono text-cyan-300">80%</span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <div class="flex items-center gap-2">
-              <label for="song-quality-select" class="text-[11px] font-mono text-zinc-400 shrink-0">Song Quality:</label>
-              <select id="song-quality-select" class="rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-500 cursor-pointer">
-                <option value="whatsapp" selected>WhatsApp / App Safe (44.1kHz Stereo WAV)</option>
-                <option value="studio">Studio HQ (48kHz Stereo WAV)</option>
-                <option value="compact">Fast Share / Small Size (22.05kHz Mono WAV)</option>
-              </select>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 pt-2 border-t border-zinc-800/80">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-zinc-400">Beat Volume</span>
+              <span id="audio-vol-text" class="text-cyan-300">80%</span>
             </div>
-
-            <label class="inline-flex items-center gap-2 text-xs font-mono text-emerald-300 cursor-pointer">
-              <input id="auto-song-mix-checkbox" type="checkbox" checked class="accent-emerald-400 w-4 h-4 cursor-pointer">
-              <span>Auto-Save Song (Beat + Voice)</span>
-            </label>
+            <input id="audio-vol-slider" type="range" min="0" max="100" value="80" class="w-full accent-cyan-400 cursor-pointer">
           </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-zinc-400">Vocal Clarity / Boost</span>
+              <span id="vocal-boost-text" class="text-violet-300">135%</span>
+            </div>
+            <input id="vocal-boost-slider" type="range" min="50" max="200" value="135" class="w-full accent-violet-400 cursor-pointer">
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-zinc-400">Room Reverb / Echo</span>
+              <span id="reverb-mix-text" class="text-fuchsia-300">18%</span>
+            </div>
+            <input id="reverb-mix-slider" type="range" min="0" max="60" value="18" class="w-full accent-fuchsia-400 cursor-pointer">
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-zinc-400">Stereo Width</span>
+              <span id="stereo-width-text" class="text-amber-300">115%</span>
+            </div>
+            <input id="stereo-width-slider" type="range" min="0" max="150" value="115" class="w-full accent-amber-400 cursor-pointer">
+          </div>
+
+          <div class="space-y-1">
+            <label for="song-quality-select" class="block text-[11px] font-mono text-zinc-400">Song Quality Preset</label>
+            <select id="song-quality-select" class="w-full rounded-lg bg-zinc-900 border border-zinc-700 px-2.5 py-1.5 text-xs font-mono text-cyan-300 focus:outline-none focus:border-cyan-500 cursor-pointer">
+              <option value="whatsapp" selected>WhatsApp / App Safe (44.1kHz Stereo WAV)</option>
+              <option value="studio">Studio HQ (48kHz Stereo WAV)</option>
+              <option value="compact">Fast Share / Small Size (22.05kHz Mono WAV)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-mono text-emerald-300 cursor-pointer">
+            <input id="auto-song-mix-checkbox" type="checkbox" checked class="accent-emerald-400 w-4 h-4 cursor-pointer">
+            <span>Auto-Save Song (Chosen Audio + Recorded Voice)</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 text-xs font-mono text-cyan-300 cursor-pointer">
+            <input id="save-vocal-take-checkbox" type="checkbox" checked class="accent-cyan-400 w-4 h-4 cursor-pointer">
+            <span>Also Save Separate Vocal Take</span>
+          </label>
         </div>
 
         <audio id="internal-audio-player" controls playsinline preload="metadata" class="w-full h-9 hidden"></audio>
@@ -161,7 +192,7 @@
       <!-- Live Sound Wave Canvas -->
       <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-3 space-y-2">
         <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 px-1">
-          <span>LIVE VOICE SOUND WAVE</span>
+          <span>LIVE VOICE SOUND WAVE &amp; PEAK METER</span>
           <span id="wave-status-text">Mic Pending</span>
         </div>
         <canvas id="wave-canvas" width="1040" height="200" class="w-full h-44 sm:h-52 rounded-xl bg-[#07070a] block"></canvas>
@@ -188,12 +219,20 @@
 
     <!-- Step 3: Recorded Songs & Takes -->
     <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
           <i data-lucide="audio-lines" class="w-5 h-5 text-violet-400"></i>
           Saved Songs &amp; Vocal Takes
         </h2>
-        <span id="takes-count" class="text-xs font-mono text-zinc-400">0 songs</span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="takes-count" class="text-xs font-mono text-zinc-400">0 songs</span>
+          <button id="save-latest-btn" type="button" disabled class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:pointer-events-none text-[11px] font-mono font-semibold text-white transition cursor-pointer">
+            Save Latest
+          </button>
+          <button id="clear-takes-btn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] font-mono text-zinc-300 transition cursor-pointer">
+            Clear List
+          </button>
+        </div>
       </div>
 
       <div id="takes-list" class="space-y-3">
@@ -215,13 +254,22 @@
         }
       } catch (_) {}
 
+      const STORAGE_KEY_META = "mj_studios_vocal_booth_meta_v2";
+
       const internalAudioInput = document.getElementById("internal-audio-input");
       const chosenAudioBadge = document.getElementById("chosen-audio-badge");
       const internalAudioName = document.getElementById("internal-audio-name");
       const audioVolSlider = document.getElementById("audio-vol-slider");
       const audioVolText = document.getElementById("audio-vol-text");
+      const vocalBoostSlider = document.getElementById("vocal-boost-slider");
+      const vocalBoostText = document.getElementById("vocal-boost-text");
+      const reverbMixSlider = document.getElementById("reverb-mix-slider");
+      const reverbMixText = document.getElementById("reverb-mix-text");
+      const stereoWidthSlider = document.getElementById("stereo-width-slider");
+      const stereoWidthText = document.getElementById("stereo-width-text");
       const songQualitySelect = document.getElementById("song-quality-select");
       const autoSongMixCheckbox = document.getElementById("auto-song-mix-checkbox");
+      const saveVocalTakeCheckbox = document.getElementById("save-vocal-take-checkbox");
       const internalAudioPlayer = document.getElementById("internal-audio-player");
 
       const micBadge = document.getElementById("mic-badge");
@@ -242,6 +290,8 @@
 
       const takesList = document.getElementById("takes-list");
       const takesCount = document.getElementById("takes-count");
+      const saveLatestBtn = document.getElementById("save-latest-btn");
+      const clearTakesBtn = document.getElementById("clear-takes-btn");
 
       let audioCtx = null;
       let micStream = null;
@@ -263,31 +313,128 @@
       let lastPerf = 0;
       let clockInterval = null;
       let totalTakes = 0;
+      let latestSaveAction = null;
+      const activeObjectUrls = [];
 
       const QUALITY_PRESETS = {
         whatsapp: {
           label: "WhatsApp 44.1kHz Stereo",
           tag: "whatsapp-44k",
           sampleRate: 44100,
-          channels: 2
+          channels: 2,
+          beatDuckGain: 0.88,
+          highpassHz: 90,
+          presenceHz: 3200,
+          presenceDb: 2.5,
+          targetPeak: 0.92
         },
         studio: {
           label: "Studio 48kHz Stereo",
           tag: "studio-48k",
           sampleRate: 48000,
-          channels: 2
+          channels: 2,
+          beatDuckGain: 0.92,
+          highpassHz: 80,
+          presenceHz: 3600,
+          presenceDb: 3.0,
+          targetPeak: 0.94
         },
         compact: {
           label: "Compact 22.05kHz Mono",
           tag: "compact-22k",
           sampleRate: 22050,
-          channels: 1
+          channels: 1,
+          beatDuckGain: 0.85,
+          highpassHz: 100,
+          presenceHz: 2800,
+          presenceDb: 2.0,
+          targetPeak: 0.9
         }
       };
+
+      function sanitizeFileName(name) {
+        return String(name || "song")
+          .trim()
+          .replace(/[\\/:*?"<>|]+/g, "-")
+          .replace(/\s+/g, "-")
+          .toLowerCase() || "song";
+      }
 
       function getSelectedQuality() {
         const key = songQualitySelect ? songQualitySelect.value : "whatsapp";
         return QUALITY_PRESETS[key] || QUALITY_PRESETS.whatsapp;
+      }
+
+      function getChosenVolume() {
+        const val = audioVolSlider ? Number(audioVolSlider.value) : 80;
+        return Math.max(0, Math.min(1, val / 100));
+      }
+
+      function getVocalBoostMultiplier() {
+        const val = vocalBoostSlider ? Number(vocalBoostSlider.value) : 135;
+        return Math.max(0.25, Math.min(2.5, val / 100));
+      }
+
+      function getReverbWetAmount() {
+        const val = reverbMixSlider ? Number(reverbMixSlider.value) : 18;
+        return Math.max(0, Math.min(0.75, val / 100));
+      }
+
+      function getStereoWidthMultiplier() {
+        const val = stereoWidthSlider ? Number(stereoWidthSlider.value) : 115;
+        return Math.max(0, Math.min(1.5, val / 100));
+      }
+
+      function saveStudioPreferences() {
+        try {
+          const payload = {
+            beatVol: audioVolSlider ? Number(audioVolSlider.value) : 80,
+            vocalBoost: vocalBoostSlider ? Number(vocalBoostSlider.value) : 135,
+            reverbMix: reverbMixSlider ? Number(reverbMixSlider.value) : 18,
+            stereoWidth: stereoWidthSlider ? Number(stereoWidthSlider.value) : 115,
+            quality: songQualitySelect ? songQualitySelect.value : "whatsapp",
+            autoMix: autoSongMixCheckbox ? !!autoSongMixCheckbox.checked : true,
+            saveVocal: saveVocalTakeCheckbox ? !!saveVocalTakeCheckbox.checked : true,
+            title: takeTitleInput ? takeTitleInput.value : "My Song"
+          };
+          localStorage.setItem(STORAGE_KEY_META, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      function loadStudioPreferences() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_META);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (typeof p.beatVol === "number" && audioVolSlider) {
+            audioVolSlider.value = String(p.beatVol);
+            if (audioVolText) audioVolText.textContent = `${p.beatVol}%`;
+          }
+          if (typeof p.vocalBoost === "number" && vocalBoostSlider) {
+            vocalBoostSlider.value = String(p.vocalBoost);
+            if (vocalBoostText) vocalBoostText.textContent = `${p.vocalBoost}%`;
+          }
+          if (typeof p.reverbMix === "number" && reverbMixSlider) {
+            reverbMixSlider.value = String(p.reverbMix);
+            if (reverbMixText) reverbMixText.textContent = `${p.reverbMix}%`;
+          }
+          if (typeof p.stereoWidth === "number" && stereoWidthSlider) {
+            stereoWidthSlider.value = String(p.stereoWidth);
+            if (stereoWidthText) stereoWidthText.textContent = `${p.stereoWidth}%`;
+          }
+          if (typeof p.quality === "string" && songQualitySelect && QUALITY_PRESETS[p.quality]) {
+            songQualitySelect.value = p.quality;
+          }
+          if (typeof p.autoMix === "boolean" && autoSongMixCheckbox) {
+            autoSongMixCheckbox.checked = p.autoMix;
+          }
+          if (typeof p.saveVocal === "boolean" && saveVocalTakeCheckbox) {
+            saveVocalTakeCheckbox.checked = p.saveVocal;
+          }
+          if (typeof p.title === "string" && takeTitleInput && p.title.trim()) {
+            takeTitleInput.value = p.title;
+          }
+        } catch (_) {}
       }
 
       function unlockAudioContext() {
@@ -302,11 +449,6 @@
         } catch (_) {
           return null;
         }
-      }
-
-      function getChosenVolume() {
-        const val = audioVolSlider ? Number(audioVolSlider.value) : 80;
-        return Math.max(0, Math.min(1, val / 100));
       }
 
       function setPromptMessage(msg, tone) {
@@ -330,6 +472,19 @@
         ctx.moveTo(0, canvas.height / 2);
         ctx.lineTo(canvas.width, canvas.height / 2);
         ctx.stroke();
+      }
+
+      function calculateRmsAndPeak(dataArray) {
+        let peak = 0;
+        let sumSq = 0;
+        for (let i = 0; i < dataArray.length; i++) {
+          const sample = (dataArray[i] - 128) / 128;
+          const absVal = Math.abs(sample);
+          if (absVal > peak) peak = absVal;
+          sumSq += sample * sample;
+        }
+        const rms = Math.sqrt(sumSq / Math.max(1, dataArray.length));
+        return { peak, rms };
       }
 
       function startWaveAnimation() {
@@ -357,13 +512,9 @@
           ctx.lineWidth = 2.6;
           ctx.beginPath();
 
-          let peak = 0;
           const step = w / waveData.length;
-
           for (let i = 0; i < waveData.length; i++) {
             const sample = (waveData[i] - 128) / 128;
-            const absVal = Math.abs(sample);
-            if (absVal > peak) peak = absVal;
             const y = h / 2 + sample * (h * 0.44);
             const x = i * step;
             if (i === 0) ctx.moveTo(x, y);
@@ -371,8 +522,19 @@
           }
           ctx.stroke();
 
+          const { peak, rms } = calculateRmsAndPeak(waveData);
           const pct = Math.min(100, Math.round(peak * 150));
+          const rmsPct = Math.min(100, Math.round(rms * 220));
           if (waveLevel) waveLevel.textContent = `${pct}%`;
+
+          const meterW = Math.max(4, Math.min(w - 24, (pct / 100) * (w - 24)));
+          const rmsW = Math.max(2, Math.min(w - 24, (rmsPct / 100) * (w - 24)));
+          ctx.fillStyle = "rgba(39, 39, 47, 0.75)";
+          ctx.fillRect(12, h - 18, w - 24, 7);
+          ctx.fillStyle = pct > 85 ? "#f43f5e" : (isRec ? "#fb7185" : "#22d3ee");
+          ctx.fillRect(12, h - 18, meterW, 7);
+          ctx.fillStyle = "rgba(167, 139, 250, 0.85)";
+          ctx.fillRect(12, h - 18, rmsW, 7);
         };
 
         render();
@@ -506,7 +668,45 @@
           const pct = Number(audioVolSlider.value) || 0;
           if (audioVolText) audioVolText.textContent = `${pct}%`;
           if (internalAudioPlayer) internalAudioPlayer.volume = getChosenVolume();
+          saveStudioPreferences();
         });
+      }
+
+      if (vocalBoostSlider) {
+        vocalBoostSlider.addEventListener("input", () => {
+          const pct = Number(vocalBoostSlider.value) || 135;
+          if (vocalBoostText) vocalBoostText.textContent = `${pct}%`;
+          saveStudioPreferences();
+        });
+      }
+
+      if (reverbMixSlider) {
+        reverbMixSlider.addEventListener("input", () => {
+          const pct = Number(reverbMixSlider.value) || 18;
+          if (reverbMixText) reverbMixText.textContent = `${pct}%`;
+          saveStudioPreferences();
+        });
+      }
+
+      if (stereoWidthSlider) {
+        stereoWidthSlider.addEventListener("input", () => {
+          const pct = Number(stereoWidthSlider.value) || 115;
+          if (stereoWidthText) stereoWidthText.textContent = `${pct}%`;
+          saveStudioPreferences();
+        });
+      }
+
+      if (songQualitySelect) {
+        songQualitySelect.addEventListener("change", saveStudioPreferences);
+      }
+      if (autoSongMixCheckbox) {
+        autoSongMixCheckbox.addEventListener("change", saveStudioPreferences);
+      }
+      if (saveVocalTakeCheckbox) {
+        saveVocalTakeCheckbox.addEventListener("change", saveStudioPreferences);
+      }
+      if (takeTitleInput) {
+        takeTitleInput.addEventListener("input", saveStudioPreferences);
       }
 
       function formatClock(ms) {
@@ -557,6 +757,103 @@
         return "";
       }
 
+      function createImpulseBuffer(offline, seconds, decay) {
+        const rate = offline.sampleRate;
+        const length = Math.max(1, Math.floor(rate * seconds));
+        const impulse = offline.createBuffer(offline.numberOfChannels, length, rate);
+        for (let c = 0; c < impulse.numberOfChannels; c++) {
+          const channel = impulse.getChannelData(c);
+          for (let i = 0; i < length; i++) {
+            const env = Math.pow(1 - i / length, decay);
+            channel[i] = (Math.random() * 2 - 1) * env;
+          }
+        }
+        return impulse;
+      }
+
+      function applyStereoWidth(buffer, widthFactor) {
+        if (!buffer || buffer.numberOfChannels < 2) return buffer;
+        const left = buffer.getChannelData(0);
+        const right = buffer.getChannelData(1);
+        for (let i = 0; i < buffer.length; i++) {
+          const mid = 0.5 * (left[i] + right[i]);
+          const side = 0.5 * (left[i] - right[i]) * widthFactor;
+          left[i] = Math.max(-1, Math.min(1, mid + side));
+          right[i] = Math.max(-1, Math.min(1, mid - side));
+        }
+        return buffer;
+      }
+
+      function normalizeBufferPeak(buffer, targetPeak) {
+        const cap = typeof targetPeak === "number" ? targetPeak : 0.92;
+        let maxAbs = 0;
+        for (let c = 0; c < buffer.numberOfChannels; c++) {
+          const data = buffer.getChannelData(c);
+          for (let i = 0; i < data.length; i++) {
+            const abs = Math.abs(data[i]);
+            if (abs > maxAbs) maxAbs = abs;
+          }
+        }
+        if (maxAbs > 0.0001) {
+          const gain = cap / maxAbs;
+          for (let c = 0; c < buffer.numberOfChannels; c++) {
+            const data = buffer.getChannelData(c);
+            for (let i = 0; i < data.length; i++) {
+              data[i] = Math.max(-1, Math.min(1, data[i] * gain));
+            }
+          }
+        }
+        return buffer;
+      }
+
+      function buildVocalChain(offline, sourceNode, preset) {
+        const hpf = offline.createBiquadFilter();
+        hpf.type = "highpass";
+        hpf.frequency.value = preset.highpassHz;
+        hpf.Q.value = 0.75;
+
+        const presence = offline.createBiquadFilter();
+        presence.type = "peaking";
+        presence.frequency.value = preset.presenceHz;
+        presence.Q.value = 1.25;
+        presence.gain.value = preset.presenceDb;
+
+        const comp = offline.createDynamicsCompressor();
+        comp.threshold.value = -18;
+        comp.knee.value = 16;
+        comp.ratio.value = 3.5;
+        comp.attack.value = 0.008;
+        comp.release.value = 0.14;
+
+        const dryGain = offline.createGain();
+        dryGain.gain.value = getVocalBoostMultiplier();
+
+        const wetAmount = getReverbWetAmount();
+        const wetGain = offline.createGain();
+        wetGain.gain.value = wetAmount * getVocalBoostMultiplier();
+
+        const convolver = offline.createConvolver();
+        convolver.buffer = createImpulseBuffer(offline, 1.1, 2.4);
+
+        const outSum = offline.createGain();
+        outSum.gain.value = 1.0;
+
+        sourceNode.connect(hpf);
+        hpf.connect(presence);
+        presence.connect(comp);
+
+        comp.connect(dryGain);
+        dryGain.connect(outSum);
+
+        if (wetAmount > 0.005) {
+          comp.connect(convolver);
+          convolver.connect(wetGain);
+          wetGain.connect(outSum);
+        }
+
+        return outSum;
+      }
+
       function encodeWav(buffer) {
         const chans = buffer.numberOfChannels;
         const rate = buffer.sampleRate;
@@ -602,17 +899,18 @@
         const vocalBuffer = await ctxAudio.decodeAudioData(vocalArray.slice(0));
         const rate = qualityPreset.sampleRate;
         const chans = qualityPreset.channels;
-        const offline = new OfflineCtor(chans, Math.max(1, Math.ceil(vocalBuffer.duration * rate)), rate);
+        const totalDur = Math.max(0.2, vocalBuffer.duration + 0.35);
+        const offline = new OfflineCtor(chans, Math.max(1, Math.ceil(totalDur * rate)), rate);
 
         const vocalSrc = offline.createBufferSource();
         vocalSrc.buffer = vocalBuffer;
-        const vocalGain = offline.createGain();
-        vocalGain.gain.value = 1.15;
-        vocalSrc.connect(vocalGain);
-        vocalGain.connect(offline.destination);
+        const vocalOut = buildVocalChain(offline, vocalSrc, qualityPreset);
+        vocalOut.connect(offline.destination);
         vocalSrc.start(0);
 
         const rendered = await offline.startRendering();
+        applyStereoWidth(rendered, getStereoWidthMultiplier());
+        normalizeBufferPeak(rendered, qualityPreset.targetPeak);
         return encodeWav(rendered);
       }
 
@@ -628,31 +926,63 @@
 
         const rate = qualityPreset.sampleRate;
         const chans = qualityPreset.channels;
-        const totalDur = Math.max(vocalBuffer.duration, Math.min(backingBuffer.duration, vocalBuffer.duration + 0.5));
+        const totalDur = Math.max(vocalBuffer.duration + 0.35, Math.min(backingBuffer.duration, vocalBuffer.duration + 0.6));
         const offline = new OfflineCtor(chans, Math.max(1, Math.ceil(totalDur * rate)), rate);
 
         const beatSrc = offline.createBufferSource();
         beatSrc.buffer = backingBuffer;
         const beatGain = offline.createGain();
-        beatGain.gain.value = beatVolume;
+        beatGain.gain.value = beatVolume * qualityPreset.beatDuckGain;
         beatSrc.connect(beatGain);
         beatGain.connect(offline.destination);
         beatSrc.start(0);
 
         const vocalSrc = offline.createBufferSource();
         vocalSrc.buffer = vocalBuffer;
-        const vocalGain = offline.createGain();
-        vocalGain.gain.value = 1.15;
-        vocalSrc.connect(vocalGain);
-        vocalGain.connect(offline.destination);
+        const vocalOut = buildVocalChain(offline, vocalSrc, qualityPreset);
+        vocalOut.connect(offline.destination);
         vocalSrc.start(0);
 
         const rendered = await offline.startRendering();
+        applyStereoWidth(rendered, getStereoWidthMultiplier());
+        normalizeBufferPeak(rendered, qualityPreset.targetPeak);
         return encodeWav(rendered);
+      }
+
+      function triggerBlobSave(url, filename, buttonEl) {
+        if (!url) return;
+        const safeName = sanitizeFileName(filename);
+
+        try {
+          const tempLink = document.createElement("a");
+          tempLink.href = url;
+          tempLink.download = safeName;
+          tempLink.rel = "noopener";
+          tempLink.style.display = "none";
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          setTimeout(() => tempLink.remove(), 250);
+        } catch (_) {
+          window.open(url, "_blank", "noopener");
+        }
+
+        if (buttonEl) {
+          const origText = buttonEl.dataset.origLabel || buttonEl.textContent;
+          buttonEl.dataset.origLabel = origText;
+          buttonEl.textContent = "Saved!";
+          setTimeout(() => {
+            if (buttonEl && buttonEl.isConnected) {
+              buttonEl.textContent = origText;
+            }
+          }, 1600);
+        }
       }
 
       function createTakeCard(title, subline, blob, ext, isSongMix, fileBaseName) {
         const url = URL.createObjectURL(blob);
+        activeObjectUrls.push(url);
+        const downloadName = `${sanitizeFileName(fileBaseName)}.${ext}`;
+
         const item = document.createElement("div");
         item.className = isSongMix
           ? "rounded-xl bg-zinc-950 border border-emerald-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -676,30 +1006,273 @@
         audio.src = url;
         audio.className = "h-9 max-w-[230px]";
 
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `${fileBaseName}.${ext}`;
-        link.className = isSongMix
-          ? "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-mono font-semibold text-white transition"
-          : "px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-cyan-300 transition";
-        link.textContent = `Download .${ext.toUpperCase()}`;
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = isSongMix
+          ? "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-mono font-semibold text-white transition cursor-pointer"
+          : "px-3 py-1.5 rounded-lg bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-500/35 text-xs font-mono font-semibold text-cyan-300 transition cursor-pointer";
+        saveBtn.textContent = `Save .${ext.toUpperCase()}`;
+        saveBtn.addEventListener("click", () => {
+          triggerBlobSave(url, downloadName, saveBtn);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-rose-950/60 border border-zinc-800 hover:border-rose-500/40 text-xs font-mono text-zinc-400 hover:text-rose-300 transition cursor-pointer";
+        delBtn.textContent = "Remove";
+        delBtn.addEventListener("click", () => {
+          try { URL.revokeObjectURL(url); } catch (_) {}
+          item.remove();
+          if (takesCount) {
+            const remaining = takesList ? takesList.querySelectorAll(":scope > div").length : 0;
+            takesCount.textContent = `${remaining} items`;
+            if (remaining === 0 && takesList) {
+              takesList.innerHTML = '<p class="text-xs text-zinc-500">No songs or recordings yet.</p>';
+              if (saveLatestBtn) saveLatestBtn.disabled = true;
+              latestSaveAction = null;
+            }
+          }
+        });
 
         actions.appendChild(audio);
-        actions.appendChild(link);
+        actions.appendChild(saveBtn);
+        actions.appendChild(delBtn);
         item.appendChild(info);
         item.appendChild(actions);
-        return item;
+
+        return {
+          element: item,
+          save: () => triggerBlobSave(url, downloadName, saveBtn)
+        };
       }
 
       async function handleRecordingComplete(vocalBlob, durationText) {
         if (!takesList) return;
-        if (totalTakes === 0) takesList.innerHTML = "";
+        if (takesList.querySelector("p")) takesList.innerHTML = "";
         totalTakes += 1;
 
         const qualityPreset = getSelectedQuality();
         const baseName = (takeTitleInput && takeTitleInput.value.trim()) || "My Song";
-        const slugBase = baseName.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "my-song";
+        const slugBase = sanitizeFileName(baseName);
+        const keepVocal = saveVocalTakeCheckbox ? !!saveVocalTakeCheckbox.checked : true;
+        const shouldMixSong = !!(autoSongMixCheckbox && autoSongMixCheckbox.checked && chosenAudioArrayBuffer);
 
-        const vocalWav = await renderVocalOnlyWav(vocalBlob, qualityPreset);
-        const finalVocalBlob = vocalWav || vocalBlob;
-        const vocalExt = vocalWav ? "wav" : (vocalBlob.type && vocalBlob.type.includes("mp4
+        const rawExt = vocalBlob.type && vocalBlob.type.includes("mp4")
+          ? "m4a"
+          : (vocalBlob.type && vocalBlob.type.includes("ogg") ? "ogg" : "webm");
+
+        let vocalCardObj = null;
+
+        try {
+          if (keepVocal) {
+            let vocalBlobToUse = vocalBlob;
+            let vocalExt = rawExt;
+            try {
+              const renderedVocal = await renderVocalOnlyWav(vocalBlob, qualityPreset);
+              if (renderedVocal) {
+                vocalBlobToUse = renderedVocal;
+                vocalExt = "wav";
+              }
+            } catch (_) {}
+
+            vocalCardObj = createTakeCard(
+              `${baseName} Vocals #${totalTakes}`,
+              `Length: ${durationText} &bull; ${qualityPreset.label}`,
+              vocalBlobToUse,
+              vocalExt,
+              false,
+              `${slugBase}-vocals-${totalTakes}-${qualityPreset.tag}`
+            );
+          }
+
+          if (shouldMixSong) {
+            if (waveStatusText) waveStatusText.textContent = "Mixing Song...";
+            setPromptMessage(`Combining "${chosenAudioTitle}" with your voice in ${qualityPreset.label}...`, "ready");
+
+            const mixedWav = await mixVoiceWithChosenAudio(vocalBlob, getChosenVolume(), qualityPreset);
+            if (mixedWav) {
+              const songTitle = `${baseName} - ${chosenAudioTitle || "Song"} #${totalTakes}`;
+              const songCardObj = createTakeCard(
+                songTitle,
+                `Song Length: ${durationText} &bull; ${qualityPreset.label} (WhatsApp / App Ready)`,
+                mixedWav,
+                "wav",
+                true,
+                `${slugBase}-${totalTakes}-${qualityPreset.tag}`
+              );
+              if (vocalCardObj) takesList.prepend(vocalCardObj.element);
+              takesList.prepend(songCardObj.element);
+              latestSaveAction = songCardObj.save;
+              if (saveLatestBtn) saveLatestBtn.disabled = false;
+              if (waveStatusText) waveStatusText.textContent = "Song Ready";
+              setPromptMessage(`Song "${songTitle}" is ready in ${qualityPreset.label} — click Save .WAV for WhatsApp & other apps!`, "ready");
+            } else {
+              if (vocalCardObj) {
+                takesList.prepend(vocalCardObj.element);
+                latestSaveAction = vocalCardObj.save;
+                if (saveLatestBtn) saveLatestBtn.disabled = false;
+              }
+              if (waveStatusText) waveStatusText.textContent = "Take Ready";
+              setPromptMessage("Vocal take ready (could not decode chosen audio for offline song mix).", "warn");
+            }
+          } else {
+            if (!vocalCardObj) {
+              vocalCardObj = createTakeCard(
+                `${baseName} Take #${totalTakes}`,
+                `Length: ${durationText} &bull; ${qualityPreset.label}`,
+                vocalBlob,
+                rawExt,
+                false,
+                `${slugBase}-take-${totalTakes}-${qualityPreset.tag}`
+              );
+            }
+            takesList.prepend(vocalCardObj.element);
+            latestSaveAction = vocalCardObj.save;
+            if (saveLatestBtn) saveLatestBtn.disabled = false;
+            if (waveStatusText) waveStatusText.textContent = "Take Ready";
+            setPromptMessage(`Vocal take ready in ${qualityPreset.label} — click Save to download!`, "ready");
+          }
+        } catch (_) {
+          const fallbackCard = createTakeCard(
+            `${baseName} Take #${totalTakes}`,
+            `Length: ${durationText} &bull; Raw Recording`,
+            vocalBlob,
+            rawExt,
+            false,
+            `${slugBase}-take-${totalTakes}`
+          );
+          takesList.prepend(fallbackCard.element);
+          latestSaveAction = fallbackCard.save;
+          if (saveLatestBtn) saveLatestBtn.disabled = false;
+          if (waveStatusText) waveStatusText.textContent = "Take Ready";
+        }
+
+        const currentCount = takesList.querySelectorAll(":scope > div").length;
+        if (takesCount) takesCount.textContent = `${currentCount} items`;
+      }
+
+      if (saveLatestBtn) {
+        saveLatestBtn.addEventListener("click", () => {
+          if (typeof latestSaveAction === "function") {
+            latestSaveAction();
+          }
+        });
+      }
+
+      if (clearTakesBtn) {
+        clearTakesBtn.addEventListener("click", () => {
+          while (activeObjectUrls.length > 0) {
+            const u = activeObjectUrls.pop();
+            try { URL.revokeObjectURL(u); } catch (_) {}
+          }
+          latestSaveAction = null;
+          if (saveLatestBtn) saveLatestBtn.disabled = true;
+          if (takesList) {
+            takesList.innerHTML = '<p class="text-xs text-zinc-500">No songs or recordings yet.</p>';
+          }
+          if (takesCount) takesCount.textContent = "0 songs";
+        });
+      }
+
+      if (startRecordingBtn) {
+        startRecordingBtn.addEventListener("click", async () => {
+          unlockAudioContext();
+          if (!micStream) {
+            await triggerMicrophonePermission();
+            if (!micStream) return;
+          }
+
+          chunks = [];
+          chosenMime = detectMime();
+          try {
+            mediaRecorder = chosenMime ? new MediaRecorder(micStream, { mimeType: chosenMime }) : new MediaRecorder(micStream);
+          } catch (_) {
+            mediaRecorder = new MediaRecorder(micStream);
+          }
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = async () => {
+            pauseClock();
+            if (internalAudioPlayer) {
+              internalAudioPlayer.pause();
+              internalAudioPlayer.currentTime = 0;
+            }
+
+            const finalType = mediaRecorder.mimeType || chosenMime || "audio/webm";
+            const blob = new Blob(chunks, { type: finalType });
+            const durText = formatClock(elapsedMs);
+
+            if (recDot) recDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+            startRecordingBtn.disabled = false;
+            if (pauseRecordingBtn) {
+              pauseRecordingBtn.disabled = true;
+              if (pauseLabel) pauseLabel.textContent = "Pause";
+            }
+            if (stopRecordingBtn) stopRecordingBtn.disabled = true;
+
+            await handleRecordingComplete(blob, durText);
+          };
+
+          if (chosenAudioUrl && internalAudioPlayer) {
+            internalAudioPlayer.volume = getChosenVolume();
+            internalAudioPlayer.currentTime = 0;
+            internalAudioPlayer.play().catch(() => {});
+          }
+
+          mediaRecorder.start(250);
+          startClock();
+
+          if (recDot) recDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+          if (waveStatusText) waveStatusText.textContent = "Recording Live Sound Wave";
+          setPromptMessage(
+            chosenAudioTitle
+              ? `Recording over "${chosenAudioTitle}" — your voice and audio will render together when you stop.`
+              : "Recording your voice... press Stop Recording when done.",
+            "rec"
+          );
+
+          startRecordingBtn.disabled = true;
+          if (pauseRecordingBtn) pauseRecordingBtn.disabled = false;
+          if (stopRecordingBtn) stopRecordingBtn.disabled = false;
+        });
+      }
+
+      if (pauseRecordingBtn) {
+        pauseRecordingBtn.addEventListener("click", () => {
+          if (!mediaRecorder) return;
+          if (mediaRecorder.state === "recording") {
+            mediaRecorder.pause();
+            pauseClock();
+            if (internalAudioPlayer && !internalAudioPlayer.paused) internalAudioPlayer.pause();
+            if (pauseLabel) pauseLabel.textContent = "Resume";
+            if (waveStatusText) waveStatusText.textContent = "Paused";
+            setPromptMessage("Recording paused. Press Resume to continue.", "warn");
+          } else if (mediaRecorder.state === "paused") {
+            mediaRecorder.resume();
+            resumeClock();
+            if (chosenAudioUrl && internalAudioPlayer) internalAudioPlayer.play().catch(() => {});
+            if (pauseLabel) pauseLabel.textContent = "Pause";
+            if (waveStatusText) waveStatusText.textContent = "Recording Live Sound Wave";
+            setPromptMessage("Recording resumed.", "rec");
+          }
+        });
+      }
+
+      if (stopRecordingBtn) {
+        stopRecordingBtn.addEventListener("click", () => {
+          if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            mediaRecorder.stop();
+          }
+        });
+      }
+
+      loadStudioPreferences();
+      drawIdleWave();
+      triggerMicrophonePermission();
+    })();
+  </script>
+</body>
+</html>

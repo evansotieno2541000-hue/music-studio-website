@@ -50,10 +50,10 @@
           02 / VOCAL BOOTH
         </div>
         <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
-          Cross-Device Vocal Recorder &amp; Sound Wave
+          Internal Audio &amp; Vocal Recorder
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Requests microphone access automatically when loaded, plays your chosen beat from device or browser storage while recording vocals, and shows live sound waves moving with your voice.
+          Requests microphone access as soon as you open this page, lets you pick internal audio storage, plays your chosen audio while you record vocals, and shows live sound waves.
         </p>
       </div>
 
@@ -84,56 +84,554 @@
       <a href="projects.html" class="px-3 py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition">06 / My Projects</a>
     </nav>
 
-    <!-- Step 1: Choose Beat From Device Storage or Saved Studio Beats -->
-    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+    <!-- Step 1: Choose Audio From Internal Storage -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="hard-drive" class="w-5 h-5 text-violet-400"></i>
-          1. Choose Beat From Storage
+          <i data-lucide="hard-drive" class="w-5 h-5 text-cyan-400"></i>
+          1. Choose Audio From Internal Storage
         </h2>
-        <button id="refresh-beats-btn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-200 transition cursor-pointer">
-          Refresh Saved Beats
+        <span id="chosen-audio-badge" class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-mono">
+          No audio chosen yet
+        </span>
+      </div>
+
+      <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <label for="internal-audio-input" class="text-xs font-mono uppercase text-cyan-300 font-semibold cursor-pointer">
+            Select Audio File From Internal Storage (MP3, WAV, M4A, AAC, OGG, WEBM)
+          </label>
+          <span id="internal-audio-name" class="text-xs font-mono text-zinc-400 truncate max-w-xs">None</span>
+        </div>
+
+        <input
+          id="internal-audio-input"
+          type="file"
+          accept="audio/*"
+          class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-mono file:font-semibold file:bg-cyan-600/25 file:text-cyan-300 hover:file:bg-cyan-600/35 cursor-pointer"
+        >
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+          <span class="text-[11px] font-mono text-zinc-400 shrink-0">Audio Volume:</span>
+          <input id="audio-vol-slider" type="range" min="0" max="100" value="80" class="w-full sm:w-56 accent-cyan-400 cursor-pointer">
+          <span id="audio-vol-text" class="text-[11px] font-mono text-cyan-300">80%</span>
+        </div>
+
+        <audio id="internal-audio-player" controls playsinline preload="metadata" class="w-full h-9 hidden"></audio>
+      </div>
+    </section>
+
+    <!-- Step 2: Status Prompt, Sound Wave & Record Controls -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="mic" class="w-5 h-5 text-rose-400"></i>
+            2. Live Sound Wave &amp; Recording
+          </h2>
+          <p id="guide-prompt" class="text-xs sm:text-sm font-mono text-amber-300 mt-1">
+            Waiting for microphone permission...
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="take-title-input" class="text-xs font-mono text-zinc-400">Take Name:</label>
+          <input id="take-title-input" type="text" value="Vocal Take" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-xs sm:text-sm text-white w-36 sm:w-44 focus:outline-none focus:border-cyan-500">
+        </div>
+      </div>
+
+      <!-- Live Sound Wave Canvas -->
+      <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-3 space-y-2">
+        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 px-1">
+          <span>LIVE VOICE SOUND WAVE</span>
+          <span id="wave-status-text">Mic Pending</span>
+        </div>
+        <canvas id="wave-canvas" width="1040" height="200" class="w-full h-44 sm:h-52 rounded-xl bg-[#07070a] block"></canvas>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="start-recording-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 transition cursor-pointer">
+          <i data-lucide="circle-dot" class="w-4 h-4"></i>
+          <span>Start Recording</span>
+        </button>
+
+        <button id="pause-recording-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
+          <i data-lucide="pause" class="w-4 h-4"></i>
+          <span id="pause-label">Pause</span>
+        </button>
+
+        <button id="stop-recording-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-amber-300 font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
+          <i data-lucide="square" class="w-4 h-4"></i>
+          <span>Stop Recording</span>
         </button>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Pick Audio File From Phone / PC Storage -->
-        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <label for="device-beat-input" class="text-xs font-mono uppercase text-cyan-300 font-semibold cursor-pointer">
-              Phone / PC Storage Audio File
-            </label>
-            <span id="device-beat-label" class="text-[11px] font-mono text-zinc-400 truncate max-w-[180px]">No file chosen</span>
-          </div>
-
-          <input
-            id="device-beat-input"
-            type="file"
-            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.webm"
-            class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 px-0 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-mono file:bg-cyan-600/20 file:text-cyan-300 hover:file:bg-cyan-600/30 cursor-pointer"
-          >
-
-          <audio id="storage-beat-audio" controls playsinline preload="metadata" class="w-full h-9 hidden"></audio>
-        </div>
-
-        <!-- Or Pick Saved Beat From Browser Storage -->
-        <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 space-y-3">
-          <label for="saved-beat-select" class="block text-xs font-mono uppercase text-violet-300 font-semibold">
-            Or Saved Studio Beat (Browser Storage)
-          </label>
-          <div class="flex gap-2">
-            <select id="saved-beat-select" class="flex-1 rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-violet-500"></select>
-            <button id="preview-beat-btn" type="button" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-mono font-semibold uppercase transition cursor-pointer shrink-0">
-              <span id="preview-beat-text">Play</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="text-[11px] font-mono text-zinc-400 shrink-0">Beat Volume:</span>
-            <input id="beat-volume" type="range" min="0" max="100" value="75" class="w-full accent-violet-500 cursor-pointer">
-            <span id="beat-volume-val" class="text-[11px] font-mono text-violet-300 w-9 text-right">75%</span>
-          </div>
-        </div>
+    <!-- Step 3: Recorded Takes -->
+    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="audio-lines" class="w-5 h-5 text-violet-400"></i>
+          Recorded Takes
+        </h2>
+        <span id="takes-count" class="text-xs font-mono text-zinc-400">0 takes</span>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-zinc-950/70 border border-zinc-800/80 px-4 py-2.5 text-xs font-mono">
-        <span id="active-beat-summary" class="text-
+      <div id="takes-list" class="space-y-3">
+        <p class="text-xs text-zinc-500">No recordings yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (_) {}
+
+      const internalAudioInput = document.getElementById("internal-audio-input");
+      const chosenAudioBadge = document.getElementById("chosen-audio-badge");
+      const internalAudioName = document.getElementById("internal-audio-name");
+      const audioVolSlider = document.getElementById("audio-vol-slider");
+      const audioVolText = document.getElementById("audio-vol-text");
+      const internalAudioPlayer = document.getElementById("internal-audio-player");
+
+      const micBadge = document.getElementById("mic-badge");
+      const recClock = document.getElementById("rec-clock");
+      const waveLevel = document.getElementById("wave-level");
+      const recDot = document.getElementById("rec-dot");
+      const guidePrompt = document.getElementById("guide-prompt");
+      const takeTitleInput = document.getElementById("take-title-input");
+      const waveStatusText = document.getElementById("wave-status-text");
+
+      const canvas = document.getElementById("wave-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+
+      const startRecordingBtn = document.getElementById("start-recording-btn");
+      const pauseRecordingBtn = document.getElementById("pause-recording-btn");
+      const pauseLabel = document.getElementById("pause-label");
+      const stopRecordingBtn = document.getElementById("stop-recording-btn");
+
+      const takesList = document.getElementById("takes-list");
+      const takesCount = document.getElementById("takes-count");
+
+      let audioCtx = null;
+      let micStream = null;
+      let analyser = null;
+      let waveData = null;
+      let waveRaf = null;
+      let micGranted = false;
+      let requestingMic = false;
+
+      let chosenAudioUrl = "";
+      let chosenAudioTitle = "";
+
+      let mediaRecorder = null;
+      let chunks = [];
+      let chosenMime = "";
+      let elapsedMs = 0;
+      let lastPerf = 0;
+      let clockInterval = null;
+      let totalTakes = 0;
+
+      function unlockAudioContext() {
+        try {
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return null;
+          if (!audioCtx) audioCtx = new Ctor();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function getChosenVolume() {
+        const val = audioVolSlider ? Number(audioVolSlider.value) : 80;
+        return Math.max(0, Math.min(1, val / 100));
+      }
+
+      function setPromptMessage(msg, tone) {
+        if (!guidePrompt) return;
+        guidePrompt.textContent = msg;
+        if (tone === "ready") {
+          guidePrompt.className = "text-xs sm:text-sm font-mono text-emerald-300 mt-1";
+        } else if (tone === "rec") {
+          guidePrompt.className = "text-xs sm:text-sm font-mono text-rose-300 mt-1";
+        } else {
+          guidePrompt.className = "text-xs sm:text-sm font-mono text-amber-300 mt-1";
+        }
+      }
+
+      function drawIdleWave() {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#27272f";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height / 2);
+        ctx.lineTo(canvas.width, canvas.height / 2);
+        ctx.stroke();
+      }
+
+      function startWaveAnimation() {
+        if (!ctx || !canvas || !analyser || !waveData) return;
+        cancelAnimationFrame(waveRaf);
+
+        const render = () => {
+          waveRaf = requestAnimationFrame(render);
+          analyser.getByteTimeDomainData(waveData);
+
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.fillStyle = "#07070a";
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, h / 2);
+          ctx.lineTo(w, h / 2);
+          ctx.stroke();
+
+          const isRec = mediaRecorder && mediaRecorder.state === "recording";
+          ctx.strokeStyle = isRec ? "#fb7185" : "#22d3ee";
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+
+          let peak = 0;
+          const step = w / waveData.length;
+
+          for (let i = 0; i < waveData.length; i++) {
+            const sample = (waveData[i] - 128) / 128;
+            const absVal = Math.abs(sample);
+            if (absVal > peak) peak = absVal;
+            const y = h / 2 + sample * (h * 0.44);
+            const x = i * step;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          const pct = Math.min(100, Math.round(peak * 150));
+          if (waveLevel) waveLevel.textContent = `${pct}%`;
+        };
+
+        render();
+      }
+
+      async function triggerMicrophonePermission() {
+        if (micGranted || requestingMic) return;
+        requestingMic = true;
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          requestingMic = false;
+          if (micBadge) {
+            micBadge.textContent = "Unavailable";
+            micBadge.className = "text-xs sm:text-sm font-mono font-semibold text-rose-400 mt-0.5";
+          }
+          setPromptMessage("Microphone API not available. Open over HTTPS or localhost.", "warn");
+          return;
+        }
+
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              channelCount: 1,
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          }).catch(() => navigator.mediaDevices.getUserMedia({ audio: true }));
+
+          const ctxAudio = unlockAudioContext();
+          if (ctxAudio) {
+            const source = ctxAudio.createMediaStreamSource(micStream);
+            analyser = ctxAudio.createAnalyser();
+            analyser.fftSize = 2048;
+            waveData = new Uint8Array(analyser.fftSize);
+            source.connect(analyser);
+          }
+
+          micGranted = true;
+          if (micBadge) {
+            micBadge.textContent = "Allowed";
+            micBadge.className = "text-xs sm:text-sm font-mono font-semibold text-emerald-400 mt-0.5";
+          }
+          if (waveStatusText) waveStatusText.textContent = "Microphone Ready";
+          if (startRecordingBtn) startRecordingBtn.disabled = false;
+
+          startWaveAnimation();
+
+          if (chosenAudioUrl) {
+            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — press Start Recording to record!`, "ready");
+          } else {
+            setPromptMessage("Microphone allowed! Choose an audio file from internal storage, then press Start Recording.", "ready");
+          }
+        } catch (err) {
+          if (micBadge) {
+            micBadge.textContent = "Blocked/Tap";
+            micBadge.className = "text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-0.5";
+          }
+          setPromptMessage(`Click/tap anywhere on the page so your PC/device shows the microphone permission prompt (${err.name || "Permission"}).`, "warn");
+        } finally {
+          requestingMic = false;
+        }
+      }
+
+      // If the browser requires a user gesture before showing the mic prompt, trigger on first click/key/touch
+      const onFirstInteraction = () => {
+        unlockAudioContext();
+        if (!micGranted) {
+          triggerMicrophonePermission();
+        }
+      };
+      document.addEventListener("pointerdown", onFirstInteraction, { passive: true });
+      document.addEventListener("keydown", onFirstInteraction, { passive: true });
+
+      if (internalAudioInput) {
+        internalAudioInput.addEventListener("change", () => {
+          const file = internalAudioInput.files && internalAudioInput.files[0];
+          if (!file) return;
+
+          if (chosenAudioUrl) {
+            try { URL.revokeObjectURL(chosenAudioUrl); } catch (_) {}
+          }
+
+          chosenAudioUrl = URL.createObjectURL(file);
+          chosenAudioTitle = file.name.replace(/\.[^/.]+$/, "");
+
+          if (internalAudioName) internalAudioName.textContent = file.name;
+          if (chosenAudioBadge) {
+            chosenAudioBadge.textContent = `Audio chosen: ${file.name}`;
+            chosenAudioBadge.className = "px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono";
+          }
+
+          if (internalAudioPlayer) {
+            internalAudioPlayer.src = chosenAudioUrl;
+            internalAudioPlayer.volume = getChosenVolume();
+            internalAudioPlayer.classList.remove("hidden");
+          }
+
+          if (micGranted) {
+            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — press Start Recording to begin!`, "ready");
+          } else {
+            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — allow microphone, then press Start Recording!`, "ready");
+          }
+        });
+      }
+
+      if (audioVolSlider) {
+        audioVolSlider.addEventListener("input", () => {
+          const pct = Number(audioVolSlider.value) || 0;
+          if (audioVolText) audioVolText.textContent = `${pct}%`;
+          if (internalAudioPlayer) internalAudioPlayer.volume = getChosenVolume();
+        });
+      }
+
+      function formatClock(ms) {
+        const tenths = Math.floor(Math.max(0, ms) / 100) % 10;
+        const secTotal = Math.floor(Math.max(0, ms) / 1000);
+        const mins = Math.floor(secTotal / 60);
+        const secs = secTotal % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${tenths}`;
+      }
+
+      function startClock() {
+        elapsedMs = 0;
+        lastPerf = performance.now();
+        if (recClock) recClock.textContent = formatClock(0);
+        clearInterval(clockInterval);
+        clockInterval = setInterval(() => {
+          const now = performance.now();
+          elapsedMs += now - lastPerf;
+          lastPerf = now;
+          if (recClock) recClock.textContent = formatClock(elapsedMs);
+        }, 100);
+      }
+
+      function pauseClock() {
+        clearInterval(clockInterval);
+        clockInterval = null;
+      }
+
+      function resumeClock() {
+        lastPerf = performance.now();
+        clearInterval(clockInterval);
+        clockInterval = setInterval(() => {
+          const now = performance.now();
+          elapsedMs += now - lastPerf;
+          lastPerf = now;
+          if (recClock) recClock.textContent = formatClock(elapsedMs);
+        }, 100);
+      }
+
+      function detectMime() {
+        if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+          return "";
+        }
+        const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+        for (let i = 0; i < types.length; i++) {
+          if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+        }
+        return "";
+      }
+
+      function addTake(blob, durationText) {
+        if (!takesList) return;
+        if (totalTakes === 0) takesList.innerHTML = "";
+        totalTakes += 1;
+
+        const base = (takeTitleInput && takeTitleInput.value.trim()) || "Vocal Take";
+        const suffix = chosenAudioTitle ? ` (${chosenAudioTitle})` : "";
+        const title = `${base} #${totalTakes}${suffix}`;
+        const url = URL.createObjectURL(blob);
+
+        const item = document.createElement("div");
+        item.className = "rounded-xl bg-zinc-950 border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="text-sm font-semibold text-white">${title}</div>
+          <div class="text-xs font-mono text-zinc-400">Length: ${durationText} &bull; Size: ${(blob.size / 1024).toFixed(1)} KB</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap items-center gap-2";
+
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.playsInline = true;
+        audio.src = url;
+        audio.className = "h-9 max-w-[230px]";
+
+        const ext = blob.type && blob.type.includes("mp4") ? "m4a" : "webm";
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${ext}`;
+        link.className = "px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-cyan-300 transition";
+        link.textContent = `Download .${ext.toUpperCase()}`;
+
+        actions.appendChild(audio);
+        actions.appendChild(link);
+        item.appendChild(info);
+        item.appendChild(actions);
+        takesList.prepend(item);
+
+        if (takesCount) {
+          takesCount.textContent = `${totalTakes} ${totalTakes === 1 ? "take" : "takes"}`;
+        }
+      }
+
+      if (startRecordingBtn) {
+        startRecordingBtn.addEventListener("click", async () => {
+          unlockAudioContext();
+          if (!micStream) {
+            await triggerMicrophonePermission();
+            if (!micStream) return;
+          }
+
+          chunks = [];
+          chosenMime = detectMime();
+          try {
+            mediaRecorder = chosenMime ? new MediaRecorder(micStream, { mimeType: chosenMime }) : new MediaRecorder(micStream);
+          } catch (_) {
+            mediaRecorder = new MediaRecorder(micStream);
+          }
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            pauseClock();
+            if (internalAudioPlayer) {
+              internalAudioPlayer.pause();
+              internalAudioPlayer.currentTime = 0;
+            }
+
+            const finalType = mediaRecorder.mimeType || chosenMime || "audio/webm";
+            const blob = new Blob(chunks, { type: finalType });
+            addTake(blob, formatClock(elapsedMs));
+
+            if (recDot) recDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+            if (waveStatusText) waveStatusText.textContent = "Take Saved";
+            setPromptMessage("Recording saved below! Choose another audio file or press Start Recording for another take.", "ready");
+
+            startRecordingBtn.disabled = false;
+            if (pauseRecordingBtn) {
+              pauseRecordingBtn.disabled = true;
+              if (pauseLabel) pauseLabel.textContent = "Pause";
+            }
+            if (stopRecordingBtn) stopRecordingBtn.disabled = true;
+          };
+
+          if (chosenAudioUrl && internalAudioPlayer) {
+            internalAudioPlayer.volume = getChosenVolume();
+            internalAudioPlayer.currentTime = 0;
+            internalAudioPlayer.play().catch(() => {});
+          }
+
+          mediaRecorder.start(250);
+          startClock();
+
+          if (recDot) recDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+          if (waveStatusText) waveStatusText.textContent = "Recording Live Sound Wave";
+          setPromptMessage(
+            chosenAudioTitle
+              ? `Recording while playing "${chosenAudioTitle}"... press Stop Recording when done.`
+              : "Recording your voice... press Stop Recording when done.",
+            "rec"
+          );
+
+          startRecordingBtn.disabled = true;
+          if (pauseRecordingBtn) pauseRecordingBtn.disabled = false;
+          if (stopRecordingBtn) stopRecordingBtn.disabled = false;
+        });
+      }
+
+      if (pauseRecordingBtn) {
+        pauseRecordingBtn.addEventListener("click", () => {
+          if (!mediaRecorder) return;
+          if (mediaRecorder.state === "recording") {
+            mediaRecorder.pause();
+            pauseClock();
+            if (internalAudioPlayer && !internalAudioPlayer.paused) internalAudioPlayer.pause();
+            if (pauseLabel) pauseLabel.textContent = "Resume";
+            if (waveStatusText) waveStatusText.textContent = "Paused";
+            setPromptMessage("Recording paused. Press Resume to continue.", "warn");
+          } else if (mediaRecorder.state === "paused") {
+            mediaRecorder.resume();
+            resumeClock();
+            if (chosenAudioUrl && internalAudioPlayer) internalAudioPlayer.play().catch(() => {});
+            if (pauseLabel) pauseLabel.textContent = "Pause";
+            if (waveStatusText) waveStatusText.textContent = "Recording Live Sound Wave";
+            setPromptMessage("Recording resumed.", "rec");
+          }
+        });
+      }
+
+      if (stopRecordingBtn) {
+        stopRecordingBtn.addEventListener("click", () => {
+          if (mediaRecorder && mediaRecorder.state !== "inactive") {
+            mediaRecorder.stop();
+          }
+        });
+      }
+
+      drawIdleWave();
+      triggerMicrophonePermission();
+    })();
+  </script>
+</body>
+</html>

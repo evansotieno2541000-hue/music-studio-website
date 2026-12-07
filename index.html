@@ -224,7 +224,7 @@
       </form>
     </section>
 
-    <!-- Official Studio Sponsors Section -->
+    <!-- Official Studio Sponsors Section (With Pictures) -->
     <section class="rounded-3xl bg-white/85 border border-slate-300/90 p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-300/80 pb-4">
         <div>
@@ -241,71 +241,51 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <!-- Spotify -->
-        <div class="rounded-2xl bg-slate-950 text-white border border-emerald-500/40 p-5 shadow-md flex items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
-              STREAMING PARTNER
-            </span>
-            <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Spotify</h3>
-            <p class="text-xs text-zinc-400">Global music distribution &amp; artist playlists.</p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-            <i data-lucide="disc-3" class="w-6 h-6 text-emerald-400"></i>
+        <div class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-emerald-500/40 shadow-md flex flex-col">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl2Ylv1LnVhHix3R_EpBuf_ZM7V5yW6dD2HdK5Yh_OOoEVptAJ6gQo-izffiM_LLkjCbKDVkk-krNCtPo"
+            alt="Spotify music streaming visual"
+            class="w-full h-36 object-cover"
+          >
+          <div class="p-5 flex items-center justify-between gap-3 flex-1">
+            <div class="space-y-1">
+              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
+                STREAMING PARTNER
+              </span>
+              <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Spotify</h3>
+              <p class="text-xs text-zinc-400">Global music distribution &amp; artist playlists.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="disc-3" class="w-5 h-5 text-emerald-400"></i>
+            </div>
           </div>
         </div>
 
         <!-- Coca-Cola -->
-        <div class="rounded-2xl bg-slate-950 text-white border border-rose-500/40 p-5 shadow-md flex items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">
-              REFRESHMENT PARTNER
-            </span>
-            <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Coca-Cola</h3>
-            <p class="text-xs text-zinc-400">Fueling late-night studio sessions &amp; live showcases.</p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
-            <i data-lucide="flame" class="w-6 h-6 text-rose-400"></i>
+        <div class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-rose-500/40 shadow-md flex flex-col">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoV_TOPQJhpls3osTuLX_omfU7fc_u7xpFH9CXsQCovP-jr4LnZT0cg1M1AJCDHwCi1FCk6msBmDFdCxE"
+            alt="Coca-Cola refreshment visual"
+            class="w-full h-36 object-cover"
+          >
+          <div class="p-5 flex items-center justify-between gap-3 flex-1">
+            <div class="space-y-1">
+              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">
+                REFRESHMENT PARTNER
+              </span>
+              <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Coca-Cola</h3>
+              <p class="text-xs text-zinc-400">Fueling late-night studio sessions &amp; live showcases.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+              <i data-lucide="flame" class="w-5 h-5 text-rose-400"></i>
+            </div>
           </div>
         </div>
 
         <!-- SportPesa -->
-        <div class="rounded-2xl bg-slate-950 text-white border border-sky-500/40 p-5 shadow-md flex items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">
-              COMMUNITY PARTNER
-            </span>
-            <h3 class="font-display text-xl font-extrabold tracking-tight text-white">SportPesa</h3>
-            <p class="text-xs text-zinc-400">Backing grassroots talent &amp; youth creative culture.</p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0">
-            <i data-lucide="trophy" class="w-6 h-6 text-sky-400"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Shared Footer (hydrated by site.js) -->
-  <div id="site-footer"></div>
-
-  <script src="site.js"></script>
-  <script>
-    (function () {
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-          window.lucide.createIcons();
-        }
-      } catch (_) {}
-
-      const FALLBACK_STUDIO_PIC = "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e2e8f0"/>
-              <stop offset="50%" stop-color="#ddd6fe"/>
-              <stop offset="100%" stop-color="#bae6fd"/>
-            </linearGradient>
-            <radialGradient id="glow
+        <div class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-sky-500/40 shadow-md flex flex-col">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQScenKZvdfcuN_iigM1dIrEwbafpSaE0A6l_PFVCEou71fg_XSlbUmxyAIRFBPUFqogXvJZwxn_CH3rA"
+            alt="Illuminated football stadium partner visual

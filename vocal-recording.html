@@ -53,14 +53,14 @@
           Cross-Device Vocal Recorder &amp; Sound Wave
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Works on Android, iPhone/iPad, Windows, and Mac. Choose a beat from device or browser storage, allow microphone access, play the beat while recording vocals, and watch live sound waves move with your voice.
+          Requests microphone access automatically when loaded, plays your chosen beat from device or browser storage while recording vocals, and shows live sound waves moving with your voice.
         </p>
       </div>
 
       <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2.5">
           <div class="text-[10px] font-mono uppercase text-zinc-400">Microphone</div>
-          <div id="mic-badge" class="text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-0.5">Not Allowed</div>
+          <div id="mic-badge" class="text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-0.5">Requesting...</div>
         </div>
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2.5">
           <div class="text-[10px] font-mono uppercase text-zinc-400">Rec Time</div>
@@ -106,7 +106,6 @@
             <span id="device-beat-label" class="text-[11px] font-mono text-zinc-400 truncate max-w-[180px]">No file chosen</span>
           </div>
 
-          <!-- Do NOT restrict extension strictly; accept audio/* and common mobile formats -->
           <input
             id="device-beat-input"
             type="file"
@@ -137,145 +136,4 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-zinc-950/70 border border-zinc-800/80 px-4 py-2.5 text-xs font-mono">
-        <span id="active-beat-summary" class="text-zinc-300 truncate">Active Beat: None selected yet</span>
-        <label class="inline-flex items-center gap-2 text-zinc-200 cursor-pointer shrink-0">
-          <input id="auto-start-beat" type="checkbox" checked class="accent-violet-500 w-4 h-4 cursor-pointer">
-          <span>Play chosen beat automatically when recording starts</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- Step 2: Allow Microphone, Record Vocal Over Chosen Beat & Watch Sound Wave -->
-    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
-            <i data-lucide="mic" class="w-5 h-5 text-cyan-400"></i>
-            2. Microphone, Beat Backing &amp; Sound Wave
-          </h2>
-          <p id="status-line" class="text-xs font-mono text-cyan-300 mt-0.5">
-            Tap "Allow Microphone" to access your phone or PC mic.
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <label for="vocal-name" class="text-xs font-mono text-zinc-400">Take Name:</label>
-          <input id="vocal-name" type="text" value="Vocal Take" class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-xs sm:text-sm text-white w-36 sm:w-44 focus:outline-none focus:border-cyan-500">
-        </div>
-      </div>
-
-      <!-- Live Sound Wave Canvas -->
-      <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-3 space-y-2">
-        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 px-1">
-          <span>LIVE SOUND WAVE (MOVES WITH YOUR VOICE)</span>
-          <span id="wave-mode-label">Idle</span>
-        </div>
-        <canvas id="sound-wave-canvas" width="1040" height="200" class="w-full h-44 sm:h-52 rounded-xl bg-[#07070a] block"></canvas>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center gap-3">
-        <button id="allow-mic-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
-          <i data-lucide="mic" class="w-4 h-4"></i>
-          <span>Allow Microphone</span>
-        </button>
-
-        <button id="start-rec-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 transition cursor-pointer">
-          <i data-lucide="circle-dot" class="w-4 h-4"></i>
-          <span>Record Over Beat</span>
-        </button>
-
-        <button id="pause-rec-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
-          <i data-lucide="pause" class="w-4 h-4"></i>
-          <span id="pause-rec-text">Pause</span>
-        </button>
-
-        <button id="stop-rec-btn" type="button" disabled class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:pointer-events-none text-amber-300 font-semibold text-xs uppercase tracking-wider px-4 py-3 transition cursor-pointer">
-          <i data-lucide="square" class="w-4 h-4"></i>
-          <span>Stop Recording</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- Step 3: Recorded Vocals -->
-    <section class="bg-zinc-900/85 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
-          <i data-lucide="audio-lines" class="w-5 h-5 text-violet-400"></i>
-          Recorded Vocals
-        </h2>
-        <span id="takes-counter" class="text-xs font-mono text-zinc-400">0 takes</span>
-      </div>
-
-      <div id="takes-container" class="space-y-3">
-        <p class="text-xs text-zinc-500">No vocal takes recorded yet.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Shared Footer (hydrated by site.js) -->
-  <div id="site-footer"></div>
-
-  <script src="site.js"></script>
-  <script>
-    (function () {
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-          window.lucide.createIcons();
-        }
-      } catch (_) {}
-
-      const AI_BEAT_KEY = "mj_ai_generated_beat_v1";
-      const BEAT_CREATOR_KEY = "mj_beat_creator_state_v1";
-      const PROJECTS_KEY = "mj_studios_projects_v1";
-
-      const deviceBeatInput = document.getElementById("device-beat-input");
-      const deviceBeatLabel = document.getElementById("device-beat-label");
-      const storageBeatAudio = document.getElementById("storage-beat-audio");
-      const savedBeatSelect = document.getElementById("saved-beat-select");
-      const refreshBeatsBtn = document.getElementById("refresh-beats-btn");
-      const previewBeatBtn = document.getElementById("preview-beat-btn");
-      const previewBeatText = document.getElementById("preview-beat-text");
-      const beatVolume = document.getElementById("beat-volume");
-      const beatVolumeVal = document.getElementById("beat-volume-val");
-      const activeBeatSummary = document.getElementById("active-beat-summary");
-      const autoStartBeat = document.getElementById("auto-start-beat");
-
-      const micBadge = document.getElementById("mic-badge");
-      const recClock = document.getElementById("rec-clock");
-      const waveLevel = document.getElementById("wave-level");
-      const recDot = document.getElementById("rec-dot");
-      const statusLine = document.getElementById("status-line");
-      const vocalName = document.getElementById("vocal-name");
-      const waveModeLabel = document.getElementById("wave-mode-label");
-
-      const canvas = document.getElementById("sound-wave-canvas");
-      const ctx = canvas ? canvas.getContext("2d") : null;
-
-      const allowMicBtn = document.getElementById("allow-mic-btn");
-      const startRecBtn = document.getElementById("start-rec-btn");
-      const pauseRecBtn = document.getElementById("pause-rec-btn");
-      const pauseRecText = document.getElementById("pause-rec-text");
-      const stopRecBtn = document.getElementById("stop-rec-btn");
-
-      const takesContainer = document.getElementById("takes-container");
-      const takesCounter = document.getElementById("takes-counter");
-
-      let audioCtx = null;
-      let micStream = null;
-      let analyser = null;
-      let waveBytes = null;
-      let rafId = null;
-
-      let savedBeats = [];
-      let selectedSavedBeat = null;
-      let selectedFileUrl = "";
-      let selectedFileTitle = "";
-      let beatSourceMode = "none"; // "file" | "saved" | "none"
-
-      let synthPlaying = false;
-      let synthTimer = null;
-      let synthStep = 0;
-
-      let mediaRecorder =
+        <span id="active-beat-summary" class="text-

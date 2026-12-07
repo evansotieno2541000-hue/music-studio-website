@@ -3,6 +3,7 @@
     { href: "index.html", label: "Home", key: "home" },
     { href: "beat-creator.html", label: "01 Beat Creator", key: "beat" },
     { href: "vocal-recording.html", label: "02 Vocal Booth", key: "vocal" },
+    { href: "audio-editor.html", label: "Audio Editor", key: "audio-editor" },
     { href: "mixing-studio.html", label: "03 Mixing", key: "mixing" },
     { href: "mastering-studio.html", label: "04 Mastering", key: "mastering" },
     { href: "mj-ai.html", label: "05 mj AI", key: "mj-ai" },
@@ -94,13 +95,14 @@
           <div>
             <div class="font-display font-extrabold tracking-wider text-sm text-white uppercase">MJ STUDIOS</div>
             <p class="text-xs text-zinc-400 mt-1">
-              Beat Creator &bull; Vocal Recording &bull; Mixing &bull; Mastering &bull; mj AI &bull; Projects
+              Beat Creator &bull; Vocal Recording &bull; Audio Editor &bull; Mixing &bull; Mastering &bull; mj AI &bull; Projects
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-400">
             <a href="beat-creator.html" class="hover:text-white transition">01 Beat Creator</a>
             <a href="vocal-recording.html" class="hover:text-white transition">02 Vocal Booth</a>
+            <a href="audio-editor.html" class="hover:text-amber-300 transition">Audio Editor</a>
             <a href="mixing-studio.html" class="hover:text-white transition">03 Mixing</a>
             <a href="mastering-studio.html" class="hover:text-white transition">04 Mastering</a>
             <a href="mj-ai.html" class="hover:text-violet-300 transition">05 mj AI</a>

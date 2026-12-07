@@ -66,7 +66,7 @@
         </div>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Beat Creator</h1>
         <p class="mt-2 text-zinc-400 text-sm sm:text-base max-w-2xl">
-          Sequence drums, 808 bass, melodic chords/keys, filter, swing, and reverb—then save beats to internal storage or render WAV files.
+          Create fresh beats, sequence drums and bass, shape tone with filter/swing/reverb, and save beats directly to internal storage.
         </p>
       </div>
 
@@ -90,6 +90,33 @@
     <!-- Drum Machine & Beat Equipment Panel -->
     <section class="content p-0 max-w-none space-y-6">
       <div class="panel bg-zinc-900/75 border border-zinc-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm space-y-6">
+
+        <!-- Create Beat Generator Bar -->
+        <div class="rounded-xl bg-zinc-950/90 border border-violet-500/30 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-mono uppercase text-violet-300 font-semibold">Create New Beat Generator</div>
+            <p class="text-xs text-zinc-400">Generate a custom rhythm pattern and save it straight to internal storage.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="create-style-select" class="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-violet-500">
+              <option value="afrobeats">Afrobeats Bounce</option>
+              <option value="amapiano">Amapiano Groove</option>
+              <option value="drill">Drill Pattern</option>
+              <option value="trap">Trap Bounce</option>
+            </select>
+
+            <label class="inline-flex items-center gap-2 text-xs font-mono text-zinc-300 cursor-pointer">
+              <input id="auto-save-on-create" type="checkbox" checked class="accent-emerald-400 w-4 h-4 cursor-pointer">
+              <span>Auto-Save After Create</span>
+            </label>
+
+            <button id="create-beat-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 transition cursor-pointer">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>Create Beat</span>
+            </button>
+          </div>
+        </div>
 
         <!-- Top Transport, Beat Name, Tempo & Groove Presets Bar -->
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 border-b border-zinc-800/80">
@@ -220,7 +247,7 @@
         <!-- Status Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-zinc-800/80 text-xs">
           <p class="status m-0 font-mono text-violet-300" id="beat-status">
-            Your beat workstation is ready. Select steps, tweak equipment, or load a groove preset.
+            Your beat workstation is ready. Click Create Beat, select steps, or save to internal storage.
           </p>
           <span class="font-mono text-zinc-500">All beats save directly to your browser internal storage</span>
         </div>
@@ -237,7 +264,7 @@
           <span id="saved-beats-count" class="text-xs font-mono text-emerald-300">0 saved beats</span>
         </div>
         <div id="saved-beats-list" class="space-y-2.5 text-xs text-zinc-400">
-          <div>No beats saved yet. Build or pick a groove and click "Save Beat to Storage".</div>
+          <div>No beats saved yet. Click "Create Beat" or "Save Beat to Storage".</div>
         </div>
       </div>
     </section>
@@ -262,14 +289,14 @@
       const PROJECTS_KEY = "mj_studios_projects_v2";
 
       const TRACKS = [
-        { id: "kick",  label: "Kick",      color: "violet" },
-        { id: "bass",  label: "808 Bass",  color: "cyan" },
-        { id: "snare", label: "Snare",     color: "rose" },
-        { id: "clap",  label: "Clap",      color: "amber" },
-        { id: "hat",   label: "Closed Hat",color: "emerald" },
-        { id: "ohat",  label: "Open Hat",  color: "teal" },
-        { id: "rim",   label: "Rimshot",   color: "indigo" },
-        { id: "perc",  label: "Log / Perc",color: "fuchsia" }
+        { id: "kick",  label: "Kick",       color: "violet" },
+        { id: "bass",  label: "808 Bass",   color: "cyan" },
+        { id: "snare", label: "Snare",      color: "rose" },
+        { id: "clap",  label: "Clap",       color: "amber" },
+        { id: "hat",   label: "Closed Hat", color: "emerald" },
+        { id: "ohat",  label: "Open Hat",   color: "teal" },
+        { id: "rim",   label: "Rimshot",    color: "indigo" },
+        { id: "perc",  label: "Log / Perc", color: "fuchsia" }
       ];
 
       const PRESETS = {
@@ -357,6 +384,10 @@
       const stepReadout = document.getElementById("step-readout");
       const beatStatus = document.getElementById("beat-status");
 
+      const createStyleSelect = document.getElementById("create-style-select");
+      const autoSaveOnCreate = document.getElementById("auto-save-on-create");
+      const createBeatBtn = document.getElementById("create-beat-btn");
+
       const swingSlider = document.getElementById("swing-slider");
       const swingVal = document.getElementById("swing-val");
       const filterSlider = document.getElementById("filter-slider");
@@ -384,516 +415,4 @@
         const rate = ctx.sampleRate;
         const length = Math.max(1, Math.floor(rate * seconds));
         const impulse = ctx.createBuffer(2, length, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = impulse.getChannelData(ch);
-          for (let i = 0; i < length; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
-          }
-        }
-        return impulse;
-      }
-
-      function ensureAudioGraph(targetCtx) {
-        const ctx = targetCtx || (() => {
-          const Ctor = window.AudioContext || window.webkitAudioContext;
-          if (!Ctor) return null;
-          if (!audioCtx) audioCtx = new Ctor();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-          return audioCtx;
-        })();
-        if (!ctx) return null;
-
-        if (!targetCtx && filterNode && masterGain) {
-          updateEquipmentParams(ctx);
-          return ctx;
-        }
-
-        const fNode = ctx.createBiquadFilter();
-        fNode.type = "lowpass";
-        fNode.frequency.value = Number(filterSlider?.value || 9500);
-
-        const dGain = ctx.createGain();
-        const wGain = ctx.createGain();
-        const convolver = ctx.createConvolver();
-        convolver.buffer = createImpulseResponse(ctx, 1.3, 2.0);
-
-        const mGain = ctx.createGain();
-        mGain.gain.value = (Number(masterGainSlider?.value || 85) / 100);
-
-        fNode.connect(dGain);
-        fNode.connect(convolver);
-        convolver.connect(wGain);
-        dGain.connect(mGain);
-        wGain.connect(mGain);
-        mGain.connect(ctx.destination);
-
-        if (!targetCtx) {
-          filterNode = fNode;
-          dryGain = dGain;
-          wetGain = wGain;
-          masterGain = mGain;
-          updateEquipmentParams(ctx);
-        }
-        return fNode;
-      }
-
-      function updateEquipmentParams(ctx = audioCtx) {
-        if (!ctx || !filterNode || !dryGain || !wetGain || !masterGain) return;
-        const now = ctx.currentTime;
-        const freq = Number(filterSlider?.value || 9500);
-        const revPct = Number(reverbSlider?.value || 25) / 100;
-        const gainPct = Number(masterGainSlider?.value || 85) / 100;
-
-        filterNode.frequency.setTargetAtTime(freq, now, 0.02);
-        dryGain.gain.setTargetAtTime(1 - revPct * 0.4, now, 0.02);
-        wetGain.gain.setTargetAtTime(revPct * 0.75, now, 0.02);
-        masterGain.gain.setTargetAtTime(gainPct, now, 0.02);
-
-        if (swingVal) swingVal.textContent = `${swingSlider?.value || 0}%`;
-        if (filterVal) filterVal.textContent = `${freq} Hz`;
-        if (reverbVal) reverbVal.textContent = `${Math.round(revPct * 100)}%`;
-        if (masterGainVal) masterGainVal.textContent = `${Math.round(gainPct * 100)}%`;
-      }
-
-      function triggerInstrument(soundId, stepIdx = 0, ctx = audioCtx, destNode = filterNode) {
-        if (!ctx || !destNode) return;
-        const now = ctx.currentTime;
-
-        if (soundId === "kick") {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(145, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
-          gain.gain.setValueAtTime(0.95, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          osc.connect(gain);
-          gain.connect(destNode);
-          osc.start(now);
-          osc.stop(now + 0.25);
-        } else if (soundId === "bass") {
-          const notes = SCALES[synthScaleSelect?.value || "c_minor"] || SCALES.c_minor;
-          const baseFreq = (notes[stepIdx % notes.length] || 130.81) * 0.5;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(baseFreq, now);
-          gain.gain.setValueAtTime(0.55, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-          osc.connect(gain);
-          gain.connect(destNode);
-          osc.start(now);
-          osc.stop(now + 0.34);
-        } else if (soundId === "snare" || soundId === "clap") {
-          const len = Math.floor(ctx.sampleRate * (soundId === "clap" ? 0.16 : 0.18));
-          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-          const noise = ctx.createBufferSource();
-          noise.buffer = buf;
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = soundId === "clap" ? "bandpass" : "highpass";
-          filter.frequency.value = soundId === "clap" ? 1350 : 900;
-
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(soundId === "clap" ? 0.45 : 0.4, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + (soundId === "clap" ? 0.15 : 0.17));
-
-          noise.connect(filter);
-          filter.connect(gain);
-          gain.connect(destNode);
-          noise.start(now);
-          noise.stop(now + 0.18);
-        } else if (soundId === "hat" || soundId === "ohat") {
-          const dur = soundId === "ohat" ? 0.24 : 0.055;
-          const len = Math.floor(ctx.sampleRate * dur);
-          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-
-          const hp = ctx.createBiquadFilter();
-          hp.type = "highpass";
-          hp.frequency.value = 6800;
-
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(soundId === "ohat" ? 0.25 : 0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-          src.connect(hp);
-          hp.connect(gain);
-          gain.connect(destNode);
-          src.start(now);
-          src.stop(now + dur + 0.01);
-        } else if (soundId === "rim") {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "square";
-          osc.frequency.setValueAtTime(840, now);
-          osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-          osc.connect(gain);
-          gain.connect(destNode);
-          osc.start(now);
-          osc.stop(now + 0.06);
-        } else if (soundId === "perc") {
-          const notes = SCALES[synthScaleSelect?.value || "c_minor"] || SCALES.c_minor;
-          const freq = notes[(stepIdx + 2) % notes.length];
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq * 0.5, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.25, now + 0.14);
-          gain.gain.setValueAtTime(0.45, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-          osc.connect(gain);
-          gain.connect(destNode);
-          osc.start(now);
-          osc.stop(now + 0.17);
-        }
-      }
-
-      function triggerArpNote(stepIdx, ctx = audioCtx, destNode = filterNode) {
-        if (!arpEnabled?.checked || !ctx || !destNode) return;
-        if (stepIdx % 2 !== 0) return;
-        const notes = SCALES[synthScaleSelect?.value || "c_minor"] || SCALES.c_minor;
-        const freq = notes[(stepIdx / 2) % notes.length];
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.connect(gain);
-        gain.connect(destNode);
-        osc.start(now);
-        osc.stop(now + 0.24);
-      }
-
-      function updateTelemetry() {
-        const bpm = Number(bpmInput?.value || 104);
-        if (bpmReadout) bpmReadout.textContent = `${bpm} BPM`;
-
-        let totalHits = 0;
-        TRACKS.forEach((t) => {
-          totalHits += (gridState[t.id] || []).filter(Boolean).length;
-        });
-        if (hitsReadout) hitsReadout.textContent = `${totalHits} Steps`;
-        if (stepReadout) stepReadout.textContent = `${String(currentStep + 1).padStart(2, "0")} / 16`;
-      }
-
-      function renderGrid() {
-        if (!beatGridEl) return;
-        beatGridEl.innerHTML = "";
-
-        TRACKS.forEach((track) => {
-          const row = document.createElement("div");
-          row.className = "flex items-center gap-2";
-
-          const labelBtn = document.createElement("button");
-          labelBtn.type = "button";
-          labelBtn.className = "w-28 shrink-0 text-left px-3 py-2 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-mono font-semibold text-zinc-200 transition cursor-pointer";
-          labelBtn.textContent = track.label;
-          labelBtn.addEventListener("click", () => {
-            const ctx = ensureAudioGraph();
-            triggerInstrument(track.id, 0, ctx, filterNode);
-          });
-          row.appendChild(labelBtn);
-
-          const stepsWrap = document.createElement("div");
-          stepsWrap.className = "grid grid-cols-16 gap-1.5 flex-1";
-          stepsWrap.style.gridTemplateColumns = "repeat(16, minmax(0, 1fr))";
-
-          for (let i = 0; i < 16; i++) {
-            const active = !!gridState[track.id][i];
-            const isPlayhead = isPlaying && i === currentStep;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.dataset.track = track.id;
-            btn.dataset.step = String(i);
-            btn.className = [
-              "step h-9 rounded-lg border text-[10px] font-mono transition cursor-pointer",
-              active
-                ? "active bg-violet-600 border-violet-400 text-white font-bold shadow-md shadow-violet-600/30"
-                : (i % 4 === 0
-                    ? "bg-zinc-900 border-zinc-700/80 text-zinc-400 hover:border-zinc-500"
-                    : "bg-zinc-950 border-zinc-800/90 text-zinc-600 hover:border-zinc-600"),
-              isPlayhead ? "ring-2 ring-cyan-400" : ""
-            ].join(" ");
-            btn.textContent = String(i + 1);
-            btn.addEventListener("click", () => {
-              gridState[track.id][i] = gridState[track.id][i] ? 0 : 1;
-              renderGrid();
-              updateTelemetry();
-              if (gridState[track.id][i]) {
-                const ctx = ensureAudioGraph();
-                triggerInstrument(track.id, i, ctx, filterNode);
-              }
-            });
-            stepsWrap.appendChild(btn);
-          }
-
-          row.appendChild(stepsWrap);
-          beatGridEl.appendChild(row);
-        });
-      }
-
-      function renderLivePads() {
-        if (!livePadsRow) return;
-        livePadsRow.innerHTML = TRACKS.map((t) => `
-          <button type="button" data-pad="${t.id}" class="live-pad-btn px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-violet-600/20 border border-zinc-800 hover:border-violet-500/50 text-xs font-mono font-semibold text-zinc-200 transition cursor-pointer">
-            ${t.label}
-          </button>
-        `).join("");
-
-        livePadsRow.querySelectorAll(".live-pad-btn").forEach((b) => {
-          b.addEventListener("click", () => {
-            const soundId = b.getAttribute("data-pad");
-            const ctx = ensureAudioGraph();
-            triggerInstrument(soundId, 0, ctx, filterNode);
-          });
-        });
-      }
-
-      function stepOnce() {
-        const ctx = ensureAudioGraph();
-        if (!ctx || !filterNode) return;
-
-        TRACKS.forEach((t) => {
-          if (gridState[t.id][currentStep]) {
-            triggerInstrument(t.id, currentStep, ctx, filterNode);
-          }
-        });
-        triggerArpNote(currentStep, ctx, filterNode);
-
-        renderGrid();
-        updateTelemetry();
-
-        const bpm = Math.max(40, Math.min(200, Number(bpmInput?.value || 104)));
-        const sixteenthMs = (60 / bpm / 4) * 1000;
-        const swingRatio = (Number(swingSlider?.value || 0) / 100) * 0.35;
-        const nextDelay = currentStep % 2 === 0
-          ? sixteenthMs * (1 + swingRatio)
-          : sixteenthMs * (1 - swingRatio);
-
-        currentStep = (currentStep + 1) % 16;
-        if (isPlaying) {
-          timerId = setTimeout(stepOnce, Math.max(35, nextDelay));
-        }
-      }
-
-      function startBeat() {
-        if (isPlaying) return;
-        isPlaying = true;
-        currentStep = 0;
-        if (beatStatus) beatStatus.textContent = "Playing beat loop...";
-        stepOnce();
-      }
-
-      function stopBeat() {
-        isPlaying = false;
-        clearTimeout(timerId);
-        timerId = null;
-        currentStep = 0;
-        renderGrid();
-        updateTelemetry();
-        if (beatStatus) beatStatus.textContent = "Beat stopped.";
-      }
-
-      function clearBeat() {
-        stopBeat();
-        TRACKS.forEach((t) => {
-          gridState[t.id] = Array(16).fill(0);
-        });
-        renderGrid();
-        updateTelemetry();
-        if (beatStatus) beatStatus.textContent = "Cleared all sequencer steps.";
-      }
-
-      function applyPreset(name) {
-        const preset = PRESETS[name];
-        if (!preset) return;
-        if (bpmInput) bpmInput.value = String(preset.bpm);
-        TRACKS.forEach((t) => {
-          gridState[t.id] = (preset.pattern[t.id] || Array(16).fill(0)).slice(0, 16);
-        });
-        renderGrid();
-        updateTelemetry();
-        if (beatStatus) beatStatus.textContent = `Loaded ${name.toUpperCase()} groove (${preset.bpm} BPM).`;
-        showToast(`Loaded ${name} groove`);
-      }
-
-      function getSavedBeats() {
-        try {
-          const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-          return Array.isArray(list) ? list : [];
-        } catch (_) {
-          return [];
-        }
-      }
-
-      function renderSavedBeats() {
-        const list = getSavedBeats();
-        if (savedBeatsCount) savedBeatsCount.textContent = `${list.length} saved beats`;
-        if (!savedBeatsList) return;
-
-        if (!list.length) {
-          savedBeatsList.innerHTML = `<div>No beats saved yet. Build or pick a groove and click "Save Beat to Storage".</div>`;
-          return;
-        }
-
-        savedBeatsList.innerHTML = list.map((item, idx) => `
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5">
-            <div>
-              <span class="font-semibold text-white">${item.name}</span>
-              <span class="text-[11px] font-mono text-zinc-400 ml-2">${item.bpm} BPM &bull; ${item.savedAt}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" data-idx="${idx}" class="load-beat-btn px-2.5 py-1 rounded-lg bg-violet-600/20 hover:bg-violet-600/35 text-violet-300 font-mono text-[11px] cursor-pointer">
-                Load
-              </button>
-              <button type="button" data-del="${idx}" class="del-beat-btn px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-[11px] cursor-pointer">
-                Delete
-              </button>
-            </div>
-          </div>
-        `).join("");
-
-        savedBeatsList.querySelectorAll(".load-beat-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-idx"));
-            const beat = list[idx];
-            if (!beat) return;
-            if (beatTitleInput) beatTitleInput.value = beat.name;
-            if (bpmInput) bpmInput.value = String(beat.bpm || 104);
-            if (swingSlider) swingSlider.value = String(beat.swing || 0);
-            if (filterSlider) filterSlider.value = String(beat.filterFreq || 9500);
-            if (reverbSlider) reverbSlider.value = String(beat.reverb || 25);
-            if (masterGainSlider) masterGainSlider.value = String(beat.gain || 85);
-            TRACKS.forEach((t) => {
-              gridState[t.id] = (beat.pattern?.[t.id] || Array(16).fill(0)).slice(0, 16);
-            });
-            updateEquipmentParams();
-            renderGrid();
-            updateTelemetry();
-            showToast(`Loaded "${beat.name}"`);
-          });
-        });
-
-        savedBeatsList.querySelectorAll(".del-beat-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-del"));
-            const next = list.filter((_, i) => i !== idx);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-            renderSavedBeats();
-          });
-        });
-      }
-
-      function saveBeatToInternalStorage() {
-        const name = (beatTitleInput?.value || "").trim() || `Beat ${new Date().toLocaleTimeString()}`;
-        const bpm = Number(bpmInput?.value || 104);
-        const record = {
-          id: "beat-" + Date.now(),
-          name,
-          bpm,
-          swing: Number(swingSlider?.value || 0),
-          filterFreq: Number(filterSlider?.value || 9500),
-          reverb: Number(reverbSlider?.value || 25),
-          gain: Number(masterGainSlider?.value || 85),
-          pattern: JSON.parse(JSON.stringify(gridState)),
-          savedAt: new Date().toLocaleString()
-        };
-
-        const current = getSavedBeats();
-        current.unshift(record);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 25)));
-        renderSavedBeats();
-
-        try {
-          const projList = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
-          projList.unshift({
-            id: record.id,
-            name,
-            genre: "Beat",
-            status: "Saved Beat",
-            bpm: String(bpm),
-            musicalKey: synthScaleSelect?.value || "",
-            note: "Saved from Beat Creator internal storage.",
-            updatedAt: new Date().toISOString()
-          });
-          localStorage.setItem(PROJECTS_KEY, JSON.stringify(projList.slice(0, 30)));
-        } catch (_) {}
-
-        showToast(`Saved "${name}" to internal storage`);
-      }
-
-      function encodeWav(buffer) {
-        const chans = buffer.numberOfChannels;
-        const rate = buffer.sampleRate;
-        const len = buffer.length;
-        const bytesPerSample = 2;
-        const dataBytes = len * chans * bytesPerSample;
-        const out = new ArrayBuffer(44 + dataBytes);
-        const view = new DataView(out);
-        const writeStr = (pos, s) => {
-          for (let i = 0; i < s.length; i++) view.setUint8(pos + i, s.charCodeAt(i));
-        };
-        writeStr(0, "RIFF");
-        view.setUint32(4, 36 + dataBytes, true);
-        writeStr(8, "WAVE");
-        writeStr(12, "fmt ");
-        view.setUint32(16, 16, true);
-        view.setUint16(20, 1, true);
-        view.setUint16(22, chans, true);
-        view.setUint32(24, rate, true);
-        view.setUint32(28, rate * chans * bytesPerSample, true);
-        view.setUint16(32, chans * bytesPerSample, true);
-        view.setUint16(34, 16, true);
-        writeStr(36, "data");
-        view.setUint32(40, dataBytes, true);
-
-        let offset = 44;
-        for (let i = 0; i < len; i++) {
-          for (let c = 0; c < chans; c++) {
-            const sample = Math.max(-1, Math.min(1, buffer.getChannelData(c)[i]));
-            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-            offset += 2;
-          }
-        }
-        return new Blob([out], { type: "audio/wav" });
-      }
-
-      async function exportBeatWav() {
-        const bpm = Math.max(40, Math.min(200, Number(bpmInput?.value || 104)));
-        const stepSec = 60 / bpm / 4;
-        const totalDur = stepSec * 16 + 0.5;
-        const rate = 44100;
-        const OfflineCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-        if (!OfflineCtor) return;
-
-        const offline = new OfflineCtor(2, Math.ceil(totalDur * rate), rate);
-        const fNode = offline.createBiquadFilter();
-        fNode.type = "lowpass";
-        fNode.frequency.value = Number(filterSlider?.value || 9500);
-        const mGain = offline.createGain();
-        mGain.gain.value = (Number(masterGainSlider?.value || 85) / 100);
-        fNode.connect(mGain);
-        mGain.connect(offline.destination);
-
-        // Schedule 1 bar of active steps into offline context
-        for (let s = 0; s < 16; s++) {
-          const offsetTime = s * stepSec;
-          TRACKS.forEach((t) => {
-            if (gridState[t.id][s]) {
-              const osc = offline.createOscillator();
-              const g = offline.createGain();
-              if (t.id === "kick") {
-                osc.type = "sine";
-                osc.frequency.setValueAtTime(140, offsetTime);
-                osc.frequency.exponentialRampToValueAtTime(42, offsetTime +
+        for (let ch = 0

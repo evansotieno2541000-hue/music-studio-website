@@ -34,7 +34,6 @@
     }
   </script>
   <style>
-    /* Medium-light backdrop with a lighter veil so the background picture shows clearly */
     body.medium-light-bg {
       background-color: #cbd5e1;
       color: #0f172a;
@@ -73,13 +72,17 @@
         </h1>
 
         <p class="text-slate-700 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Welcome to <strong class="text-slate-900">MJ STUDIOS</strong>. Move smoothly from beat making and vocal tracking to mixing, mastering, project management, and instant <strong class="text-cyan-800">mj AI</strong> replies for any song beat, quiz, or analysis.
+          Welcome to <strong class="text-slate-900">MJ STUDIOS</strong>. Move smoothly from beat making and vocal tracking to audio editing, mixing, mastering, project management, and instant <strong class="text-cyan-800">mj AI</strong> replies for any song beat, quiz, or analysis.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a href="beat-creator.html" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm px-5 py-3 shadow-md shadow-violet-600/20 transition">
             <i data-lucide="drum" class="w-4 h-4"></i>
             <span>Open Beat Creator</span>
+          </a>
+          <a href="audio-editor.html" class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm px-5 py-3 transition">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Audio Editor &amp; SMS</span>
           </a>
           <a href="mj-ai.html" class="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm px-5 py-3 transition">
             <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i>
@@ -93,7 +96,7 @@
       </div>
     </section>
 
-    <!-- 6 Studio Modules Grid -->
+    <!-- Studio Modules Grid -->
     <section class="space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -122,9 +125,21 @@
               <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-cyan-800 transition"></i>
             </div>
             <h3 class="font-display text-lg font-bold text-slate-900">Vocal Recording &amp; Takes</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">Capture verses, hooks, and ad-libs with clear monitoring and take organization.</p>
+            <p class="text-xs text-slate-600 leading-relaxed">Capture verses, hooks, and ad-libs over chosen audio with live sound waves.</p>
           </div>
           <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-cyan-800">Enter Vocal Booth &rarr;</span>
+        </a>
+
+        <a href="audio-editor.html" class="group rounded-2xl bg-white/82 hover:bg-white/95 border border-slate-300/90 hover:border-amber-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono text-amber-800 font-semibold">
+              <span>AUDIO EDITOR &amp; SMS</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-amber-800 transition"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900">Trim, Fade, Reverse &amp; SMS</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Edit waveforms, export WAV files, and send track updates or audio via SMS.</p>
+          </div>
+          <span class="text-xs font-mono font-semibold text-slate-800 group-hover:text-amber-800">Open Audio Editor &rarr;</span>
         </a>
 
         <a href="mixing-studio.html" class="group rounded-2xl bg-white/82 hover:bg-white/95 border border-slate-300/90 hover:border-emerald-500 p-5 shadow-md backdrop-blur-md transition flex flex-col justify-between gap-4">
@@ -223,7 +238,6 @@
         }
       } catch (_) {}
 
-      // Medium-light studio fallback picture (SVG data URI) + local file probe
       const FALLBACK_STUDIO_PIC = "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
           <defs>
@@ -249,5 +263,91 @@
             <path d="M0 585 Q 200 475, 400 585 T 800 585 T 1200 585 T 1600 585"/>
             <path d="M0 630 Q 200 540, 400 630 T 800 630 T 1200 630 T 1600 630"/>
           </g>
-          <g fill="#475569" fill-opacity="0.22">
-            <rect x="1
+        </svg>
+      `);
+
+      function applyHomeBackdrop(url) {
+        document.body.style.backgroundImage = `
+          linear-gradient(180deg, rgba(226, 232, 240, 0.52) 0%, rgba(226, 232, 240, 0.62) 60%, rgba(226, 232, 240, 0.72) 100%),
+          url("${url}")
+        `;
+      }
+
+      applyHomeBackdrop(FALLBACK_STUDIO_PIC);
+
+      const candidates = [
+        "studio-background.jpg",
+        "studio-background.png",
+        "studio-background.webp",
+        "assets/studio-background.jpg",
+        "assets/studio-background.png",
+        "images/studio-background.jpg",
+        "images/studio-background.png"
+      ];
+
+      (function probe(idx) {
+        if (idx >= candidates.length) return;
+        const testImg = new Image();
+        testImg.onload = () => applyHomeBackdrop(candidates[idx]);
+        testImg.onerror = () => probe(idx + 1);
+        testImg.src = candidates[idx];
+      })(0);
+
+      // Update saved project counter
+      try {
+        const projects = JSON.parse(localStorage.getItem("mj_studios_projects_v1") || "[]");
+        const countEl = document.getElementById("home-project-count");
+        if (countEl && Array.isArray(projects)) {
+          countEl.textContent = String(projects.length);
+        }
+      } catch (_) {}
+
+      // Quick mj AI home widget
+      const aiForm = document.getElementById("home-ai-form");
+      const aiInput = document.getElementById("home-ai-input");
+      const aiFeed = document.getElementById("home-ai-feed");
+
+      if (aiForm && aiInput && aiFeed) {
+        aiForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = aiInput.value.trim();
+          if (!q) return;
+
+          const userMsg = document.createElement("div");
+          userMsg.className = "text-xs font-semibold text-slate-900";
+          userMsg.textContent = `You: ${q}`;
+          aiFeed.appendChild(userMsg);
+
+          const replyMsg = document.createElement("div");
+          replyMsg.className = "text-xs text-slate-700 bg-white rounded-xl p-3 border border-slate-200";
+          const bpmMatch = q.match(/(\d{2,3})\s*bpm/i);
+          const bpm = bpmMatch ? Math.max(60, Math.min(200, Number(bpmMatch[1]))) : 108;
+
+          if (/beat|song|track|bpm|afro|hip.?hop|rap|amapiano|trap/i.test(q)) {
+            const beatObj = {
+              name: q.slice(0, 40),
+              bpm,
+              pattern: {
+                kick:  [1,0,0,0,1,0,0,1,1,0,0,0,1,0,1,0],
+                bass:  [1,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0],
+                snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],
+                hat:   [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1]
+              }
+            };
+            try {
+              localStorage.setItem("mj_ai_generated_beat_v1", JSON.stringify(beatObj));
+            } catch (_) {}
+            replyMsg.innerHTML = `<strong class="text-violet-700">mj AI:</strong> Generated beat pattern "${beatObj.name}" at <strong>${bpm} BPM</strong> and saved it to storage so you can load it in Vocal Booth or Beat Creator.`;
+          } else {
+            replyMsg.innerHTML = `<strong class="text-violet-700">mj AI:</strong> Got your prompt ("${q}"). Open <a href="mj-ai.html" class="text-violet-700 underline font-semibold">Full mj AI Studio</a> for deeper multi-turn analysis, quizzes, and beat generation.`;
+          }
+
+          aiFeed.appendChild(replyMsg);
+          aiFeed.scrollTop = aiFeed.scrollHeight;
+          aiInput.value = "";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -137,7 +137,7 @@
             2. Live Sound Wave &amp; Recording
           </h2>
           <p id="guide-prompt" class="text-xs sm:text-sm font-mono text-amber-300 mt-1">
-            Waiting for microphone permission...
+            Requesting microphone permission automatically...
           </p>
         </div>
 
@@ -414,6 +414,21 @@
         }
       }
 
+      async function watchMicrophonePermissionState() {
+        if (!navigator.permissions || !navigator.permissions.query) return;
+        try {
+          const status = await navigator.permissions.query({ name: "microphone" });
+          if (status.state === "granted") {
+            triggerMicrophonePermission();
+          }
+          status.onchange = () => {
+            if (status.state === "granted" && !micGranted) {
+              triggerMicrophonePermission();
+            }
+          };
+        } catch (_) {}
+      }
+
       const onFirstInteraction = () => {
         unlockAudioContext();
         if (!micGranted) {
@@ -446,4 +461,66 @@
           if (internalAudioName) internalAudioName.textContent = file.name;
           if (chosenAudioBadge) {
             chosenAudioBadge.textContent = `Audio chosen: ${file.name}`;
-            chosenAudioBadge.className = "px-3 py-1 rounded-full
+            chosenAudioBadge.className = "px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono";
+          }
+
+          if (internalAudioPlayer) {
+            internalAudioPlayer.src = chosenAudioUrl;
+            internalAudioPlayer.volume = getChosenVolume();
+            internalAudioPlayer.classList.remove("hidden");
+          }
+
+          if (micGranted) {
+            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — press Start Recording to mix your song automatically!`, "ready");
+          } else {
+            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — allow microphone, then press Start Recording!`, "ready");
+          }
+        });
+      }
+
+      if (audioVolSlider) {
+        audioVolSlider.addEventListener("input", () => {
+          const pct = Number(audioVolSlider.value) || 0;
+          if (audioVolText) audioVolText.textContent = `${pct}%`;
+          if (internalAudioPlayer) internalAudioPlayer.volume = getChosenVolume();
+        });
+      }
+
+      function formatClock(ms) {
+        const tenths = Math.floor(Math.max(0, ms) / 100) % 10;
+        const secTotal = Math.floor(Math.max(0, ms) / 1000);
+        const mins = Math.floor(secTotal / 60);
+        const secs = secTotal % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${tenths}`;
+      }
+
+      function startClock() {
+        elapsedMs = 0;
+        lastPerf = performance.now();
+        if (recClock) recClock.textContent = formatClock(0);
+        clearInterval(clockInterval);
+        clockInterval = setInterval(() => {
+          const now = performance.now();
+          elapsedMs += now - lastPerf;
+          lastPerf = now;
+          if (recClock) recClock.textContent = formatClock(elapsedMs);
+        }, 100);
+      }
+
+      function pauseClock() {
+        clearInterval(clockInterval);
+        clockInterval = null;
+      }
+
+      function resumeClock() {
+        lastPerf = performance.now();
+        clearInterval(clockInterval);
+        clockInterval = setInterval(() => {
+          const now = performance.now();
+          elapsedMs += now - lastPerf;
+          lastPerf = now;
+          if (recClock) recClock.textContent = formatClock(elapsedMs);
+        }, 100);
+      }
+
+      function

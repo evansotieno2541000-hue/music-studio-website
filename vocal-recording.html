@@ -53,7 +53,7 @@
           Internal Audio &amp; Vocal Recorder
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Requests microphone access as soon as you open this page, plays your chosen internal audio while you record vocals, and automatically mixes your selected audio with your voice into a song.
+          Automatically requests microphone access, plays your chosen audio while you record vocals, and saves your selected audio together with your voice as a song.
         </p>
       </div>
 
@@ -120,7 +120,7 @@
 
           <label class="inline-flex items-center gap-2 text-xs font-mono text-emerald-300 cursor-pointer">
             <input id="auto-song-mix-checkbox" type="checkbox" checked class="accent-emerald-400 w-4 h-4 cursor-pointer">
-            <span>Auto-Save Song (Beat + Voice)</span>
+            <span>Auto-Save Song (Chosen Audio + Voice)</span>
           </label>
         </div>
 
@@ -405,10 +405,10 @@
           }
         } catch (err) {
           if (micBadge) {
-            micBadge.textContent = "Blocked/Tap";
+            micBadge.textContent = "Tap/Allow";
             micBadge.className = "text-xs sm:text-sm font-mono font-semibold text-amber-300 mt-0.5";
           }
-          setPromptMessage(`Click/tap anywhere on the page so your PC/device shows the microphone permission prompt (${err.name || "Permission"}).`, "warn");
+          setPromptMessage(`Tap/click anywhere on the page or allow microphone access (${err.name || "Permission"}).`, "warn");
         } finally {
           requestingMic = false;
         }
@@ -471,7 +471,7 @@
           }
 
           if (micGranted) {
-            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — press Start Recording to mix your song automatically!`, "ready");
+            setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — press Start Recording to save your voice with this audio!`, "ready");
           } else {
             setPromptMessage(`Audio chosen ("${chosenAudioTitle}") — allow microphone, then press Start Recording!`, "ready");
           }
@@ -523,4 +523,116 @@
         }, 100);
       }
 
-      function
+      function detectMime() {
+        if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+          return "";
+        }
+        const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+        for (let i = 0; i < types.length; i++) {
+          if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+        }
+        return "";
+      }
+
+      function encodeWav(buffer) {
+        const chans = buffer.numberOfChannels;
+        const rate = buffer.sampleRate;
+        const len = buffer.length;
+        const bytesPerSample = 2;
+        const dataBytes = len * chans * bytesPerSample;
+        const out = new ArrayBuffer(44 + dataBytes);
+        const view = new DataView(out);
+        const writeStr = (pos, text) => {
+          for (let i = 0; i < text.length; i++) view.setUint8(pos + i, text.charCodeAt(i));
+        };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + dataBytes, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, chans, true);
+        view.setUint32(24, rate, true);
+        view.setUint32(28, rate * chans * bytesPerSample, true);
+        view.setUint16(32, chans * bytesPerSample, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, dataBytes, true);
+
+        let offset = 44;
+        for (let i = 0; i < len; i++) {
+          for (let c = 0; c < chans; c++) {
+            const sample = Math.max(-1, Math.min(1, buffer.getChannelData(c)[i]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([out], { type: "audio/wav" });
+      }
+
+      async function mixVoiceWithChosenAudio(vocalBlob, beatVolume) {
+        const ctxAudio = unlockAudioContext();
+        const OfflineCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!ctxAudio || !OfflineCtor) return null;
+
+        const vocalArray = await vocalBlob.arrayBuffer();
+        const vocalBuffer = await ctxAudio.decodeAudioData(vocalArray.slice(0));
+        const backingBuffer = await decodeChosenAudioIfNeeded();
+        if (!backingBuffer) return null;
+
+        const rate = 44100;
+        const chans = 2;
+        const totalDur = Math.max(vocalBuffer.duration, Math.min(backingBuffer.duration, vocalBuffer.duration + 0.5));
+        const offline = new OfflineCtor(chans, Math.max(1, Math.ceil(totalDur * rate)), rate);
+
+        const beatSrc = offline.createBufferSource();
+        beatSrc.buffer = backingBuffer;
+        const beatGain = offline.createGain();
+        beatGain.gain.value = beatVolume;
+        beatSrc.connect(beatGain);
+        beatGain.connect(offline.destination);
+        beatSrc.start(0);
+
+        const vocalSrc = offline.createBufferSource();
+        vocalSrc.buffer = vocalBuffer;
+        const vocalGain = offline.createGain();
+        vocalGain.gain.value = 1.15;
+        vocalSrc.connect(vocalGain);
+        vocalGain.connect(offline.destination);
+        vocalSrc.start(0);
+
+        const rendered = await offline.startRendering();
+        return encodeWav(rendered);
+      }
+
+      function createTakeCard(title, subline, blob, ext, isSongMix) {
+        const url = URL.createObjectURL(blob);
+        const item = document.createElement("div");
+        item.className = isSongMix
+          ? "rounded-xl bg-zinc-950 border border-emerald-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          : "rounded-xl bg-zinc-950 border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-semibold text-white">${title}</span>
+            ${isSongMix ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-mono uppercase">Full Song</span>' : '<span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px] font-mono uppercase">Voice Take</span>'}
+          </div>
+          <div class="text-xs font-mono text-zinc-400 mt-0.5">${subline} &bull; ${(blob.size / 1024).toFixed(1)} KB</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap items-center gap-2";
+
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.playsInline = true;
+        audio.src = url;
+        audio.className = "h-9 max-w-[230px]";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${ext}`;
+        link.className = isSongMix
+          ? "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-mono font-semibold text-white transition"
+          : "px-3

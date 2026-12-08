@@ -363,6 +363,7 @@
       const permNavigate = document.getElementById("perm-navigate");
       const grantAllBtn = document.getElementById("grant-all-perms");
       const permCountReadout = document.getElementById("perm-count-readout");
+      const synthStateReadout = document.getElementById("synth-state-readout");
 
       function safeReadJson(key, fallback) {
         try {
@@ -433,4 +434,560 @@
         reggaeton: { bpm: 96, swing: 10, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], bass: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0] },
         dancehall: { bpm: 102, swing: 12, kick: [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], bass: [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], snare: [0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1] },
         phonk: { bpm: 130, swing: 12, kick: [1,0,0,1,0,0,1,0,1,0,0,0,1,0,0,0], bass: [1,0,0,1,0,0,1,0,1,0,0,0,1,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], perc: [1,0,1,0,0,1,0,1,1,0,1,0,0,1,0,1] },
-        "lo-fi": { bpm: 80, swing: 24, kick: [1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0], bass: [1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,0,0,0,1,0,0,0
+        "lo-fi": { bpm: 80, swing: 22, kick: [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0], bass: [1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1], hat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], perc: [0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0] },
+        rhumba: { bpm: 118, swing: 16, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], bass: [1,0,0,1,0,0,1,0,0,1,0,0,1,0,1,0], snare: [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], hat: [1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1], perc: [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1] },
+        jazz: { bpm: 124, swing: 28, kick: [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0], bass: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1], snare: [0,0,0,0,0,0,1,0,0,0,0,1,0,0,1,0], hat: [1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1], perc: [0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1] }
+      };
+
+      const genreInput = document.getElementById("mj-genre");
+      const bpmInput = document.getElementById("mj-bpm");
+      const swingInput = document.getElementById("mj-swing");
+      const swingVal = document.getElementById("mj-swing-val");
+      const rootInput = document.getElementById("mj-root-note");
+      const stepPreviewEl = document.getElementById("ai-step-preview");
+      const activePatternBadge = document.getElementById("active-pattern-badge");
+      const genBeatBtn = document.getElementById("ai-gen-beat-btn");
+      const playBeatBtn = document.getElementById("ai-play-beat-btn");
+      const playLabelEl = document.getElementById("ai-play-label");
+      const sendBeatBtn = document.getElementById("ai-send-beat-btn");
+
+      let currentBeat = {
+        label: "Afrobeats",
+        bpm: 104,
+        swing: 12,
+        root: "F",
+        kick: [...GENRE_PROFILES.afrobeats.kick],
+        bass: [...GENRE_PROFILES.afrobeats.bass],
+        snare: [...GENRE_PROFILES.afrobeats.snare],
+        hat: [...GENRE_PROFILES.afrobeats.hat],
+        perc: [...GENRE_PROFILES.afrobeats.perc]
+      };
+
+      function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function buildBeatForPrompt(rawName, customBpm, customSwing, customRoot) {
+        const clean = (rawName || "Afrobeats").trim() || "Afrobeats";
+        const lower = clean.toLowerCase();
+        const matchedKey = Object.keys(GENRE_PROFILES).find((k) => lower.includes(k));
+        const seed = hashString(lower);
+
+        let base = matchedKey ? GENRE_PROFILES[matchedKey] : null;
+        if (!base) {
+          const genStep = (density, offset) =>
+            Array.from({ length: 16 }, (_, i) => {
+              const bit = (seed >>> ((i + offset) % 24)) & 1;
+              const pulse = i % 4 === 0 ? 1 : 0;
+              return (pulse && density > 0.35) || (bit && ((seed >>> (i % 16)) % 10) < density * 10) ? 1 : 0;
+            });
+          base = {
+            bpm: 92 + (seed % 48),
+            swing: 6 + (seed % 20),
+            kick: genStep(0.32, 0),
+            bass: genStep(0.38, 3),
+            snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,(seed % 2)],
+            hat: genStep(0.62, 7),
+            perc: genStep(0.34, 11)
+          };
+        }
+
+        const bpm = Number.isFinite(customBpm) && customBpm >= 45 && customBpm <= 220 ? customBpm : base.bpm;
+        const swing = Number.isFinite(customSwing) && customSwing >= 0 && customSwing <= 45 ? customSwing : base.swing;
+        const root = customRoot || "F";
+
+        return {
+          label: clean,
+          bpm,
+          swing,
+          root,
+          kick: [...base.kick],
+          bass: [...base.bass],
+          snare: [...base.snare],
+          hat: [...base.hat],
+          perc: [...base.perc]
+        };
+      }
+
+      function renderStepPreview(activeStep = -1) {
+        if (!stepPreviewEl) return;
+        const tracks = [
+          { name: "KICK", arr: currentBeat.kick, activeClass: "bg-violet-500 border-violet-300" },
+          { name: "808",  arr: currentBeat.bass, activeClass: "bg-cyan-500 border-cyan-300" },
+          { name: "SNR",  arr: currentBeat.snare, activeClass: "bg-amber-500 border-amber-300" },
+          { name: "HAT",  arr: currentBeat.hat, activeClass: "bg-emerald-500 border-emerald-300" },
+          { name: "PRC",  arr: currentBeat.perc, activeClass: "bg-pink-500 border-pink-300" }
+        ];
+
+        stepPreviewEl.innerHTML = tracks.map((t) => {
+          const cells = t.arr.map((v, idx) => {
+            const isNow = idx === activeStep;
+            const bg = v ? t.activeClass : "bg-zinc-900 border-zinc-800";
+            const ring = isNow ? "ring-1 ring-white scale-105" : "";
+            return `<span class="h-3 rounded-sm border ${bg} ${ring} transition-transform"></span>`;
+          }).join("");
+          return `
+            <div class="grid grid-cols-[42px_1fr] items-center gap-2">
+              <span class="text-[10px] font-mono text-zinc-400">${t.name}</span>
+              <div class="grid grid-cols-16 gap-1">${cells}</div>
+            </div>
+          `;
+        }).join("");
+
+        if (activePatternBadge) {
+          activePatternBadge.textContent = `${currentBeat.label} • ${currentBeat.bpm} BPM`;
+        }
+      }
+
+      function syncControlsFromBeat() {
+        if (genreInput) genreInput.value = currentBeat.label;
+        if (bpmInput) bpmInput.value = String(currentBeat.bpm);
+        if (swingInput) swingInput.value = String(currentBeat.swing);
+        if (swingVal) swingVal.textContent = `${currentBeat.swing}%`;
+        if (rootInput) rootInput.value = currentBeat.root;
+        safeWriteJson(AI_BEAT_BRIDGE_KEY, { ...currentBeat, updatedAt: Date.now() });
+        renderStepPreview();
+      }
+
+      // Web Audio drum & 808 synthesizer
+      let audioCtx = null;
+      let playTimer = null;
+      let isPlaying = false;
+      let currentStep = 0;
+
+      function ensureAudio() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function triggerDrum(type, time, rootNote) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+
+        if (type === "kick") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(140, time);
+          osc.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+          gain.gain.setValueAtTime(0.65, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + 0.19);
+        } else if (type === "bass") {
+          const freq = NOTE_FREQUENCIES[rootNote] || 87.31;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, time);
+          gain.gain.setValueAtTime(0.35, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.24);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(time);
+          osc.stop(time + 0.25);
+        } else if (type === "snare") {
+          const len = Math.floor(ctx.sampleRate * 0.12);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "highpass";
+          filter.frequency.value = 900;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.28, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
+          src.connect(filter).connect(gain).connect(ctx.destination);
+          src.start(time);
+        } else if (type === "hat" || type === "perc") {
+          const len = Math.floor(ctx.sampleRate * 0.045);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = type === "hat" ? 7500 : 2800;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(type === "hat" ? 0.11 : 0.14, time);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+          src.connect(filter).connect(gain).connect(ctx.destination);
+          src.start(time);
+        }
+      }
+
+      function stopBeat() {
+        isPlaying = false;
+        if (playTimer) {
+          clearTimeout(playTimer);
+          playTimer = null;
+        }
+        currentStep = 0;
+        renderStepPreview(-1);
+        if (playLabelEl) playLabelEl.textContent = "Play";
+        if (synthStateReadout) synthStateReadout.textContent = "Standby";
+      }
+
+      function scheduleNextStep() {
+        if (!isPlaying) return;
+        const stepMs = (60 / currentBeat.bpm / 4) * 1000;
+        const swingOffsetMs = currentStep % 2 === 1 ? (currentBeat.swing / 100) * stepMs * 0.6 : 0;
+        const ctx = ensureAudio();
+        const now = ctx ? ctx.currentTime + swingOffsetMs / 1000 : 0;
+
+        if (currentBeat.kick[currentStep]) triggerDrum("kick", now, currentBeat.root);
+        if (currentBeat.bass[currentStep]) triggerDrum("bass", now, currentBeat.root);
+        if (currentBeat.snare[currentStep]) triggerDrum("snare", now, currentBeat.root);
+        if (currentBeat.hat[currentStep]) triggerDrum("hat", now, currentBeat.root);
+        if (currentBeat.perc[currentStep]) triggerDrum("perc", now, currentBeat.root);
+
+        renderStepPreview(currentStep);
+        currentStep = (currentStep + 1) % 16;
+        playTimer = setTimeout(scheduleNextStep, Math.max(40, stepMs + swingOffsetMs));
+      }
+
+      function toggleBeatPlayback() {
+        if (isPlaying) {
+          stopBeat();
+        } else {
+          isPlaying = true;
+          currentStep = 0;
+          if (playLabelEl) playLabelEl.textContent = "Stop";
+          if (synthStateReadout) synthStateReadout.textContent = "Playing";
+          scheduleNextStep();
+        }
+      }
+
+      if (swingInput) {
+        swingInput.addEventListener("input", () => {
+          const val = Number(swingInput.value) || 0;
+          currentBeat.swing = val;
+          if (swingVal) swingVal.textContent = `${val}%`;
+          safeWriteJson(AI_BEAT_BRIDGE_KEY, { ...currentBeat, updatedAt: Date.now() });
+        });
+      }
+
+      if (bpmInput) {
+        bpmInput.addEventListener("change", () => {
+          const b = Math.min(220, Math.max(45, Number(bpmInput.value) || 104));
+          bpmInput.value = String(b);
+          currentBeat.bpm = b;
+          syncControlsFromBeat();
+        });
+      }
+
+      if (rootInput) {
+        rootInput.addEventListener("change", () => {
+          currentBeat.root = rootInput.value;
+          syncControlsFromBeat();
+        });
+      }
+
+      if (genBeatBtn) {
+        genBeatBtn.addEventListener("click", () => {
+          currentBeat = buildBeatForPrompt(
+            genreInput ? genreInput.value : "Afrobeats",
+            Number(bpmInput && bpmInput.value),
+            Number(swingInput && swingInput.value),
+            rootInput && rootInput.value
+          );
+          syncControlsFromBeat();
+          appendMessage("ai", `Generated a 16-step groove for **${currentBeat.label}** at **${currentBeat.bpm} BPM** in **${currentBeat.root}** (${currentBeat.swing}% swing). Click **Play** to audition or **Send to Studio**.`);
+        });
+      }
+
+      if (playBeatBtn) {
+        playBeatBtn.addEventListener("click", toggleBeatPlayback);
+      }
+
+      if (sendBeatBtn) {
+        sendBeatBtn.addEventListener("click", () => {
+          const perms = getPermissions();
+          safeWriteJson(AI_BEAT_BRIDGE_KEY, { ...currentBeat, sentToStudio: true, updatedAt: Date.now() });
+          if (perms.projects) {
+            const projects = safeReadJson(PROJECTS_KEY, []);
+            projects.unshift({
+              id: "mj_" + Date.now(),
+              title: `${currentBeat.label} (${currentBeat.bpm} BPM)`,
+              bpm: currentBeat.bpm,
+              key: currentBeat.root,
+              pattern: currentBeat,
+              createdAt: new Date().toISOString()
+            });
+            safeWriteJson(PROJECTS_KEY, projects.slice(0, 50));
+          }
+          if (perms.navigate) {
+            window.location.href = "beat-creator.html";
+          } else {
+            appendMessage("ai", `Beat **${currentBeat.label}** staged in studio memory (\`mj_ai_generated_beat_v1\`). Enable **Beat Creator Control** or **Studio Page Navigation** on the left if you want automatic transfer/navigation.`);
+          }
+        });
+      }
+
+      // =========================================================================
+      // 4. mj AI MESSAGE CENTER (BEATS, QUIZZES, ANALYSIS & OPTIONAL CLOUD API)
+      // =========================================================================
+      const messagesEl = document.getElementById("mj-messages");
+      const formEl = document.getElementById("mj-form");
+      const inputEl = document.getElementById("mj-input");
+      const clearBtn = document.getElementById("clear-mj-chat");
+      const toggleApiBtn = document.getElementById("toggle-api-drawer");
+      const apiDrawer = document.getElementById("api-drawer");
+      const endpointInput = document.getElementById("mj-api-endpoint");
+      const modelInput = document.getElementById("mj-api-model");
+      const apiKeyInput = document.getElementById("mj-api-key");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatInline(text) {
+        return escapeHtml(text)
+          .replace(/\*\*(.+?)\*\*/g, "<strong class='text-white font-semibold'>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em class='text-zinc-200'>$1</em>")
+          .replace(/`([^`]+)`/g, "<code class='px-1.5 py-0.5 rounded bg-zinc-900 text-violet-300 font-mono text-xs'>$1</code>")
+          .replace(/\n/g, "<br>");
+      }
+
+      function appendMessage(role, markdownText) {
+        if (!messagesEl) return;
+        const isUser = role === "user";
+        const card = document.createElement("div");
+        card.className = isUser
+          ? "rounded-2xl bg-violet-600/15 border border-violet-500/30 p-4 text-sm text-zinc-100 leading-relaxed ml-8"
+          : "rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed mr-4";
+
+        const label = document.createElement("div");
+        label.className = isUser
+          ? "text-[10px] font-mono uppercase tracking-widest text-violet-300 mb-1"
+          : "text-[10px] font-mono uppercase tracking-widest text-cyan-400 mb-1";
+        label.textContent = isUser ? "You" : "mj AI";
+
+        const body = document.createElement("div");
+        body.innerHTML = formatInline(markdownText);
+
+        card.appendChild(label);
+        card.appendChild(body);
+        messagesEl.appendChild(card);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      function solveQuizOrQuestion(text) {
+        const lower = text.toLowerCase();
+
+        // Audio / loudness quiz
+        if (lower.includes("lufs") || (lower.includes("spotify") && lower.includes("loudness"))) {
+          return "**Answer: B) -14 LUFS**\nSpotify normalizes playback around **-14 LUFS** integrated loudness (with a **-1 dBTP** true peak ceiling for lossy encoding headroom), turning down louder masters rather than boosting quieter ones.";
+        }
+        if (lower.includes("nyquist") || (lower.includes("sample rate") && lower.includes("44.1"))) {
+          return "**Answer: 22.05 kHz**\nBy the Nyquist-Shannon sampling theorem, the maximum representable frequency is half the sample rate ($f_s / 2$). At **44,100 Hz**, that limit is **22,050 Hz** (**22.05 kHz**).";
+        }
+
+        // Basic arithmetic expression check (e.g., "12 * 8 + 4" or "what is 15% of 200")
+        const pctMatch = lower.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/);
+        if (pctMatch) {
+          const val = (parseFloat(pctMatch[1]) / 100) * parseFloat(pctMatch[2]);
+          return `**Answer: ${val}**\nCalculated as $(${pctMatch[1]} / 100) \\times ${pctMatch[2]} = ${val}$.`;
+        }
+
+        const mathMatch = text.match(/(-?\d+(?:\.\d+)?(?:\s*[\+\-\*\/]\s*-?\d+(?:\.\d+)?)+)/);
+        if (mathMatch && !/\d{4}/.test(mathMatch[1])) {
+          try {
+            const safeExpr = mathMatch[1].replace(/[^0-9+\-*/().\s]/g, "");
+            const result = Function(`"use strict"; return (${safeExpr});`)();
+            if (typeof result === "number" && Number.isFinite(result)) {
+              return `**Answer: ${result}**\nEvaluated expression \`${safeExpr.trim()}\` = **${result}**.`;
+            }
+          } catch (_) {}
+        }
+
+        // Multiple-choice heuristic when options A/B/C/D are present
+        const hasChoices = /\b[A-D]\)\s*/i.test(text);
+        if (hasChoices) {
+          return `**Quiz Breakdown:**\nTo pick the strongest option in *"${text.trim()}"*:\n1. Eliminate extreme or absolute distractors first.\n2. Match the exact unit, formula, or domain rule asked in the stem.\n3. *(Tip: Open **Cloud API (Optional)** above and add an API key for live external LLM grading on any custom exam question.)*`;
+        }
+
+        return `**Answer & Notes:**\nHere is a structured look at *"${text.trim()}"*:\n- **Core concept:** Break the prompt into its key variables, definitions, or rules.\n- **Practical check:** Verify units, edge cases, and real-world constraints.\n- *(Optional: Add an OpenAI-compatible API key in **Cloud API (Optional)** for full external AI answers.)*`;
+      }
+
+      function analyzeContent(text) {
+        const nums = (text.match(/-?\d+(?:\.\d+)?/g) || []).map(Number).filter((n) => Number.isFinite(n));
+        const words = text.trim().split(/\s+/).filter(Boolean);
+        const lines = text.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+        const bpmMatch = text.match(/(\d{2,3})\s*bpm/i);
+        const keyMatch = text.match(/\b([A-G](?:#|b)?\s*(?:major|minor|maj|min)?)\b/i);
+
+        const parts = [`**Deep Analysis Report**`];
+        if (bpmMatch) {
+          const bpm = Number(bpmMatch[1]);
+          const qtrMs = Math.round(60000 / bpm);
+          const eighthMs = Math.round(qtrMs / 2);
+          const sixteenthMs = Math.round(qtrMs / 4);
+          parts.push(`- **Tempo Timing (${bpm} BPM):** Quarter = \`${qtrMs} ms\`, Eighth = \`${eighthMs} ms\`, Sixteenth = \`${sixteenthMs} ms\`.`);
+        }
+        if (keyMatch) {
+          parts.push(`- **Musical Key Detected:** **${keyMatch[1].trim()}** — keep sub/808 fundamentals anchored to the tonic and fifth.`);
+        }
+        if (nums.length >= 2) {
+          const sum = nums.reduce((a, b) => a + b, 0);
+          const avg = (sum / nums.length).toFixed(2);
+          const min = Math.min(...nums);
+          const max = Math.max(...nums);
+          const delta = nums[nums.length - 1] - nums[0];
+          const trend = delta > 0 ? `upward (+${delta})` : delta < 0 ? `downward (${delta})` : "flat (0)";
+          parts.push(`- **Numeric Series (${nums.length} values):** Min \`${min}\`, Max \`${max}\`, Mean \`${avg}\`, Sum \`${sum}\`, Trend \`${trend}\`.`);
+        }
+        parts.push(`- **Text / Lyric Structure:** ${words.length} words across ${lines.length} non-empty line(s).`);
+        return parts.join("\n");
+      }
+
+      async function tryCloudApi(promptText) {
+        const endpoint = endpointInput && endpointInput.value.trim();
+        const model = (modelInput && modelInput.value.trim()) || "gpt-4o-mini";
+        const key = apiKeyInput && apiKeyInput.value.trim();
+        if (!endpoint || !key) return null;
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${key}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: "system", content: "You are mj AI inside MJ STUDIOS. Be concise, accurate, and helpful with beats, quizzes, and analysis." },
+              { role: "user", content: promptText }
+            ]
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      }
+
+      async function handleUserMessage(rawText) {
+        const text = (rawText || "").trim();
+        if (!text) return;
+
+        appendMessage("user", text);
+        const lower = text.toLowerCase();
+
+        // 1. Beat request detection
+        const isBeatRequest = /\b(beat|groove|drum|loop|instrumental|afrobeats|amapiano|gengetone|bongo flava|drill|trap|reggaeton|dancehall|phonk|lo-fi|lofi|rhumba|jazz)\b/i.test(lower);
+        if (isBeatRequest) {
+          const bpmFound = text.match(/\b([4-9]\d|1\d\d|2[0-1]\d|220)\s*bpm\b/i);
+          const extractedBpm = bpmFound ? Number(bpmFound[1]) : NaN;
+          const subjectMatch = text.match(/(?:for\s+(?:song\s+)?|like\s+|create\s+(?:a\s+)?|make\s+(?:a\s+)?)(.+?)(?:\s+at\s+\d+\s*bpm|\s+beat|$)/i);
+          const subject = subjectMatch && subjectMatch[1] ? subjectMatch[1].replace(/\bbeat\b/i, "").trim() : text;
+
+          currentBeat = buildBeatForPrompt(subject || currentBeat.label, extractedBpm, currentBeat.swing, currentBeat.root);
+          syncControlsFromBeat();
+
+          const perms = getPermissions();
+          let extraNote = "";
+          if (perms.projects) {
+            const projects = safeReadJson(PROJECTS_KEY, []);
+            projects.unshift({
+              id: "mj_" + Date.now(),
+              title: `${currentBeat.label} (${currentBeat.bpm} BPM)`,
+              bpm: currentBeat.bpm,
+              key: currentBeat.root,
+              pattern: currentBeat,
+              createdAt: new Date().toISOString()
+            });
+            safeWriteJson(PROJECTS_KEY, projects.slice(0, 50));
+            extraNote = "\n- **My Projects:** Saved automatically (permission granted).";
+          }
+
+          appendMessage(
+            "ai",
+            `**Beat Ready: ${currentBeat.label}**\n- **Tempo & Key:** ${currentBeat.bpm} BPM • Root ${currentBeat.root} • ${currentBeat.swing}% swing\n- **16-Step Grid:** Updated in the Beat Engine on the left — press **Play** to listen.${extraNote}`
+          );
+          return;
+        }
+
+        // 2. Analysis request detection
+        const isAnalysis = /\b(analy[sz]e|metrics|stats|statistics|lyrics|verse|chorus|trend|data)\b/i.test(lower) || (text.match(/-?\d+(?:\.\d+)?/g) || []).length >= 4;
+        if (isAnalysis) {
+          appendMessage("ai", analyzeContent(text));
+          return;
+        }
+
+        // 3. Optional cloud API or local quiz/question solver
+        try {
+          const cloudReply = await tryCloudApi(text);
+          if (cloudReply) {
+            appendMessage("ai", cloudReply);
+            return;
+          }
+        } catch (err) {
+          appendMessage("ai", `*(Cloud API note: ${err.message} — answering locally instead.)*`);
+        }
+
+        appendMessage("ai", solveQuizOrQuestion(text));
+      }
+
+      if (formEl && inputEl) {
+        formEl.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = inputEl.value;
+          if (!val.trim()) return;
+          inputEl.value = "";
+          handleUserMessage(val);
+        });
+
+        inputEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            formEl.dispatchEvent(new Event("submit"));
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-mj-cmd]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cmd = btn.getAttribute("data-mj-cmd");
+          if (cmd) handleUserMessage(cmd);
+        });
+      });
+
+      if (clearBtn && messagesEl) {
+        clearBtn.addEventListener("click", () => {
+          messagesEl.innerHTML = `
+            <div class="rounded-2xl bg-zinc-950/90 border border-zinc-800 p-4 text-sm text-zinc-200 leading-relaxed">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-violet-400 mb-1">mj AI</div>
+              Chat cleared. Send any song/genre beat request, quiz question, or data/lyric set to analyze.
+            </div>
+          `;
+        });
+      }
+
+      if (toggleApiBtn && apiDrawer) {
+        toggleApiBtn.addEventListener("click", () => {
+          apiDrawer.classList.toggle("hidden");
+        });
+      }
+
+      // Initialize state
+      loadPermissions();
+      syncControlsFromBeat();
+    })();
+  </script>
+</body>
+</html>

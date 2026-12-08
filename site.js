@@ -4,8 +4,8 @@
     { href: "beat-creator.html", label: "01 Beat Creator", key: "beat" },
     { href: "vocal-recording.html", label: "02 Vocal Booth", key: "vocal" },
     { href: "audio-editor.html", label: "Audio Editor", key: "audio-editor" },
-    { href: "mixing-studio.html", label: "03 Mixing", key: "mixing" },
-    { href: "mastering-studio.html", label: "04 Mastering", key: "mastering" },
+    { href: "mixing.html", label: "03 Mixing", key: "mixing" },
+    { href: "mastering.html", label: "04 Mastering", key: "mastering" },
     { href: "mj-ai.html", label: "05 mj AI", key: "mj-ai" },
     { href: "projects.html", label: "06 Projects", key: "projects" },
     { href: "youtube-downloader.html", label: "YT Downloader", key: "yt-downloader" },
@@ -104,8 +104,8 @@
             <a href="beat-creator.html" class="hover:text-white transition">01 Beat Creator</a>
             <a href="vocal-recording.html" class="hover:text-white transition">02 Vocal Booth</a>
             <a href="audio-editor.html" class="hover:text-amber-300 transition">Audio Editor</a>
-            <a href="mixing-studio.html" class="hover:text-white transition">03 Mixing</a>
-            <a href="mastering-studio.html" class="hover:text-white transition">04 Mastering</a>
+            <a href="mixing.html" class="hover:text-white transition">03 Mixing</a>
+            <a href="mastering.html" class="hover:text-white transition">04 Mastering</a>
             <a href="mj-ai.html" class="hover:text-violet-300 transition">05 mj AI</a>
             <a href="projects.html" class="hover:text-white transition">06 Projects</a>
             <a href="youtube-downloader.html" class="hover:text-cyan-300 transition">YT Downloader</a>

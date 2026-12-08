@@ -111,6 +111,23 @@ app.post("/api/send-sms", async (req, res) => {
   }
 });
 
+app.get("/api/yt/suggest", async (req, res) => {
+  const q = String(req.query.q || "").trim();
+  if (!q) {
+    return res.json({ ok: true, suggestions: [] });
+  }
+
+  try {
+    const suggestUrl = `https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=${encodeURIComponent(q)}`;
+    const response = await fetch(suggestUrl);
+    const data = await response.json().catch(() => []);
+    const list = Array.isArray(data) && Array.isArray(data[1]) ? data[1].slice(0, 8) : [];
+    return res.json({ ok: true, suggestions: list });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message || "Failed to fetch suggestions." });
+  }
+});
+
 app.get("/api/yt/search", async (req, res) => {
   const q = String(req.query.q || "").trim();
   if (!q) {
@@ -129,9 +146,18 @@ app.get("/api/yt/search", async (req, res) => {
     const items = entries.slice(0, 6).map((entry, idx) => {
       const id = entry.id || `yt-${idx}`;
       const videoUrl = entry.webpage_url || entry.url || (entry.id ? `https://www.youtube.com/watch?v=${entry.id}` : q);
+      const title = entry.title || q;
+      const lowerTitle = title.toLowerCase();
+      const kind = lowerTitle.includes("beat") || lowerTitle.includes("instrumental")
+        ? "BEAT"
+        : lowerTitle.includes("song") || lowerTitle.includes("audio") || lowerTitle.includes("lyrics")
+          ? "SONG"
+          : "VIDEO";
+
       return {
         id,
-        title: entry.title || q,
+        kind,
+        title,
         channel: entry.uploader || entry.channel || "YouTube",
         duration: formatDuration(entry.duration),
         thumbnail:
@@ -162,7 +188,7 @@ app.post("/api/yt/download", async (req, res) => {
 
   try {
     if (mediaType === "audio") {
-      const ext = chosenQuality === "wav" ? "wav" : "mp3";
+      const ext = chosenQuality === "wav" ? "wav" : chosenQuality === "256k" ? "m4a" : "mp3";
       const outPath = path.join(tmpDir, `${tempId}.${ext}`);
       const args = [
         "-x",
@@ -176,8 +202,8 @@ app.post("/api/yt/download", async (req, res) => {
         String(url)
       ];
 
-      if (ext === "mp3") {
-        const bitrate = ["320k", "192k", "128k"].includes(chosenQuality) ? chosenQuality : "320k";
+      if (ext === "mp3" || ext === "m4a") {
+        const bitrate = ["320k", "256k", "192k", "128k"].includes(chosenQuality) ? chosenQuality : "320k";
         args.splice(2, 0, "--audio-quality", bitrate);
       }
 
@@ -197,7 +223,8 @@ app.post("/api/yt/download", async (req, res) => {
       }
 
       const filename = `${baseSlug}-${chosenQuality}.${ext}`;
-      res.setHeader("Content-Type", ext === "wav" ? "audio/wav" : "audio/mpeg");
+      const mimeType = ext === "wav" ? "audio/wav" : ext === "m4a" ? "audio/mp4" : "audio/mpeg";
+      res.setHeader("Content-Type", mimeType);
       res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
 
       const stream = fs.createReadStream(finalFile);

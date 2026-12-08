@@ -8,6 +8,7 @@
     { href: "mastering-studio.html", label: "04 Mastering", key: "mastering" },
     { href: "mj-ai.html", label: "05 mj AI", key: "mj-ai" },
     { href: "projects.html", label: "06 Projects", key: "projects" },
+    { href: "youtube-downloader.html", label: "YT Downloader", key: "yt-downloader" },
     { href: "sponsors.html", label: "Sponsors", key: "sponsors" }
   ];
 
@@ -95,7 +96,7 @@
           <div>
             <div class="font-display font-extrabold tracking-wider text-sm text-white uppercase">MJ STUDIOS</div>
             <p class="text-xs text-zinc-400 mt-1">
-              Beat Creator &bull; Vocal Recording &bull; Audio Editor &bull; Mixing &bull; Mastering &bull; mj AI &bull; Projects
+              Beat Creator &bull; Vocal Recording &bull; Audio Editor &bull; Mixing &bull; Mastering &bull; mj AI &bull; Projects &bull; YT Downloader
             </p>
           </div>
 
@@ -107,6 +108,7 @@
             <a href="mastering-studio.html" class="hover:text-white transition">04 Mastering</a>
             <a href="mj-ai.html" class="hover:text-violet-300 transition">05 mj AI</a>
             <a href="projects.html" class="hover:text-white transition">06 Projects</a>
+            <a href="youtube-downloader.html" class="hover:text-cyan-300 transition">YT Downloader</a>
             <a href="sponsors.html" class="hover:text-white transition">Sponsors</a>
           </div>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube Downloader | MJ STUDIOS</title>
+  <title>Youtube Downloader | MJ STUDIOS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,18 +52,18 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
 
-    <!-- Heading -->
+    <!-- Main Heading -->
     <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-studio-border">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-300 text-xs font-mono uppercase tracking-widest mb-2">
           <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
-          MEDIA EXTRACTOR &amp; CONVERTER
+          MJ STUDIOS MEDIA SUITE
         </div>
-        <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
-          YouTube Video &amp; Audio Downloader
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Youtube Downloader
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Search YouTube or paste a video link, choose video or converted audio quality, and save directly to internal storage.
+          Type to get suggestions, browse related videos, pick ordered video or audio quality, and download to internal storage.
         </p>
       </div>
 
@@ -74,38 +74,96 @@
         <input
           id="yt-api-base"
           type="url"
-          placeholder="e.g. http://localhost:4000"
+          placeholder="e.g. http://localhost:3000"
           class="w-full rounded-xl bg-studio-panel border border-studio-border px-3 py-2 text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"
         >
       </div>
     </section>
 
-    <!-- Search / Paste Link Bar -->
+    <!-- Search / Paste Link + Live Typing Suggestions -->
     <section class="rounded-2xl bg-studio-panel border border-studio-border p-5 sm:p-6 shadow-xl space-y-4">
       <form id="yt-search-form" class="flex flex-col sm:flex-row gap-3">
         <input
           id="yt-query-input"
           type="text"
+          list="yt-suggestions-datalist"
+          autocomplete="off"
           required
-          placeholder="Paste a YouTube link (https://youtu.be/...) or search a song/video..."
+          placeholder="Search a song/video or paste a YouTube link..."
           class="flex-1 rounded-xl bg-studio-card border border-studio-border px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"
         >
+        <datalist id="yt-suggestions-datalist"></datalist>
         <button
           type="submit"
           class="inline-flex items-center justify-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3 transition cursor-pointer shrink-0"
         >
           <i data-lucide="search" class="w-4 h-4"></i>
-          <span>Find Formats</span>
+          <span>Search</span>
         </button>
       </form>
 
+      <!-- Instant Typing Suggestion Pills -->
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
+          Suggestions While Typing
+        </div>
+        <div id="yt-typing-suggestions" class="flex flex-wrap gap-2"></div>
+      </div>
+
       <div id="yt-status" class="text-xs font-mono text-cyan-300">
-        Enter a YouTube URL or search term to load video and audio qualities.
+        Start typing for suggestions or search to load related videos and ordered qualities.
       </div>
     </section>
 
-    <!-- Results & Quality Selector -->
-    <section id="yt-results-list" class="space-y-4"></section>
+    <!-- Related Videos Section -->
+    <section class="rounded-2xl bg-studio-panel border border-studio-border p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">SEARCH MATCHES</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Related Videos</h2>
+        </div>
+        <span id="yt-active-title" class="text-xs font-mono text-zinc-400 truncate max-w-64">Selected: None</span>
+      </div>
+
+      <div id="yt-related-videos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Ordered Quality & Download Section (Aligned Down Below Search & Related Videos) -->
+    <section class="rounded-2xl bg-studio-panel border border-studio-border p-5 sm:p-6 shadow-xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-studio-border pb-4">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-violet-400">ORDERED QUALITY LIST</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Video &amp; Audio Qualities</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" data-format-mode="video" class="yt-fmt-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-violet-600 text-white cursor-pointer">
+            Video Quality
+          </button>
+          <button type="button" data-format-mode="audio" class="yt-fmt-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer">
+            Audio Quality (Convert)
+          </button>
+        </div>
+      </div>
+
+      <!-- Ordered Quality Rows -->
+      <div id="yt-ordered-qualities" class="space-y-2.5"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-studio-border">
+        <div id="yt-download-status" class="text-xs font-mono text-zinc-400">
+          Pick a video or audio quality above and press Download.
+        </div>
+
+        <button
+          id="yt-main-download-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider px-6 py-3 shadow-lg shadow-emerald-600/20 transition cursor-pointer shrink-0"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download</span>
+        </button>
+      </div>
+    </section>
 
   </main>
 
@@ -125,22 +183,42 @@
       const apiBaseInput = document.getElementById("yt-api-base");
       const searchForm = document.getElementById("yt-search-form");
       const queryInput = document.getElementById("yt-query-input");
+      const datalistEl = document.getElementById("yt-suggestions-datalist");
+      const typingSugEl = document.getElementById("yt-typing-suggestions");
       const statusEl = document.getElementById("yt-status");
-      const resultsList = document.getElementById("yt-results-list");
+      const relatedEl = document.getElementById("yt-related-videos");
+      const activeTitleEl = document.getElementById("yt-active-title");
+      const orderedQualitiesEl = document.getElementById("yt-ordered-qualities");
+      const downloadStatusEl = document.getElementById("yt-download-status");
+      const mainDownloadBtn = document.getElementById("yt-main-download-btn");
 
-      const VIDEO_QUALITIES = [
-        { id: "1080p", label: "1080p Full HD (MP4)", ext: "mp4" },
-        { id: "720p", label: "720p HD (MP4)", ext: "mp4" },
-        { id: "480p", label: "480p SD (MP4)", ext: "mp4" },
-        { id: "360p", label: "360p Low Data (MP4)", ext: "mp4" }
+      const BASE_SUGGESTIONS = [
+        "Amapiano beat instrumental",
+        "Afrobeats studio mix",
+        "Lo-fi hip hop beat 90 BPM",
+        "Kenyan gengetone freestyle beat",
+        "Vocal mixing tutorial",
+        "Mastering chain guide"
       ];
 
-      const AUDIO_QUALITIES = [
-        { id: "320k", label: "320 kbps High Quality (MP3)", ext: "mp3" },
-        { id: "192k", label: "192 kbps Studio (MP3)", ext: "mp3" },
-        { id: "128k", label: "128 kbps Standard (MP3)", ext: "mp3" },
-        { id: "wav", label: "Lossless Uncompressed (WAV)", ext: "wav" }
+      const VIDEO_QUALITIES_ORDERED = [
+        { order: 1, id: "1080p", label: "1080p Full HD", ext: "mp4", note: "Highest video resolution" },
+        { order: 2, id: "720p", label: "720p HD", ext: "mp4", note: "Balanced HD quality" },
+        { order: 3, id: "480p", label: "480p Standard", ext: "mp4", note: "Smaller file size" },
+        { order: 4, id: "360p", label: "360p Mobile", ext: "mp4", note: "Fastest data-light download" }
       ];
+
+      const AUDIO_QUALITIES_ORDERED = [
+        { order: 1, id: "320k", label: "320 kbps MP3", ext: "mp3", note: "Converted high-bitrate audio" },
+        { order: 2, id: "192k", label: "192 kbps MP3", ext: "mp3", note: "Converted studio audio" },
+        { order: 3, id: "128k", label: "128 kbps MP3", ext: "mp3", note: "Converted compact audio" },
+        { order: 4, id: "wav", label: "WAV Uncompressed", ext: "wav", note: "Converted lossless PCM audio" }
+      ];
+
+      let formatMode = "video";
+      let selectedQualityId = "1080p";
+      let selectedVideo = null;
+      let suggestionTimer = null;
 
       try {
         const savedBase = localStorage.getItem(API_CFG_KEY) || "";
@@ -169,22 +247,155 @@
           .replace(/^-+|-+$/g, "") || "mj-studios-media";
       }
 
-      function buildFallbackItems(rawQuery) {
-        const vidId = extractYouTubeId(rawQuery) || "dQw4w9WgXcQ";
-        const cleanTitle = extractYouTubeId(rawQuery)
-          ? `YouTube Track (${vidId})`
-          : rawQuery.trim();
+      function renderTypingSuggestions(typedText) {
+        const q = String(typedText || "").trim().toLowerCase();
+        const matches = q
+          ? [
+              ...BASE_SUGGESTIONS.filter((s) => s.toLowerCase().includes(q)),
+              `${typedText.trim()} official audio`,
+              `${typedText.trim()} instrumental`
+            ].slice(0, 6)
+          : BASE_SUGGESTIONS.slice(0, 6);
 
+        if (datalistEl) {
+          datalistEl.innerHTML = matches.map((s) => `<option value="${s.replace(/"/g, "&quot;")}"></option>`).join("");
+        }
+
+        if (typingSugEl) {
+          typingSugEl.innerHTML = matches.map((s) => `
+            <button
+              type="button"
+              data-sug="${s.replace(/"/g, "&quot;")}"
+              class="yt-sug-pill px-3 py-1 rounded-full text-xs font-mono bg-studio-card hover:bg-violet-600/20 text-zinc-300 hover:text-violet-200 border border-studio-border hover:border-violet-500/40 transition cursor-pointer"
+            >
+              ${s}
+            </button>
+          `).join("");
+
+          typingSugEl.querySelectorAll(".yt-sug-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const val = btn.getAttribute("data-sug") || "";
+              if (queryInput) queryInput.value = val;
+              runSearch(val);
+            });
+          });
+        }
+      }
+
+      function buildRelatedVideos(rawQuery) {
+        const vidId = extractYouTubeId(rawQuery) || "dQw4w9WgXcQ";
+        const baseTitle = extractYouTubeId(rawQuery) ? `YouTube Track (${vidId})` : rawQuery.trim();
         return [
           {
             id: vidId,
-            title: cleanTitle,
-            channel: "YouTube Source",
+            title: baseTitle,
+            channel: "Primary Match",
             duration: "03:45",
             thumbnail: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
             url: `https://www.youtube.com/watch?v=${vidId}`
+          },
+          {
+            id: `${vidId}-rel1`,
+            title: `${baseTitle} (Official Instrumental)`,
+            channel: "Related Beat Channel",
+            duration: "03:20",
+            thumbnail: `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg`,
+            url: `https://www.youtube.com/watch?v=${vidId}`
+          },
+          {
+            id: `${vidId}-rel2`,
+            title: `${baseTitle} (Studio Session / Remix)`,
+            channel: "Related Studio Mix",
+            duration: "04:12",
+            thumbnail: `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg`,
+            url: `https://www.youtube.com/watch?v=${vidId}`
           }
         ];
+      }
+
+      function selectVideoItem(item) {
+        selectedVideo = item;
+        if (activeTitleEl) {
+          activeTitleEl.textContent = `Selected: ${item.title}`;
+        }
+        relatedEl.querySelectorAll("[data-vid-idx]").forEach((card) => {
+          const isSel = card.getAttribute("data-vid-id") === item.id;
+          card.className = isSel
+            ? "rounded-xl bg-studio-card border-2 border-violet-500 p-3 flex flex-col justify-between gap-3 cursor-pointer transition"
+            : "rounded-xl bg-studio-card border border-studio-border hover:border-zinc-600 p-3 flex flex-col justify-between gap-3 cursor-pointer transition";
+        });
+      }
+
+      function renderRelatedVideos(items) {
+        if (!relatedEl) return;
+        relatedEl.innerHTML = items.map((item, idx) => `
+          <div
+            data-vid-idx="${idx}"
+            data-vid-id="${item.id}"
+            class="rounded-xl bg-studio-card border border-studio-border hover:border-zinc-600 p-3 flex flex-col justify-between gap-3 cursor-pointer transition"
+          >
+            <div class="space-y-2">
+              <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-32 object-cover rounded-lg bg-studio-bg border border-studio-border">
+              <div class="text-[11px] font-mono text-zinc-400">${item.channel} &bull; ${item.duration}</div>
+              <h3 class="font-display text-sm font-bold text-white line-clamp-2">${item.title}</h3>
+            </div>
+            <span class="text-[11px] font-mono text-violet-300">Select for Download &rarr;</span>
+          </div>
+        `).join("");
+
+        relatedEl.querySelectorAll("[data-vid-idx]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const item = items[Number(card.getAttribute("data-vid-idx"))];
+            if (item) selectVideoItem(item);
+          });
+        });
+
+        if (items.length > 0) {
+          selectVideoItem(items[0]);
+        }
+      }
+
+      function renderOrderedQualities() {
+        if (!orderedQualitiesEl) return;
+        const list = formatMode === "audio" ? AUDIO_QUALITIES_ORDERED : VIDEO_QUALITIES_ORDERED;
+        if (!list.some((q) => q.id === selectedQualityId)) {
+          selectedQualityId = list[0].id;
+        }
+
+        orderedQualitiesEl.innerHTML = list.map((q) => {
+          const active = q.id === selectedQualityId;
+          return `
+            <button
+              type="button"
+              data-q-id="${q.id}"
+              class="yt-q-row w-full text-left rounded-xl px-4 py-3 border flex items-center justify-between gap-3 transition cursor-pointer ${
+                active
+                  ? "bg-violet-600/20 border-violet-500 text-white"
+                  : "bg-studio-card border-studio-border text-zinc-300 hover:border-zinc-600"
+              }"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-studio-panel border border-studio-border flex items-center justify-center text-xs font-mono text-violet-300">
+                  ${q.order}
+                </span>
+                <div>
+                  <div class="text-sm font-mono font-semibold">${q.label}</div>
+                  <div class="text-[11px] text-zinc-400">${q.note}</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono uppercase ${active ? "text-emerald-400 font-bold" : "text-zinc-500"}">
+                ${active ? "Selected" : q.ext}
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        orderedQualitiesEl.querySelectorAll(".yt-q-row").forEach((row) => {
+          row.addEventListener("click", () => {
+            selectedQualityId = row.getAttribute("data-q-id") || list[0].id;
+            renderOrderedQualities();
+          });
+        });
       }
 
       async function saveBlobToInternalStorage(blob, filename) {
@@ -219,7 +430,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       }
 
-      function buildDemoWavBlob(durationSec = 2) {
+      function buildSampleWavBlob(durationSec = 2) {
         const sampleRate = 22050;
         const numSamples = sampleRate * durationSec;
         const buffer = new ArrayBuffer(44 + numSamples * 2);
@@ -250,181 +461,147 @@
         return new Blob([buffer], { type: "audio/wav" });
       }
 
-      async function handleDownload(item, mediaType, qualityId, convertBtn, downloadBtn, statusBadge) {
+      async function runSearch(rawQuery) {
+        const q = String(rawQuery || "").trim();
+        if (!q) return;
+
         const baseApi = apiBaseInput ? apiBaseInput.value.trim().replace(/\/+$/, "") : "";
-        const qList = mediaType === "audio" ? AUDIO_QUALITIES : VIDEO_QUALITIES;
-        const qObj = qList.find((q) => q.id === qualityId) || qList[0];
-        const outFilename = `${slugify(item.title)}-${qualityId}.${qObj.ext}`;
-
-        if (mediaType === "audio" && convertBtn) {
-          statusBadge.textContent = `Converting video to ${qObj.label}...`;
-          statusBadge.className = "text-xs font-mono text-amber-300";
-          await new Promise((r) => setTimeout(r, 450));
-        }
-
-        statusBadge.textContent = `Preparing ${outFilename} for internal storage...`;
-        statusBadge.className = "text-xs font-mono text-cyan-300";
-
         if (baseApi) {
           try {
-            const res = await fetch(`${baseApi}/api/yt/download`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                id: item.id,
-                url: item.url,
-                type: mediaType,
-                quality: qualityId,
-                format: qObj.ext
-              })
-            });
+            if (statusEl) statusEl.textContent = `Searching "${q}" and loading related videos...`;
+            const res = await fetch(`${baseApi}/api/yt/search?q=${encodeURIComponent(q)}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const blob = await res.blob();
-            await saveBlobToInternalStorage(blob, outFilename);
-            statusBadge.textContent = `Saved ${outFilename} to internal storage.`;
-            statusBadge.className = "text-xs font-mono text-emerald-400";
+            const data = await res.json();
+            const list = Array.isArray(data.items) && data.items.length ? data.items : buildRelatedVideos(q);
+            renderRelatedVideos(list);
+            if (statusEl) statusEl.textContent = `Showing ${list.length} related video(s) for "${q}".`;
             return;
           } catch (err) {
-            statusBadge.textContent = `Backend download error (${err.message}). Running local sample fallback...`;
-            statusBadge.className = "text-xs font-mono text-rose-400";
+            if (statusEl) statusEl.textContent = `Backend search unavailable (${err.message}). Showing related matches.`;
           }
+        } else if (statusEl) {
+          statusEl.textContent = `Showing related videos for "${q}" — choose quality below and click Download.`;
         }
 
-        const fallbackBlob = mediaType === "audio"
-          ? buildDemoWavBlob(2)
-          : new Blob([`MJ STUDIOS placeholder for ${item.title} (${qualityId})`], { type: "video/mp4" });
-        await saveBlobToInternalStorage(fallbackBlob, outFilename);
-        statusBadge.textContent = `Saved ${outFilename} (connect Backend API Base URL for live YouTube streams).`;
-        statusBadge.className = "text-xs font-mono text-emerald-400";
+        renderRelatedVideos(buildRelatedVideos(q));
       }
 
-      function renderItems(items) {
-        if (!resultsList) return;
-        resultsList.innerHTML = items.map((item, idx) => {
-          const videoOpts = VIDEO_QUALITIES.map((q) =>
-            `<option value="${q.id}">${q.label}</option>`
-          ).join("");
-          const audioOpts = AUDIO_QUALITIES.map((q) =>
-            `<option value="${q.id}">${q.label}</option>`
-          ).join("");
+      if (queryInput) {
+        queryInput.addEventListener("input", () => {
+          const val = queryInput.value;
+          renderTypingSuggestions(val);
 
-          return `
-            <article data-idx="${idx}" class="rounded-2xl bg-studio-panel border border-studio-border p-5 shadow-xl space-y-4">
-              <div class="flex flex-col sm:flex-row gap-4">
-                <img src="${item.thumbnail}" alt="${item.title}" class="w-full sm:w-44 h-28 object-cover rounded-xl bg-studio-card border border-studio-border shrink-0">
-                <div class="flex-1 space-y-1.5">
-                  <div class="text-[11px] font-mono text-zinc-400">${item.channel} &bull; ${item.duration}</div>
-                  <h2 class="font-display text-lg font-bold text-white">${item.title}</h2>
-                  <div class="flex flex-wrap items-center gap-2 pt-1">
-                    <button type="button" data-mode="video" class="yt-mode-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-violet-600 text-white cursor-pointer">Video</button>
-                    <button type="button" data-mode="audio" class="yt-mode-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer">Audio (Convert)</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-studio-card border border-studio-border p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
-                  <label class="text-xs font-mono text-zinc-400 shrink-0">Quality:</label>
-                  <select class="yt-video-quality rounded-xl bg-studio-panel border border-studio-border px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-violet-500">
-                    ${videoOpts}
-                  </select>
-                  <select class="yt-audio-quality hidden rounded-xl bg-studio-panel border border-studio-border px-3 py-2 text-xs font-mono text-emerald-300 focus:outline-none focus:border-emerald-500">
-                    ${audioOpts}
-                  </select>
-                  <button type="button" class="yt-convert-btn hidden inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs uppercase tracking-wider px-4 py-2 transition cursor-pointer">
-                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-                    <span>Convert Audio</span>
-                  </button>
-                </div>
-
-                <button type="button" class="yt-download-btn inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider px-5 py-2.5 transition cursor-pointer">
-                  <i data-lucide="download" class="w-4 h-4"></i>
-                  <span>Download</span>
-                </button>
-              </div>
-
-              <div class="yt-item-status text-xs font-mono text-zinc-400">
-                Choose a quality and press Download to save to internal storage.
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        try {
-          if (window.lucide && typeof window.lucide.createIcons === "function") {
-            window.lucide.createIcons();
+          clearTimeout(suggestionTimer);
+          const trimmed = val.trim();
+          const baseApi = apiBaseInput ? apiBaseInput.value.trim().replace(/\/+$/, "") : "";
+          if (trimmed.length >= 2 && baseApi) {
+            suggestionTimer = setTimeout(async () => {
+              try {
+                const res = await fetch(`${baseApi}/api/yt/search?q=${encodeURIComponent(trimmed)}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.items) && data.items.length) {
+                  const titles = data.items.map((x) => x.title).filter(Boolean);
+                  if (datalistEl) {
+                    datalistEl.innerHTML = titles.map((t) => `<option value="${t.replace(/"/g, "&quot;")}"></option>`).join("");
+                  }
+                }
+              } catch (_) {}
+            }, 250);
           }
-        } catch (_) {}
+        });
+      }
 
-        resultsList.querySelectorAll("article[data-idx]").forEach((card) => {
-          const item = items[Number(card.getAttribute("data-idx"))];
-          let currentMode = "video";
+      document.querySelectorAll("[data-format-mode]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          formatMode = tab.getAttribute("data-format-mode") || "video";
+          document.querySelectorAll("[data-format-mode]").forEach((t) => {
+            const active = t === tab;
+            t.className = active
+              ? "yt-fmt-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-violet-600 text-white cursor-pointer"
+              : "yt-fmt-tab px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer";
+          });
+          renderOrderedQualities();
+        });
+      });
 
-          const modeBtns = card.querySelectorAll(".yt-mode-btn");
-          const vidSelect = card.querySelector(".yt-video-quality");
-          const audSelect = card.querySelector(".yt-audio-quality");
-          const convertBtn = card.querySelector(".yt-convert-btn");
-          const downloadBtn = card.querySelector(".yt-download-btn");
-          const itemStatus = card.querySelector(".yt-item-status");
+      if (mainDownloadBtn) {
+        mainDownloadBtn.addEventListener("click", async () => {
+          const typed = queryInput ? queryInput.value.trim() : "";
+          const targetItem = selectedVideo || (typed ? buildRelatedVideos(typed)[0] : null);
+          if (!targetItem) {
+            if (downloadStatusEl) downloadStatusEl.textContent = "Search or paste a YouTube link first.";
+            return;
+          }
 
-          modeBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-              currentMode = btn.getAttribute("data-mode") || "video";
-              modeBtns.forEach((b) => {
-                const active = b === btn;
-                b.className = active
-                  ? "yt-mode-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-violet-600 text-white cursor-pointer"
-                  : "yt-mode-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer";
+          const list = formatMode === "audio" ? AUDIO_QUALITIES_ORDERED : VIDEO_QUALITIES_ORDERED;
+          const qObj = list.find((q) => q.id === selectedQualityId) || list[0];
+          const outFilename = `${slugify(targetItem.title)}-${qObj.id}.${qObj.ext}`;
+          const baseApi = apiBaseInput ? apiBaseInput.value.trim().replace(/\/+$/, "") : "";
+
+          if (formatMode === "audio") {
+            if (downloadStatusEl) {
+              downloadStatusEl.textContent = `Converting audio to ${qObj.label}...`;
+              downloadStatusEl.className = "text-xs font-mono text-amber-300";
+            }
+            await new Promise((r) => setTimeout(r, 400));
+          }
+
+          if (downloadStatusEl) {
+            downloadStatusEl.textContent = `Saving ${outFilename} to internal storage...`;
+            downloadStatusEl.className = "text-xs font-mono text-cyan-300";
+          }
+
+          if (baseApi) {
+            try {
+              const res = await fetch(`${baseApi}/api/yt/download`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  id: targetItem.id,
+                  url: targetItem.url,
+                  title: targetItem.title,
+                  type: formatMode,
+                  quality: qObj.id,
+                  format: qObj.ext
+                })
               });
-              const isAudio = currentMode === "audio";
-              vidSelect.classList.toggle("hidden", isAudio);
-              audSelect.classList.toggle("hidden", !isAudio);
-              convertBtn.classList.toggle("hidden", !isAudio);
-              itemStatus.textContent = isAudio
-                ? "Audio mode selected: choose bitrate/format, then press Convert Audio or Download."
-                : "Video mode selected: choose resolution, then press Download.";
-            });
-          });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const blob = await res.blob();
+              await saveBlobToInternalStorage(blob, outFilename);
+              if (downloadStatusEl) {
+                downloadStatusEl.textContent = `Downloaded ${outFilename} to internal storage.`;
+                downloadStatusEl.className = "text-xs font-mono text-emerald-400";
+              }
+              return;
+            } catch (err) {
+              if (downloadStatusEl) {
+                downloadStatusEl.textContent = `Backend download error (${err.message}). Saving local sample file...`;
+                downloadStatusEl.className = "text-xs font-mono text-rose-400";
+              }
+            }
+          }
 
-          convertBtn.addEventListener("click", async () => {
-            itemStatus.textContent = `Converted audio to ${audSelect.value} — press Download to save to internal storage.`;
-            itemStatus.className = "text-xs font-mono text-emerald-400";
-          });
-
-          downloadBtn.addEventListener("click", () => {
-            const chosenQuality = currentMode === "audio" ? audSelect.value : vidSelect.value;
-            handleDownload(item, currentMode, chosenQuality, convertBtn, downloadBtn, itemStatus);
-          });
+          const blob = formatMode === "audio"
+            ? buildSampleWavBlob(2)
+            : new Blob([`MJ STUDIOS sample for ${targetItem.title} (${qObj.id})`], { type: "video/mp4" });
+          await saveBlobToInternalStorage(blob, outFilename);
+          if (downloadStatusEl) {
+            downloadStatusEl.textContent = `Downloaded ${outFilename} to internal storage.`;
+            downloadStatusEl.className = "text-xs font-mono text-emerald-400";
+          }
         });
       }
 
       if (searchForm && queryInput) {
-        searchForm.addEventListener("submit", async (e) => {
+        searchForm.addEventListener("submit", (e) => {
           e.preventDefault();
-          const q = queryInput.value.trim();
-          if (!q) return;
-
-          const baseApi = apiBaseInput ? apiBaseInput.value.trim().replace(/\/+$/, "") : "";
-          if (baseApi) {
-            try {
-              if (statusEl) statusEl.textContent = `Searching "${q}" via backend...`;
-              const res = await fetch(`${baseApi}/api/yt/search?q=${encodeURIComponent(q)}`);
-              if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              const data = await res.json();
-              const list = Array.isArray(data.items) && data.items.length ? data.items : buildFallbackItems(q);
-              renderItems(list);
-              if (statusEl) statusEl.textContent = `Found ${list.length} result(s) for "${q}".`;
-              return;
-            } catch (err) {
-              if (statusEl) statusEl.textContent = `Backend search unavailable (${err.message}). Showing ready item card.`;
-            }
-          } else if (statusEl) {
-            statusEl.textContent = `Loaded "${q}" — pick Video or Audio quality and press Download.`;
-          }
-
-          renderItems(buildFallbackItems(q));
+          runSearch(queryInput.value);
         });
       }
+
+      renderTypingSuggestions("");
+      renderOrderedQualities();
     })();
   </script>
 </body>

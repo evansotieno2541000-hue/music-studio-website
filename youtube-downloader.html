@@ -63,7 +63,7 @@
           Youtube Downloader
         </h1>
         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-          Type to get suggestions, browse related videos, pick ordered video or audio quality, and download to internal storage.
+          Search any video, beat, or song, explore related searches, pick ordered video or audio qualities, and download to internal storage.
         </p>
       </div>
 
@@ -80,8 +80,23 @@
       </div>
     </section>
 
-    <!-- Search / Paste Link + Live Typing Suggestions -->
+    <!-- Search, Type Filter & Live Suggestions -->
     <section class="rounded-2xl bg-studio-panel border border-studio-border p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-search-cat="all" class="yt-cat-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-violet-600 text-white cursor-pointer">
+          All (Videos, Beats &amp; Songs)
+        </button>
+        <button type="button" data-search-cat="video" class="yt-cat-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer">
+          Videos
+        </button>
+        <button type="button" data-search-cat="beat" class="yt-cat-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer">
+          Beats
+        </button>
+        <button type="button" data-search-cat="song" class="yt-cat-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer">
+          Songs
+        </button>
+      </div>
+
       <form id="yt-search-form" class="flex flex-col sm:flex-row gap-3">
         <input
           id="yt-query-input"
@@ -89,7 +104,7 @@
           list="yt-suggestions-datalist"
           autocomplete="off"
           required
-          placeholder="Search a song/video or paste a YouTube link..."
+          placeholder="Search any video, beat, or song—or paste a YouTube link..."
           class="flex-1 rounded-xl bg-studio-card border border-studio-border px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500"
         >
         <datalist id="yt-suggestions-datalist"></datalist>
@@ -102,25 +117,33 @@
         </button>
       </form>
 
-      <!-- Instant Typing Suggestion Pills -->
+      <!-- Suggestions While Typing -->
       <div class="space-y-1.5">
         <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
-          Suggestions While Typing
+          Typing Suggestions
         </div>
         <div id="yt-typing-suggestions" class="flex flex-wrap gap-2"></div>
       </div>
 
+      <!-- Different Related Searches -->
+      <div class="space-y-1.5 pt-2 border-t border-studio-border/80">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">
+          Related Searches
+        </div>
+        <div id="yt-related-searches" class="flex flex-wrap gap-2"></div>
+      </div>
+
       <div id="yt-status" class="text-xs font-mono text-cyan-300">
-        Start typing for suggestions or search to load related videos and ordered qualities.
+        Search any video, beat, or song to view related matches and ordered qualities.
       </div>
     </section>
 
-    <!-- Related Videos Section -->
+    <!-- Related Videos / Beats / Songs Results -->
     <section class="rounded-2xl bg-studio-panel border border-studio-border p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">SEARCH MATCHES</span>
-          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Related Videos</h2>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">SEARCH RESULTS</span>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Related Videos, Beats &amp; Songs</h2>
         </div>
         <span id="yt-active-title" class="text-xs font-mono text-zinc-400 truncate max-w-64">Selected: None</span>
       </div>
@@ -128,7 +151,7 @@
       <div id="yt-related-videos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Ordered Quality & Download Section (Aligned Down Below Search & Related Videos) -->
+    <!-- Ordered Quality & Download Section (Aligned Down Below Search & Results) -->
     <section class="rounded-2xl bg-studio-panel border border-studio-border p-5 sm:p-6 shadow-xl space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-studio-border pb-4">
         <div>
@@ -151,7 +174,7 @@
 
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-studio-border">
         <div id="yt-download-status" class="text-xs font-mono text-zinc-400">
-          Pick a video or audio quality above and press Download.
+          Select a video or audio quality above and press Download.
         </div>
 
         <button
@@ -185,6 +208,7 @@
       const queryInput = document.getElementById("yt-query-input");
       const datalistEl = document.getElementById("yt-suggestions-datalist");
       const typingSugEl = document.getElementById("yt-typing-suggestions");
+      const relatedSearchesEl = document.getElementById("yt-related-searches");
       const statusEl = document.getElementById("yt-status");
       const relatedEl = document.getElementById("yt-related-videos");
       const activeTitleEl = document.getElementById("yt-active-title");
@@ -192,29 +216,31 @@
       const downloadStatusEl = document.getElementById("yt-download-status");
       const mainDownloadBtn = document.getElementById("yt-main-download-btn");
 
-      const BASE_SUGGESTIONS = [
-        "Amapiano beat instrumental",
-        "Afrobeats studio mix",
-        "Lo-fi hip hop beat 90 BPM",
-        "Kenyan gengetone freestyle beat",
-        "Vocal mixing tutorial",
-        "Mastering chain guide"
+      const GENERAL_SUGGESTIONS = [
+        "Afrobeats type beat 112 BPM",
+        "Amapiano log drum instrumental",
+        "Trending songs official audio",
+        "Hip hop boom bap beat",
+        "Acoustic guitar song cover",
+        "Live DJ mix & studio session"
       ];
 
       const VIDEO_QUALITIES_ORDERED = [
         { order: 1, id: "1080p", label: "1080p Full HD", ext: "mp4", note: "Highest video resolution" },
-        { order: 2, id: "720p", label: "720p HD", ext: "mp4", note: "Balanced HD quality" },
-        { order: 3, id: "480p", label: "480p Standard", ext: "mp4", note: "Smaller file size" },
-        { order: 4, id: "360p", label: "360p Mobile", ext: "mp4", note: "Fastest data-light download" }
+        { order: 2, id: "720p", label: "720p HD", ext: "mp4", note: "Balanced HD video" },
+        { order: 3, id: "480p", label: "480p Standard", ext: "mp4", note: "Compact file size" },
+        { order: 4, id: "360p", label: "360p Low Data", ext: "mp4", note: "Fast lightweight download" }
       ];
 
       const AUDIO_QUALITIES_ORDERED = [
-        { order: 1, id: "320k", label: "320 kbps MP3", ext: "mp3", note: "Converted high-bitrate audio" },
-        { order: 2, id: "192k", label: "192 kbps MP3", ext: "mp3", note: "Converted studio audio" },
-        { order: 3, id: "128k", label: "128 kbps MP3", ext: "mp3", note: "Converted compact audio" },
-        { order: 4, id: "wav", label: "WAV Uncompressed", ext: "wav", note: "Converted lossless PCM audio" }
+        { order: 1, id: "320k", label: "320 kbps High Quality MP3", ext: "mp3", note: "Converted high-bitrate song/beat audio" },
+        { order: 2, id: "256k", label: "256 kbps Studio M4A", ext: "m4a", note: "Converted crisp AAC audio stream" },
+        { order: 3, id: "192k", label: "192 kbps Standard MP3", ext: "mp3", note: "Converted balanced audio" },
+        { order: 4, id: "128k", label: "128 kbps Compact MP3", ext: "mp3", note: "Converted small-size audio" },
+        { order: 5, id: "wav", label: "WAV Uncompressed PCM", ext: "wav", note: "Converted lossless studio audio" }
       ];
 
+      let searchCategory = "all";
       let formatMode = "video";
       let selectedQualityId = "1080p";
       let selectedVideo = null;
@@ -247,22 +273,35 @@
           .replace(/^-+|-+$/g, "") || "mj-studios-media";
       }
 
-      function renderTypingSuggestions(typedText) {
-        const q = String(typedText || "").trim().toLowerCase();
-        const matches = q
-          ? [
-              ...BASE_SUGGESTIONS.filter((s) => s.toLowerCase().includes(q)),
-              `${typedText.trim()} official audio`,
-              `${typedText.trim()} instrumental`
-            ].slice(0, 6)
-          : BASE_SUGGESTIONS.slice(0, 6);
+      function buildEffectiveQuery(raw) {
+        const clean = String(raw || "").trim();
+        if (!clean || /^https?:\/\//i.test(clean)) return clean;
+        const lower = clean.toLowerCase();
+        if (searchCategory === "beat" && !lower.includes("beat") && !lower.includes("instrumental")) {
+          return `${clean} beat instrumental`;
+        }
+        if (searchCategory === "song" && !lower.includes("song") && !lower.includes("audio") && !lower.includes("lyrics")) {
+          return `${clean} song official audio`;
+        }
+        return clean;
+      }
+
+      function renderTypingSuggestions(typedText, liveTitles = []) {
+        const q = String(typedText || "").trim();
+        const lower = q.toLowerCase();
+        const combined = [
+          ...liveTitles,
+          ...GENERAL_SUGGESTIONS.filter((s) => !lower || s.toLowerCase().includes(lower)),
+          ...(q ? [`${q} beat`, `${q} song`, `${q} official video`] : [])
+        ];
+        const unique = [...new Set(combined)].slice(0, 6);
 
         if (datalistEl) {
-          datalistEl.innerHTML = matches.map((s) => `<option value="${s.replace(/"/g, "&quot;")}"></option>`).join("");
+          datalistEl.innerHTML = unique.map((s) => `<option value="${s.replace(/"/g, "&quot;")}"></option>`).join("");
         }
 
         if (typingSugEl) {
-          typingSugEl.innerHTML = matches.map((s) => `
+          typingSugEl.innerHTML = unique.map((s) => `
             <button
               type="button"
               data-sug="${s.replace(/"/g, "&quot;")}"
@@ -282,31 +321,66 @@
         }
       }
 
-      function buildRelatedVideos(rawQuery) {
+      function renderRelatedSearches(rawQuery) {
+        if (!relatedSearchesEl) return;
+        const base = (String(rawQuery || "").trim() || "Afrobeats").replace(/^https?:\/\/\S+$/i, "YouTube Track");
+        const relatedList = [
+          `${base} official video`,
+          `${base} type beat`,
+          `${base} full song audio`,
+          `${base} instrumental`,
+          `${base} acoustic / remix`,
+          `${base} live performance`
+        ];
+
+        relatedSearchesEl.innerHTML = relatedList.map((rel) => `
+          <button
+            type="button"
+            data-rel="${rel.replace(/"/g, "&quot;")}"
+            class="yt-rel-chip px-3 py-1 rounded-xl text-xs font-mono bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 border border-cyan-500/30 transition cursor-pointer"
+          >
+            ${rel}
+          </button>
+        `).join("");
+
+        relatedSearchesEl.querySelectorAll(".yt-rel-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-rel") || "";
+            if (queryInput) queryInput.value = val;
+            runSearch(val);
+          });
+        });
+      }
+
+      function buildFallbackResults(rawQuery) {
         const vidId = extractYouTubeId(rawQuery) || "dQw4w9WgXcQ";
-        const baseTitle = extractYouTubeId(rawQuery) ? `YouTube Track (${vidId})` : rawQuery.trim();
+        const baseTitle = extractYouTubeId(rawQuery) ? `YouTube Media (${vidId})` : String(rawQuery || "Studio Track").trim();
+
         return [
           {
-            id: vidId,
-            title: baseTitle,
-            channel: "Primary Match",
-            duration: "03:45",
+            id: `${vidId}-1`,
+            kind: "VIDEO",
+            title: `${baseTitle} — Official Video`,
+            channel: "Video Channel",
+            duration: "03:42",
             thumbnail: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
             url: `https://www.youtube.com/watch?v=${vidId}`
           },
           {
-            id: `${vidId}-rel1`,
-            title: `${baseTitle} (Official Instrumental)`,
-            channel: "Related Beat Channel",
-            duration: "03:20",
+            id: `${vidId}-2`,
+            kind: "BEAT",
+            title: `${baseTitle} — Type Beat Instrumental`,
+            channel: "Beat Producer",
+            duration: "03:15",
             thumbnail: `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg`,
             url: `https://www.youtube.com/watch?v=${vidId}`
           },
           {
-            id: `${vidId}-rel2`,
-            title: `${baseTitle} (Studio Session / Remix)`,
-            channel: "Related Studio Mix",
-            duration: "04:12",
+            id: `${vidId}-3`,
+            kind: "SONG",
+            title: `${baseTitle} — Full Song Audio`,
+            channel: "Artist & Audio Release",
+            duration: "04:05",
             thumbnail: `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg`,
             url: `https://www.youtube.com/watch?v=${vidId}`
           }
@@ -318,7 +392,7 @@
         if (activeTitleEl) {
           activeTitleEl.textContent = `Selected: ${item.title}`;
         }
-        relatedEl.querySelectorAll("[data-vid-idx]").forEach((card) => {
+        relatedEl.querySelectorAll("[data-vid-id]").forEach((card) => {
           const isSel = card.getAttribute("data-vid-id") === item.id;
           card.className = isSel
             ? "rounded-xl bg-studio-card border-2 border-violet-500 p-3 flex flex-col justify-between gap-3 cursor-pointer transition"
@@ -328,20 +402,27 @@
 
       function renderRelatedVideos(items) {
         if (!relatedEl) return;
-        relatedEl.innerHTML = items.map((item, idx) => `
-          <div
-            data-vid-idx="${idx}"
-            data-vid-id="${item.id}"
-            class="rounded-xl bg-studio-card border border-studio-border hover:border-zinc-600 p-3 flex flex-col justify-between gap-3 cursor-pointer transition"
-          >
-            <div class="space-y-2">
-              <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-32 object-cover rounded-lg bg-studio-bg border border-studio-border">
-              <div class="text-[11px] font-mono text-zinc-400">${item.channel} &bull; ${item.duration}</div>
-              <h3 class="font-display text-sm font-bold text-white line-clamp-2">${item.title}</h3>
+        relatedEl.innerHTML = items.map((item, idx) => {
+          const badge = item.kind || "MEDIA";
+          return `
+            <div
+              data-vid-idx="${idx}"
+              data-vid-id="${item.id}"
+              class="rounded-xl bg-studio-card border border-studio-border hover:border-zinc-600 p-3 flex flex-col justify-between gap-3 cursor-pointer transition"
+            >
+              <div class="space-y-2">
+                <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-32 object-cover rounded-lg bg-studio-bg border border-studio-border">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                  <span class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30">${badge}</span>
+                  <span class="text-zinc-400">${item.duration}</span>
+                </div>
+                <div class="text-[11px] font-mono text-zinc-400 truncate">${item.channel}</div>
+                <h3 class="font-display text-sm font-bold text-white line-clamp-2">${item.title}</h3>
+              </div>
+              <span class="text-[11px] font-mono text-violet-300">Select Quality Below &rarr;</span>
             </div>
-            <span class="text-[11px] font-mono text-violet-300">Select for Download &rarr;</span>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
         relatedEl.querySelectorAll("[data-vid-idx]").forEach((card) => {
           card.addEventListener("click", () => {
@@ -402,14 +483,15 @@
         if (typeof window.showSaveFilePicker === "function") {
           try {
             const ext = filename.split(".").pop() || "mp4";
+            const acceptMap = ext === "mp4"
+              ? { "video/mp4": [".mp4"] }
+              : ext === "wav"
+                ? { "audio/wav": [".wav"] }
+                : { "audio/*": [`.${ext}`] };
+
             const handle = await window.showSaveFilePicker({
               suggestedName: filename,
-              types: [{
-                description: "Media File",
-                accept: ext === "mp3" || ext === "wav"
-                  ? { "audio/*": [`.${ext}`] }
-                  : { "video/mp4": [".mp4"] }
-              }]
+              types: [{ description: "MJ STUDIOS Media", accept: acceptMap }]
             });
             const writable = await handle.createWritable();
             await writable.write(blob);
@@ -462,34 +544,53 @@
       }
 
       async function runSearch(rawQuery) {
-        const q = String(rawQuery || "").trim();
-        if (!q) return;
+        const clean = String(rawQuery || "").trim();
+        if (!clean) return;
 
+        renderRelatedSearches(clean);
+        const effectiveQ = buildEffectiveQuery(clean);
         const baseApi = apiBaseInput ? apiBaseInput.value.trim().replace(/\/+$/, "") : "";
+
         if (baseApi) {
           try {
-            if (statusEl) statusEl.textContent = `Searching "${q}" and loading related videos...`;
-            const res = await fetch(`${baseApi}/api/yt/search?q=${encodeURIComponent(q)}`);
+            if (statusEl) statusEl.textContent = `Searching "${effectiveQ}"...`;
+            const res = await fetch(`${baseApi}/api/yt/search?q=${encodeURIComponent(effectiveQ)}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
-            const list = Array.isArray(data.items) && data.items.length ? data.items : buildRelatedVideos(q);
+            const list = Array.isArray(data.items) && data.items.length ? data.items : buildFallbackResults(clean);
             renderRelatedVideos(list);
-            if (statusEl) statusEl.textContent = `Showing ${list.length} related video(s) for "${q}".`;
+            if (statusEl) statusEl.textContent = `Found ${list.length} match(es) for "${clean}".`;
             return;
           } catch (err) {
-            if (statusEl) statusEl.textContent = `Backend search unavailable (${err.message}). Showing related matches.`;
+            if (statusEl) statusEl.textContent = `Backend search unavailable (${err.message}). Showing general matches.`;
           }
         } else if (statusEl) {
-          statusEl.textContent = `Showing related videos for "${q}" — choose quality below and click Download.`;
+          statusEl.textContent = `Showing general matches for "${clean}" — select a quality below and press Download.`;
         }
 
-        renderRelatedVideos(buildRelatedVideos(q));
+        renderRelatedVideos(buildFallbackResults(clean));
       }
+
+      document.querySelectorAll("[data-search-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          searchCategory = btn.getAttribute("data-search-cat") || "all";
+          document.querySelectorAll("[data-search-cat]").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "yt-cat-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-violet-600 text-white cursor-pointer"
+              : "yt-cat-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-studio-card text-zinc-300 border border-studio-border hover:bg-zinc-800 cursor-pointer";
+          });
+          if (queryInput && queryInput.value.trim()) {
+            runSearch(queryInput.value.trim());
+          }
+        });
+      });
 
       if (queryInput) {
         queryInput.addEventListener("input", () => {
           const val = queryInput.value;
           renderTypingSuggestions(val);
+          renderRelatedSearches(val);
 
           clearTimeout(suggestionTimer);
           const trimmed = val.trim();
@@ -502,9 +603,7 @@
                 const data = await res.json();
                 if (Array.isArray(data.items) && data.items.length) {
                   const titles = data.items.map((x) => x.title).filter(Boolean);
-                  if (datalistEl) {
-                    datalistEl.innerHTML = titles.map((t) => `<option value="${t.replace(/"/g, "&quot;")}"></option>`).join("");
-                  }
+                  renderTypingSuggestions(trimmed, titles);
                 }
               } catch (_) {}
             }, 250);
@@ -528,9 +627,9 @@
       if (mainDownloadBtn) {
         mainDownloadBtn.addEventListener("click", async () => {
           const typed = queryInput ? queryInput.value.trim() : "";
-          const targetItem = selectedVideo || (typed ? buildRelatedVideos(typed)[0] : null);
+          const targetItem = selectedVideo || (typed ? buildFallbackResults(typed)[0] : null);
           if (!targetItem) {
-            if (downloadStatusEl) downloadStatusEl.textContent = "Search or paste a YouTube link first.";
+            if (downloadStatusEl) downloadStatusEl.textContent = "Search a video, beat, or song—or paste a YouTube link first.";
             return;
           }
 
@@ -601,6 +700,7 @@
       }
 
       renderTypingSuggestions("");
+      renderRelatedSearches("Afrobeats & Beats");
       renderOrderedQualities();
     })();
   </script>

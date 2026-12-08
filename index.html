@@ -37,6 +37,9 @@
     body.medium-light-bg {
       background-color: #cbd5e1;
       color: #0f172a;
+      background-image:
+        linear-gradient(180deg, rgba(226, 232, 240, 0.72) 0%, rgba(203, 213, 225, 0.82) 100%),
+        url("https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1920&q=80");
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -224,68 +227,338 @@
       </form>
     </section>
 
-    <!-- Official Studio Sponsors Section (With Pictures) -->
-    <section class="rounded-3xl bg-white/85 border border-slate-300/90 p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-300/80 pb-4">
+    <!-- Official Studio Sponsors Profile & YouTube Showcase -->
+    <section id="sponsors-section" class="rounded-3xl bg-white/85 border border-slate-300/90 p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-300/80 pb-4">
         <div>
           <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-violet-800 font-semibold">
             <i data-lucide="award" class="w-4 h-4 text-violet-700"></i>
-            OFFICIAL PARTNERS &amp; SPONSORS
+            OFFICIAL PARTNERS &amp; SPONSORS PROFILE
           </div>
           <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-            Powered With Our Sponsors
+            Coca-Cola, SportPesa &amp; Spotify — Profiles &amp; YouTube Videos
           </h2>
         </div>
-        <p class="text-xs font-mono text-slate-600">
-          Supporting local talent &amp; studio sessions at MJ STUDIOS
-        </p>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <button type="button" data-sponsor-filter="all" class="sponsor-filter-btn px-3 py-1.5 rounded-xl bg-slate-900 text-white font-semibold cursor-pointer">
+            All Sponsors (3)
+          </button>
+          <button type="button" data-sponsor-filter="cocacola" class="sponsor-filter-btn px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 font-semibold cursor-pointer">
+            Coca-Cola
+          </button>
+          <button type="button" data-sponsor-filter="sportpesa" class="sponsor-filter-btn px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-300 font-semibold cursor-pointer">
+            SportPesa
+          </button>
+          <button type="button" data-sponsor-filter="spotify" class="sponsor-filter-btn px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 font-semibold cursor-pointer">
+            Spotify
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Spotify -->
-        <div class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-emerald-500/40 shadow-md flex flex-col">
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl2Ylv1LnVhHix3R_EpBuf_ZM7V5yW6dD2HdK5Yh_OOoEVptAJ6gQo-izffiM_LLkjCbKDVkk-krNCtPo"
-            alt="Spotify music streaming visual"
-            class="w-full h-36 object-cover"
-          >
-          <div class="p-5 flex items-center justify-between gap-3 flex-1">
-            <div class="space-y-1">
-              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
-                STREAMING PARTNER
-              </span>
-              <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Spotify</h3>
-              <p class="text-xs text-zinc-400">Global music distribution &amp; artist playlists.</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-              <i data-lucide="disc-3" class="w-5 h-5 text-emerald-400"></i>
-            </div>
-          </div>
-        </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <!-- Coca-Cola -->
-        <div class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-rose-500/40 shadow-md flex flex-col">
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoV_TOPQJhpls3osTuLX_omfU7fc_u7xpFH9CXsQCovP-jr4LnZT0cg1M1AJCDHwCi1FCk6msBmDFdCxE"
-            alt="Coca-Cola refreshment visual"
-            class="w-full h-36 object-cover"
-          >
-          <div class="p-5 flex items-center justify-between gap-3 flex-1">
-            <div class="space-y-1">
-              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">
+        <!-- Coca-Cola Sponsor Profile -->
+        <article data-sponsor-card="cocacola" class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-rose-500/40 shadow-lg flex flex-col">
+          <div class="relative h-36 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=80"
+              alt="Coca-Cola refreshment visual"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded bg-rose-600 text-white font-bold">
                 REFRESHMENT PARTNER
               </span>
-              <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Coca-Cola</h3>
-              <p class="text-xs text-zinc-400">Fueling late-night studio sessions &amp; live showcases.</p>
-            </div>
-            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
-              <i data-lucide="flame" class="w-5 h-5 text-rose-400"></i>
+              <span class="text-[11px] font-mono text-rose-200">@Coca-Cola</span>
             </div>
           </div>
-        </div>
 
-        <!-- SportPesa -->
-        <div class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-sky-500/40 shadow-md flex flex-col">
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQScenKZvdfcuN_iigM1dIrEwbafpSaE0A6l_PFVCEou71fg_XSlbUmxyAIRFBPUFqogXvJZwxn_CH3rA"
-            alt="Illuminated football stadium partner visual
+          <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Coca-Cola</h3>
+                  <p class="text-[11px] font-mono text-rose-300">Coke Studio &amp; Live Culture</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="flame" class="w-5 h-5 text-rose-400"></i>
+                </div>
+              </div>
+
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Fueling late-night studio sessions, live artist showcases, and global Coke Studio collaborations.
+              </p>
+
+              <!-- Coca-Cola YouTube Video -->
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                  <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                  <span>Official YouTube Showcase</span>
+                </div>
+                <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-zinc-800">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed?listType=user_uploads&list=cocacola"
+                    title="Coca-Cola YouTube Videos"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-zinc-400">Partner Profile</span>
+              <a href="https://www.youtube.com/user/cocacola" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-semibold">
+                <span>Open YouTube Channel</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SportPesa Sponsor Profile -->
+        <article data-sponsor-card="sportpesa" class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-sky-500/40 shadow-lg flex flex-col">
+          <div class="relative h-36 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80"
+              alt="Illuminated football stadium partner visual"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded bg-sky-600 text-white font-bold">
+                SPORTS &amp; LIVE PARTNER
+              </span>
+              <span class="text-[11px] font-mono text-sky-200">@sportpesa</span>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-xl font-extrabold tracking-tight text-white">SportPesa</h3>
+                  <p class="text-[11px] font-mono text-sky-300">Stadium Energy &amp; Matchday Anthems</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="trophy" class="w-5 h-5 text-sky-400"></i>
+                </div>
+              </div>
+
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Backing Kenyan sports culture, stadium anthems, fan tournaments, and live entertainment events.
+              </p>
+
+              <!-- SportPesa YouTube Video -->
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                  <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                  <span>Official YouTube Showcase</span>
+                </div>
+                <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-zinc-800">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed/ErgsxRDKQ0k"
+                    title="SportPesa YouTube Video"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-zinc-400">Partner Profile</span>
+              <a href="https://www.youtube.com/@sportpesa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 font-semibold">
+                <span>Open YouTube Channel</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotify Sponsor Profile -->
+        <article data-sponsor-card="spotify" class="rounded-2xl overflow-hidden bg-slate-950 text-white border border-emerald-500/40 shadow-lg flex flex-col">
+          <div class="relative h-36 w-full overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=900&q=80"
+              alt="Spotify music streaming visual"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+              <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded bg-emerald-600 text-white font-bold">
+                STREAMING PARTNER
+              </span>
+              <span class="text-[11px] font-mono text-emerald-200">@Spotify</span>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-xl font-extrabold tracking-tight text-white">Spotify</h3>
+                  <p class="text-[11px] font-mono text-emerald-300">Global Distribution &amp; Playlists</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="disc-3" class="w-5 h-5 text-emerald-400"></i>
+                </div>
+              </div>
+
+              <p class="text-xs text-zinc-300 leading-relaxed">
+                Global music streaming, editorial playlists, artist spotlights, and Billions Club live sessions.
+              </p>
+
+              <!-- Spotify YouTube Video -->
+              <div class="space-y-1.5">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                  <span>Official YouTube Showcase</span>
+                </div>
+                <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-zinc-800">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed?listType=user_uploads&list=spotify"
+                    title="Spotify YouTube Videos"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-mono">
+              <span class="text-zinc-400">Partner Profile</span>
+              <a href="https://www.youtube.com/user/spotify/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+                <span>Open YouTube Channel</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (_) {}
+
+      // 1. Background Picture Loader (checks local studio pictures first, keeps fallback studio image otherwise)
+      const localBackgroundCandidates = [
+        "studio-background.jpg",
+        "studio-background.png",
+        "studio-background.webp",
+        "studio-background.jpeg",
+        "assets/studio-background.jpg",
+        "assets/studio-background.png",
+        "images/studio-background.jpg"
+      ];
+
+      (function checkLocalBackground(index) {
+        if (index >= localBackgroundCandidates.length) return;
+        const path = localBackgroundCandidates[index];
+        const probe = new Image();
+        probe.onload = function () {
+          document.body.style.backgroundImage =
+            'linear-gradient(180deg, rgba(226, 232, 240, 0.72) 0%, rgba(203, 213, 225, 0.82) 100%), url("' + path + '")';
+        };
+        probe.onerror = function () {
+          checkLocalBackground(index + 1);
+        };
+        probe.src = path;
+      })(0);
+
+      // 2. Project Count Badge
+      try {
+        const projects = JSON.parse(localStorage.getItem("mj_studios_projects_v1") || "[]");
+        const countEl = document.getElementById("home-project-count");
+        if (countEl && Array.isArray(projects)) {
+          countEl.textContent = String(projects.length);
+        }
+      } catch (_) {}
+
+      // 3. Sponsor Profile Filter Tabs
+      const filterBtns = document.querySelectorAll(".sponsor-filter-btn");
+      const sponsorCards = document.querySelectorAll("[data-sponsor-card]");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-sponsor-filter") || "all";
+
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("bg-slate-900", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("bg-white", !active);
+          });
+
+          sponsorCards.forEach((card) => {
+            const name = card.getAttribute("data-sponsor-card");
+            card.classList.toggle("hidden", target !== "all" && name !== target);
+          });
+        });
+      });
+
+      // 4. Quick mj AI Home Assistant
+      const homeAiForm = document.getElementById("home-ai-form");
+      const homeAiInput = document.getElementById("home-ai-input");
+      const homeAiFeed = document.getElementById("home-ai-feed");
+
+      function appendHomeMessage(sender, text, isUser) {
+        if (!homeAiFeed) return;
+        const div = document.createElement("div");
+        div.className = "text-xs leading-relaxed p-2.5 rounded-xl " + (isUser ? "bg-violet-600/10 text-slate-900 border border-violet-300" : "bg-white text-slate-800 border border-slate-200");
+        div.innerHTML = `<strong class="${isUser ? "text-slate-900" : "text-violet-700"}">${sender}:</strong> ${text}`;
+        homeAiFeed.appendChild(div);
+        homeAiFeed.scrollTop = homeAiFeed.scrollHeight;
+      }
+
+      function generateHomeAiReply(prompt) {
+        const q = prompt.toLowerCase();
+        if (q.includes("beat") || q.includes("bpm") || q.includes("amapiano") || q.includes("afrobeat") || q.includes("drill")) {
+          return 'Beat blueprint ready: Set tempo to <strong>112–118 BPM</strong>, layer a syncopated rimshot on steps 3, 7, 11, and 15, add a warm log-drum or 808 bassline on root-fifth intervals, and open <a href="beat-creator.html" class="text-violet-700 underline font-semibold">Beat Creator</a> to sequence it live.';
+        }
+        const nums = prompt.match(/-?\d+(\.\d+)?/g);
+        if (nums && nums.length >= 2 && (q.includes("analy") || q.includes("sum") || q.includes("avg") || q.includes("average") || nums.length >= 3)) {
+          const vals = nums.map(Number);
+          const sum = vals.reduce((a, b) => a + b, 0);
+          const avg = sum / vals.length;
+          return `Analysis of ${vals.length} values (${vals.join(", ")}): <strong>Sum = ${sum.toFixed(2)}</strong>, <strong>Mean = ${avg.toFixed(2)}</strong>, Min = ${Math.min(...vals)}, Max = ${Math.max(...vals)}.`;
+        }
+        return 'Got it! For full beat generation, step-by-step quiz solving, or deep lyric/data analysis, click <a href="mj-ai.html" class="text-violet-700 underline font-semibold">Open Full mj AI Workspace</a> or head to <a href="audio-editor.html" class="text-amber-700 underline font-semibold">Audio Editor &amp; SMS</a>.';
+      }
+
+      if (homeAiForm && homeAiInput) {
+        homeAiForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = homeAiInput.value.trim();
+          if (!val) return;
+          appendHomeMessage("You", val.replace(/</g, "&lt;"), true);
+          homeAiInput.value = "";
+          setTimeout(() => {
+            appendHomeMessage("mj AI", generateHomeAiReply(val), false);
+          }, 180);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

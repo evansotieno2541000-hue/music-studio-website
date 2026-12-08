@@ -62,4 +62,559 @@
       height: 16px;
       border-radius: 50%;
       background: #8b5cf6;
-      border: 2px solid #f4f4f
+      border: 2px solid #f4f4f5;
+      cursor: pointer;
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      border: 2px solid #f4f4f5;
+      cursor: pointer;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="mixing" class="antialiased selection:bg-violet-500/30 selection:text-violet-200 flex flex-col">
+
+  <!-- Shared Header (hydrated by site.js) -->
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 sm:space-y-8">
+
+    <!-- Header & Transport -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-studio-border">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-300 text-xs font-mono uppercase tracking-widest mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          03 / MIXING CONSOLE
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
+          Mixing Studio
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+          Load stems or saved clips, balance volume and pan, shape low/mid/high EQ, mute or solo channels, and bounce a WAV mix.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="mix-play-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition cursor-pointer">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span id="mix-play-label">Play Mix</span>
+        </button>
+
+        <button id="mix-stop-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition cursor-pointer">
+          <i data-lucide="square" class="w-4 h-4"></i>
+          <span>Stop</span>
+        </button>
+
+        <button id="mix-bounce-btn" type="button" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Bounce WAV</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Status & Master Bus -->
+    <section class="rounded-2xl bg-studio-panel border border-studio-border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">Console Status</div>
+        <div id="mix-status" class="text-xs sm:text-sm font-mono text-cyan-300">
+          Load audio files or pick saved editor clips on any channel to start mixing.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <div class="w-44 space-y-1">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-zinc-400">MASTER GAIN</span>
+            <span id="master-gain-val" class="text-emerald-300">100%</span>
+          </div>
+          <input id="master-gain" type="range" min="0" max="150" step="1" value="100" class="w-full studio-slider">
+        </div>
+
+        <div class="space-y-1 min-w-28">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-zinc-400">LEVEL</span>
+            <span id="master-meter-db" class="text-zinc-300">-inf dB</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-studio-card border border-studio-border overflow-hidden">
+            <div id="master-meter-bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-75"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Channel Strips Grid -->
+    <section id="mixer-channels" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"></section>
+
+    <!-- Bounced Mix Output -->
+    <section id="mix-output-panel" class="hidden rounded-2xl bg-studio-panel border border-studio-border p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Bounced Mixdown Ready</span>
+        <a id="mix-download-link" download="mj-studios-mix.wav" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-semibold px-3.5 py-2 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Save WAV File</span>
+        </a>
+      </div>
+      <audio id="mix-audio-player" controls playsinline class="w-full h-10"></audio>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer (hydrated by site.js) -->
+  <div id="site-footer"></div>
+
+  <script src="site.js"></script>
+  <script>
+    (function () {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (_) {}
+
+      const SAVED_CLIPS_KEY = "mj_studios_editor_library_v1";
+      const PROJECTS_KEY = "mj_studios_projects_v1";
+
+      const CHANNEL_DEFS = [
+        { id: "ch1", name: "Beat / Drums", accent: "text-violet-400" },
+        { id: "ch2", name: "Lead Vocal", accent: "text-cyan-400" },
+        { id: "ch3", name: "Bass / Synth", accent: "text-emerald-400" },
+        { id: "ch4", name: "Ad-Libs / FX", accent: "text-amber-400" }
+      ];
+
+      const channelsEl = document.getElementById("mixer-channels");
+      const mixStatus = document.getElementById("mix-status");
+      const mixPlayBtn = document.getElementById("mix-play-btn");
+      const mixPlayLabel = document.getElementById("mix-play-label");
+      const mixStopBtn = document.getElementById("mix-stop-btn");
+      const mixBounceBtn = document.getElementById("mix-bounce-btn");
+      const masterGainInput = document.getElementById("master-gain");
+      const masterGainVal = document.getElementById("master-gain-val");
+      const masterMeterBar = document.getElementById("master-meter-bar");
+      const masterMeterDb = document.getElementById("master-meter-db");
+      const mixOutputPanel = document.getElementById("mix-output-panel");
+      const mixAudioPlayer = document.getElementById("mix-audio-player");
+      const mixDownloadLink = document.getElementById("mix-download-link");
+
+      let audioCtx = null;
+      let masterGainNode = null;
+      let masterAnalyser = null;
+      let meterRaf = null;
+      let isPlaying = false;
+      let activeSources = [];
+      let bounceUrl = null;
+
+      const state = CHANNEL_DEFS.map((def) => ({
+        ...def,
+        buffer: null,
+        trackName: "No audio loaded",
+        volume: 100,
+        pan: 0,
+        low: 0,
+        mid: 0,
+        high: 0,
+        muted: false,
+        solo: false
+      }));
+
+      function ensureAudioContext() {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctor();
+          masterGainNode = audioCtx.createGain();
+          masterAnalyser = audioCtx.createAnalyser();
+          masterAnalyser.fftSize = 256;
+          masterGainNode.gain.value = (Number(masterGainInput.value) || 100) / 100;
+          masterGainNode.connect(masterAnalyser);
+          masterAnalyser.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function getSavedClips() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(SAVED_CLIPS_KEY) || "[]");
+          return Array.isArray(raw) ? raw : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function savedClipOptionsHtml() {
+        const clips = getSavedClips();
+        return `<option value="">-- Saved Clip --</option>` + clips.map((c, i) =>
+          `<option value="${i}">${c.name} (${c.durationSec || 0}s)</option>`
+        ).join("");
+      }
+
+      function renderChannels() {
+        if (!channelsEl) return;
+        const clipOpts = savedClipOptionsHtml();
+
+        channelsEl.innerHTML = state.map((ch, idx) => `
+          <div class="rounded-2xl bg-studio-panel border border-studio-border p-4 flex flex-col justify-between gap-4 shadow-lg">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-studio-border pb-2.5">
+                <div>
+                  <div class="text-[10px] font-mono uppercase ${ch.accent}">CH 0${idx + 1}</div>
+                  <h2 class="font-display text-base font-bold text-white">${ch.name}</h2>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-idx="${idx}" class="mute-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition cursor-pointer ${ch.muted ? "bg-rose-600 text-white border-rose-500" : "bg-studio-card text-zinc-300 border-studio-border hover:bg-zinc-800"}">M</button>
+                  <button type="button" data-idx="${idx}" class="solo-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition cursor-pointer ${ch.solo ? "bg-amber-500 text-zinc-950 border-amber-400" : "bg-studio-card text-zinc-300 border-studio-border hover:bg-zinc-800"}">S</button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <input type="file" accept="audio/*" data-idx="${idx}" class="ch-file-input block w-full text-[11px] text-zinc-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-mono file:bg-violet-500/20 file:text-violet-300 hover:file:bg-violet-500/30 cursor-pointer">
+                <select data-idx="${idx}" class="ch-saved-select w-full rounded-lg bg-studio-card border border-studio-border px-2.5 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-violet-500">
+                  ${clipOpts}
+                </select>
+                <div class="text-[11px] font-mono text-zinc-400 truncate">${ch.trackName}</div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-mono">
+                    <span class="text-zinc-400">VOLUME</span>
+                    <span class="text-violet-300">${ch.volume}%</span>
+                  </div>
+                  <input type="range" min="0" max="150" step="1" value="${ch.volume}" data-idx="${idx}" data-prop="volume" class="w-full studio-slider ch-ctrl">
+                </div>
+
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[11px] font-mono">
+                    <span class="text-zinc-400">PAN</span>
+                    <span class="text-cyan-300">${ch.pan === 0 ? "C" : (ch.pan < 0 ? `L ${Math.abs(ch.pan)}` : `R ${ch.pan}`)}</span>
+                  </div>
+                  <input type="range" min="-100" max="100" step="1" value="${ch.pan}" data-idx="${idx}" data-prop="pan" class="w-full studio-slider ch-ctrl">
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] font-mono text-zinc-400">
+                      <span>LOW</span><span>${ch.low > 0 ? "+" : ""}${ch.low}</span>
+                    </div>
+                    <input type="range" min="-12" max="12" step="1" value="${ch.low}" data-idx="${idx}" data-prop="low" class="w-full studio-slider ch-ctrl">
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] font-mono text-zinc-400">
+                      <span>MID</span><span>${ch.mid > 0 ? "+" : ""}${ch.mid}</span>
+                    </div>
+                    <input type="range" min="-12" max="12" step="1" value="${ch.mid}" data-idx="${idx}" data-prop="mid" class="w-full studio-slider ch-ctrl">
+                  </div>
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] font-mono text-zinc-400">
+                      <span>HIGH</span><span>${ch.high > 0 ? "+" : ""}${ch.high}</span>
+                    </div>
+                    <input type="range" min="-12" max="12" step="1" value="${ch.high}" data-idx="${idx}" data-prop="high" class="w-full studio-slider ch-ctrl">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        bindChannelEvents();
+      }
+
+      async function loadBufferIntoChannel(idx, arrayBuffer, label) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const decoded = await ctx.decodeAudioData(arrayBuffer.slice(0));
+          state[idx].buffer = decoded;
+          state[idx].trackName = `${label} (${decoded.duration.toFixed(1)}s)`;
+          renderChannels();
+          if (mixStatus) mixStatus.textContent = `Loaded "${label}" into ${state[idx].name}.`;
+        } catch (_) {
+          if (mixStatus) mixStatus.textContent = `Could not decode audio for ${state[idx].name}.`;
+        }
+      }
+
+      function bindChannelEvents() {
+        channelsEl.querySelectorAll(".ch-file-input").forEach((inp) => {
+          inp.addEventListener("change", async () => {
+            const idx = Number(inp.getAttribute("data-idx"));
+            const file = inp.files && inp.files[0];
+            if (!file) return;
+            const arr = await file.arrayBuffer();
+            await loadBufferIntoChannel(idx, arr, file.name.replace(/\.[^/.]+$/, ""));
+          });
+        });
+
+        channelsEl.querySelectorAll(".ch-saved-select").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            if (sel.value === "") return;
+            const idx = Number(sel.getAttribute("data-idx"));
+            const clips = getSavedClips();
+            const clip = clips[Number(sel.value)];
+            if (!clip || !clip.dataUrl) return;
+            const res = await fetch(clip.dataUrl);
+            const arr = await res.arrayBuffer();
+            await loadBufferIntoChannel(idx, arr, clip.name);
+          });
+        });
+
+        channelsEl.querySelectorAll(".ch-ctrl").forEach((rng) => {
+          rng.addEventListener("input", () => {
+            const idx = Number(rng.getAttribute("data-idx"));
+            const prop = rng.getAttribute("data-prop");
+            state[idx][prop] = Number(rng.value);
+            renderChannels();
+          });
+        });
+
+        channelsEl.querySelectorAll(".mute-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            state[idx].muted = !state[idx].muted;
+            renderChannels();
+          });
+        });
+
+        channelsEl.querySelectorAll(".solo-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            state[idx].solo = !state[idx].solo;
+            renderChannels();
+          });
+        });
+      }
+
+      function updateMeter() {
+        if (!masterAnalyser || !masterMeterBar || !masterMeterDb) return;
+        const data = new Uint8Array(masterAnalyser.frequencyBinCount);
+        masterAnalyser.getByteTimeDomainData(data);
+        let peak = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = Math.abs((data[i] - 128) / 128);
+          if (v > peak) peak = v;
+        }
+        const pct = Math.min(100, Math.round(peak * 140));
+        masterMeterBar.style.width = `${pct}%`;
+        if (peak < 0.001) {
+          masterMeterDb.textContent = "-inf dB";
+        } else {
+          const db = (20 * Math.log10(peak)).toFixed(1);
+          masterMeterDb.textContent = `${db} dB`;
+        }
+        if (isPlaying) {
+          meterRaf = requestAnimationFrame(updateMeter);
+        } else {
+          masterMeterBar.style.width = "0%";
+          masterMeterDb.textContent = "-inf dB";
+        }
+      }
+
+      function stopMix() {
+        isPlaying = false;
+        cancelAnimationFrame(meterRaf);
+        activeSources.forEach((s) => {
+          try { s.stop(); } catch (_) {}
+          try { s.disconnect(); } catch (_) {}
+        });
+        activeSources = [];
+        if (mixPlayLabel) mixPlayLabel.textContent = "Play Mix";
+        if (masterMeterBar) masterMeterBar.style.width = "0%";
+        if (masterMeterDb) masterMeterDb.textContent = "-inf dB";
+      }
+
+      function buildGraphOnContext(targetCtx, destinationNode) {
+        const hasSolo = state.some((c) => c.solo);
+        const sources = [];
+
+        state.forEach((ch) => {
+          if (!ch.buffer) return;
+          const audible = !ch.muted && (!hasSolo || ch.solo);
+          const src = targetCtx.createBufferSource();
+          src.buffer = ch.buffer;
+
+          const lowEq = targetCtx.createBiquadFilter();
+          lowEq.type = "lowshelf";
+          lowEq.frequency.value = 180;
+          lowEq.gain.value = ch.low;
+
+          const midEq = targetCtx.createBiquadFilter();
+          midEq.type = "peaking";
+          midEq.frequency.value = 1200;
+          midEq.Q.value = 1.0;
+          midEq.gain.value = ch.mid;
+
+          const highEq = targetCtx.createBiquadFilter();
+          highEq.type = "highshelf";
+          highEq.frequency.value = 5000;
+          highEq.gain.value = ch.high;
+
+          const gainNode = targetCtx.createGain();
+          gainNode.gain.value = audible ? ch.volume / 100 : 0;
+
+          src.connect(lowEq);
+          lowEq.connect(midEq);
+          midEq.connect(highEq);
+          highEq.connect(gainNode);
+
+          if (typeof targetCtx.createStereoPanner === "function") {
+            const panNode = targetCtx.createStereoPanner();
+            panNode.pan.value = ch.pan / 100;
+            gainNode.connect(panNode);
+            panNode.connect(destinationNode);
+          } else {
+            gainNode.connect(destinationNode);
+          }
+
+          sources.push(src);
+        });
+
+        return sources;
+      }
+
+      function playMix() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        stopMix();
+
+        const loaded = state.filter((c) => c.buffer);
+        if (!loaded.length) {
+          if (mixStatus) mixStatus.textContent = "Load audio onto at least one channel before playing.";
+          return;
+        }
+
+        const sources = buildGraphOnContext(ctx, masterGainNode);
+        activeSources = sources;
+        isPlaying = true;
+        if (mixPlayLabel) mixPlayLabel.textContent = "Playing";
+        if (mixStatus) mixStatus.textContent = `Playing mix across ${sources.length} active channel(s).`;
+
+        let endedCount = 0;
+        sources.forEach((src) => {
+          src.onended = () => {
+            endedCount += 1;
+            if (endedCount >= sources.length && isPlaying) stopMix();
+          };
+          src.start(0);
+        });
+
+        updateMeter();
+      }
+
+      function encodeWav(audioBuffer) {
+        const numChannels = Math.max(1, Math.min(2, audioBuffer.numberOfChannels));
+        const sampleRate = audioBuffer.sampleRate;
+        const numSamples = audioBuffer.length;
+        const blockAlign = numChannels * 2;
+        const dataSize = numSamples * blockAlign;
+        const buf = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buf);
+
+        const writeStr = (off, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+        };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * blockAlign, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, dataSize, true);
+
+        const chans = [];
+        for (let c = 0; c < numChannels; c++) chans.push(audioBuffer.getChannelData(c));
+
+        let offset = 44;
+        for (let i = 0; i < numSamples; i++) {
+          for (let c = 0; c < numChannels; c++) {
+            const s = Math.max(-1, Math.min(1, chans[c][i]));
+            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([buf], { type: "audio/wav" });
+      }
+
+      async function bounceMixWav() {
+        const loaded = state.filter((c) => c.buffer);
+        if (!loaded.length) {
+          if (mixStatus) mixStatus.textContent = "Load audio onto at least one channel before bouncing WAV.";
+          return;
+        }
+
+        const OfflineCtor = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!OfflineCtor) {
+          if (mixStatus) mixStatus.textContent = "OfflineAudioContext is not supported in this browser.";
+          return;
+        }
+
+        const maxDur = Math.max(...loaded.map((c) => c.buffer.duration));
+        const sampleRate = loaded[0].buffer.sampleRate || 44100;
+        const length = Math.max(1, Math.ceil(maxDur * sampleRate));
+        const offline = new OfflineCtor(2, length, sampleRate);
+
+        const offMaster = offline.createGain();
+        offMaster.gain.value = (Number(masterGainInput.value) || 100) / 100;
+        offMaster.connect(offline.destination);
+
+        const sources = buildGraphOnContext(offline, offMaster);
+        sources.forEach((s) => s.start(0));
+
+        if (mixStatus) mixStatus.textContent = "Bouncing mixdown to WAV...";
+        const rendered = await offline.startRendering();
+        const wavBlob = encodeWav(rendered);
+
+        if (bounceUrl) URL.revokeObjectURL(bounceUrl);
+        bounceUrl = URL.createObjectURL(wavBlob);
+
+        if (mixDownloadLink) mixDownloadLink.href = bounceUrl;
+        if (mixAudioPlayer) {
+          mixAudioPlayer.src = bounceUrl;
+          mixAudioPlayer.load();
+        }
+        if (mixOutputPanel) mixOutputPanel.classList.remove("hidden");
+        if (mixStatus) mixStatus.textContent = `Bounced WAV mix (${rendered.duration.toFixed(2)}s) ready to play or download.`;
+
+        try {
+          const existing = JSON.parse(localStorage.getItem(PROJECTS_KEY) || "[]");
+          const list = Array.isArray(existing) ? existing : [];
+          list.unshift({
+            id: `mix-${Date.now()}`,
+            title: "Bounced Studio Mix",
+            genre: "Mixed Track",
+            bpm: 110,
+            durationSec: Number(rendered.duration.toFixed(2)),
+            updatedAt: new Date().toISOString()
+          });
+          localStorage.setItem(PROJECTS_KEY, JSON.stringify(list.slice(0, 30)));
+        } catch (_) {}
+      }
+
+      if (masterGainInput) {
+        masterGainInput.addEventListener("input", () => {
+          const pct = Number(masterGainInput.value) || 100;
+          if (masterGainVal) masterGainVal.textContent = `${pct}%`;
+          if (masterGainNode) masterGainNode.gain.value = pct / 100;
+        });
+      }
+
+      if (mixPlayBtn) mixPlayBtn.addEventListener("click", playMix);
+      if (mixStopBtn) mixStopBtn.addEventListener("click", stopMix);
+      if (mixBounceBtn) mixBounceBtn.addEventListener("click", bounceMixWav);
+
+      renderChannels();
+    })();
+  </script>
+</body>
+</html>
